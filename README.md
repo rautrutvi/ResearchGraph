@@ -6,21 +6,6 @@ Papers, web links, datasets, code repos, notes, and experiment results live as c
 
 ---
 
-## Quick Start
-
-```bash
-# Navigate to the workspace directory
-cd C:\Users\JIGNYASA\.gemini\antigravity\scratch\research-graph
-
-# Start development server
-npm run dev
-
-# Or build for production
-npm run build
-```
-
----
-
 ## Core Architecture & Stack
 
 - **Framework**: React 18 + Vite + TypeScript
