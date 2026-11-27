@@ -4,7 +4,7 @@ import {
   getBezierPath,
   BaseEdge
 } from '@xyflow/react';
-import { Check, X, Sparkles } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
 export const SuggestedEdge = memo((props: EdgeProps) => {
@@ -33,66 +33,42 @@ export const SuggestedEdge = memo((props: EdgeProps) => {
   const acceptSuggestedEdge = useWorkspaceStore((s) => s.acceptSuggestedEdge);
   const rejectSuggestedEdge = useWorkspaceStore((s) => s.rejectSuggestedEdge);
 
-  const edgeLabel = label || (data?.label as string) || (isSuggested ? 'AI Suggested Link' : '');
+  const edgeLabel = label || (data?.label as string) || (isSuggested ? 'Suggested Link' : '');
 
   return (
     <g className="react-flow__edge-group">
-      {/* Light glow aura behind dotted edge for instant visibility */}
-      {isSuggested && (
-        <path
-          d={edgePath}
-          fill="none"
-          stroke="#0284c7"
-          strokeWidth={8}
-          strokeOpacity={0.18}
-          style={{ filter: 'blur(3px)' }}
-        />
-      )}
-
-      {/* Main Edge Path */}
+      {/* Base Edge Path */}
       <BaseEdge
         id={id}
         path={edgePath}
         style={{
-          stroke: isSuggested ? '#0284c7' : '#94a3b8',
-          strokeWidth: isSuggested ? 3.5 : 2,
-          strokeDasharray: isSuggested ? '8 6' : undefined,
+          stroke: isSuggested ? '#2563eb' : '#94a3b8',
+          strokeWidth: isSuggested ? 2.5 : 1.75,
+          strokeDasharray: isSuggested ? '6 4' : undefined,
           strokeLinecap: 'round',
-          cursor: 'pointer',
         }}
       />
 
-      {/* Interactive Label & Accept/Reject Buttons */}
+      {/* Interactive Label & Formal Accept/Reject Pill */}
       <g
         transform={`translate(${labelX}, ${labelY})`}
         style={{ pointerEvents: 'all' }}
         className="nodrag nopan"
       >
         <foreignObject
-          width={300}
-          height={86}
-          x={-150}
-          y={-40}
+          width={280}
+          height={60}
+          x={-140}
+          y={-24}
           style={{ overflow: 'visible', pointerEvents: 'all' }}
         >
-          <div className="flex flex-col items-center justify-center gap-1.5 pointer-events-auto select-none">
-            {/* Label Chip */}
-            {edgeLabel && (
-              <div
-                className={`px-3 py-1 rounded-full text-xs font-bold shadow-md border flex items-center gap-1.5 ${
-                  isSuggested
-                    ? 'bg-white text-sky-800 border-sky-400 ring-2 ring-sky-100'
-                    : 'bg-white text-slate-700 border-slate-300'
-                }`}
-              >
-                {isSuggested && <Sparkles className="w-3.5 h-3.5 text-sky-600 animate-spin" />}
-                <span>{edgeLabel}</span>
-              </div>
-            )}
+          <div className="flex items-center justify-center gap-1.5 pointer-events-auto select-none">
+            {isSuggested ? (
+              <div className="flex items-center gap-1.5 bg-white border border-blue-200 pl-2.5 pr-1 py-1 rounded-full shadow-[0_2px_8px_rgba(37,99,235,0.12)]">
+                <span className="text-[11px] font-medium text-blue-900 pr-1">
+                  {edgeLabel}
+                </span>
 
-            {/* Accept / Reject Buttons for AI Proposals */}
-            {isSuggested && (
-              <div className="flex items-center gap-2 bg-white border border-sky-200 p-1.5 rounded-full shadow-lg ring-2 ring-sky-50">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -100,10 +76,10 @@ export const SuggestedEdge = memo((props: EdgeProps) => {
                     e.stopPropagation();
                     acceptSuggestedEdge(id);
                   }}
-                  className="flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-all text-xs font-bold active:scale-95 cursor-pointer"
-                  title="Approve AI suggested connection"
+                  className="flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-semibold transition-colors cursor-pointer"
+                  title="Accept suggestion"
                 >
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  <Check className="w-3 h-3" />
                   <span>Accept</span>
                 </button>
 
@@ -114,13 +90,18 @@ export const SuggestedEdge = memo((props: EdgeProps) => {
                     e.stopPropagation();
                     rejectSuggestedEdge(id);
                   }}
-                  className="flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 transition-all text-xs font-semibold active:scale-95 cursor-pointer shadow-sm"
-                  title="Reject AI suggestion"
+                  className="p-1 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                  title="Reject"
                 >
-                  <X className="w-3.5 h-3.5" />
-                  <span>Reject</span>
+                  <X className="w-3 h-3" />
                 </button>
               </div>
+            ) : (
+              edgeLabel && (
+                <div className="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-medium text-slate-600 shadow-sm">
+                  {edgeLabel}
+                </div>
+              )
             )}
           </div>
         </foreignObject>

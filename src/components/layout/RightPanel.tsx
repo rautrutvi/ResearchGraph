@@ -5,7 +5,6 @@ import {
   Tag,
   FileEdit,
   Trash2,
-  Sparkles,
   Layers,
   ArrowRight,
   FlaskConical
@@ -91,14 +90,14 @@ export const RightPanel: React.FC = () => {
   };
 
   return (
-    <aside className="w-80 border-l border-slate-200 bg-white flex flex-col h-full z-10 overflow-hidden select-none animate-fade-in shadow-xl">
+    <aside className="w-80 border-l border-slate-200 bg-white flex flex-col h-full z-10 select-none shadow-sm">
       {/* Top Header */}
-      <div className="p-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+      <div className="h-12 px-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-full text-[11px] uppercase font-mono font-bold tracking-wider bg-sky-100 text-sky-800 border border-sky-300">
+          <span className="px-2 py-0.5 rounded text-[10px] uppercase font-mono font-semibold tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
             {selectedNode.type}
           </span>
-          <span className="text-[11px] text-slate-600 font-mono">By {selectedNode.created_by}</span>
+          <span className="text-[11px] text-slate-400 font-mono">By {selectedNode.created_by}</span>
         </div>
 
         <button
@@ -106,7 +105,7 @@ export const RightPanel: React.FC = () => {
             setSelectedNodeId(null);
             setRightPanelOpen(false);
           }}
-          className="p-1 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-200/60 transition-colors"
+          className="p-1 rounded text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-colors"
           title="Close details"
         >
           <X className="w-4 h-4" />
@@ -123,19 +122,19 @@ export const RightPanel: React.FC = () => {
                 type="text"
                 value={titleInput}
                 onChange={(e) => setTitleInput(e.target.value)}
-                className="w-full bg-slate-50 border border-sky-500 rounded-xl p-2 text-xs font-semibold text-slate-900 focus:outline-none focus:bg-white"
+                className="w-full bg-slate-50 border border-blue-600 rounded-md p-2 text-xs font-semibold text-slate-900 focus:outline-none focus:bg-white"
                 autoFocus
               />
               <div className="flex justify-end gap-1.5">
                 <button
                   onClick={() => setIsEditingTitle(false)}
-                  className="px-2.5 py-0.5 rounded text-[11px] text-slate-600 hover:bg-slate-100 font-medium"
+                  className="px-2.5 py-0.5 rounded text-xs text-slate-600 hover:bg-slate-100 font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveTitle}
-                  className="px-3 py-0.5 rounded text-[11px] bg-sky-600 text-white font-bold"
+                  className="px-3 py-0.5 rounded text-xs bg-slate-900 text-white font-medium"
                 >
                   Save
                 </button>
@@ -143,7 +142,7 @@ export const RightPanel: React.FC = () => {
             </div>
           ) : (
             <div className="group flex items-start justify-between gap-2">
-              <h3 className="font-extrabold text-sm text-slate-900 leading-snug">
+              <h3 className="font-semibold text-sm text-slate-900 leading-snug">
                 {selectedNode.title}
               </h3>
               <button
@@ -161,10 +160,10 @@ export const RightPanel: React.FC = () => {
               href={selectedNode.link}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 mt-2 text-xs text-sky-700 hover:text-sky-900 font-semibold hover:underline break-all"
+              className="inline-flex items-center gap-1.5 mt-2 text-xs text-blue-600 hover:text-blue-800 font-medium hover:underline break-all"
             >
               <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-              <span>Open source publication</span>
+              <span>Open Publication</span>
             </a>
           )}
         </div>
@@ -173,68 +172,65 @@ export const RightPanel: React.FC = () => {
         {selectedNode.type === 'paper' && (
           <button
             onClick={() => setActiveScreen('experiment')}
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md shadow-emerald-600/20"
+            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors shadow-sm"
           >
-            <FlaskConical className="w-4 h-4" />
-            <span>Reproduce this Paper</span>
+            <FlaskConical className="w-3.5 h-3.5" />
+            <span>Reproduce in Lab</span>
           </button>
         )}
 
-        {/* Summary Card */}
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-            <span className="flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-sky-600" />
-              <span>Abstract / Summary</span>
-            </span>
-          </div>
-          <p className="text-xs text-slate-700 leading-relaxed font-normal">{selectedNode.summary}</p>
+        {/* Summary */}
+        <div className="space-y-1">
+          <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+            Abstract / Summary
+          </span>
+          <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-md p-3 font-normal">
+            {selectedNode.summary}
+          </p>
         </div>
 
-        {/* Metrics if present */}
+        {/* Telemetry / Metrics */}
         {selectedNode.metrics && (
-          <div className="bg-emerald-50/50 border border-emerald-200 rounded-2xl p-3 space-y-2">
-            <span className="text-[11px] font-bold text-emerald-900 uppercase tracking-wider block">
+          <div className="space-y-1.5">
+            <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
               Benchmark Telemetry
             </span>
             <div className="grid grid-cols-2 gap-2 text-xs">
               {Object.entries(selectedNode.metrics).map(([key, val]) => (
-                <div key={key} className="bg-white border border-emerald-200 rounded-xl p-2 shadow-sm">
-                  <span className="text-[10px] uppercase font-mono text-slate-500 font-bold block">{key}</span>
-                  <span className="font-mono font-bold text-emerald-900 text-xs">{val}</span>
+                <div key={key} className="bg-slate-50 border border-slate-200 rounded-md p-2">
+                  <span className="text-[9px] uppercase font-mono text-slate-400 block font-medium">{key}</span>
+                  <span className="font-mono font-semibold text-slate-900 text-xs">{val}</span>
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        {/* Editable Researcher Notes */}
+        {/* Researcher Notes */}
         <div className="space-y-1.5">
-          <label className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-            <FileEdit className="w-3.5 h-3.5 text-amber-600" />
-            <span>Researcher Notes</span>
+          <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+            Researcher Notes
           </label>
           <textarea
             value={notesText}
             onChange={(e) => setNotesText(e.target.value)}
             onBlur={handleNotesBlur}
             rows={3}
-            placeholder="Add experimental notes or observations..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-100 leading-relaxed font-sans"
+            placeholder="Add experimental notes..."
+            className="w-full bg-slate-50 border border-slate-200 rounded-md p-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-1 focus:ring-blue-600 leading-relaxed font-sans"
           />
         </div>
 
         {/* Tags */}
         <div className="space-y-2">
-          <label className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-            <Tag className="w-3.5 h-3.5 text-sky-600" />
-            <span>Tags</span>
+          <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+            Tags
           </label>
           <div className="flex flex-wrap gap-1.5">
             {selectedNode.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-xs font-medium"
               >
                 <span>#{tag}</span>
                 <button
@@ -253,12 +249,12 @@ export const RightPanel: React.FC = () => {
               value={newTagInput}
               onChange={(e) => setNewTagInput(e.target.value)}
               placeholder="+ New tag"
-              className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-sky-500"
+              className="flex-1 bg-slate-50 border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-600"
             />
             <button
               type="submit"
               disabled={!newTagInput.trim()}
-              className="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold disabled:opacity-40"
+              className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-xs font-medium disabled:opacity-40"
             >
               Add
             </button>
@@ -266,28 +262,27 @@ export const RightPanel: React.FC = () => {
         </div>
 
         {/* Connected Entities */}
-        <div className="space-y-2">
-          <label className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-indigo-600" />
-            <span>Linked Entities ({linkedNodes.length})</span>
+        <div className="space-y-1.5">
+          <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+            Linked Entities ({linkedNodes.length})
           </label>
 
           {linkedNodes.length === 0 ? (
-            <p className="text-xs text-slate-500 italic">No connections yet.</p>
+            <p className="text-xs text-slate-400 italic">No connections yet.</p>
           ) : (
             <div className="space-y-1.5">
               {linkedNodes.map(({ edge, otherNode, direction }) => (
                 <div
                   key={edge.id}
                   onClick={() => otherNode && setSelectedNodeId(otherNode.id)}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-300 hover:bg-sky-50/50 cursor-pointer transition-colors text-xs"
+                  className="flex items-center justify-between p-2 rounded-md bg-slate-50 border border-slate-200 hover:border-slate-300 hover:bg-slate-100/60 cursor-pointer transition-colors text-xs"
                 >
                   <div className="overflow-hidden">
-                    <div className="flex items-center gap-1.5 text-[10px] text-slate-500 font-mono font-medium">
+                    <div className="flex items-center gap-1 text-[10px] text-slate-400 font-mono">
                       <span>{direction === 'outgoing' ? '➜' : '⬅'}</span>
                       <span>{edge.label || 'connected to'}</span>
                     </div>
-                    <p className="font-bold text-slate-900 truncate max-w-[190px]">
+                    <p className="font-semibold text-slate-900 truncate max-w-[190px]">
                       {otherNode ? otherNode.title : edge.to}
                     </p>
                   </div>
@@ -299,15 +294,15 @@ export const RightPanel: React.FC = () => {
         </div>
       </div>
 
-      {/* Footer: Delete Node */}
-      <div className="p-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
-        <span className="text-[11px] text-slate-600 font-mono">Status: {selectedNode.status}</span>
+      {/* Footer */}
+      <div className="p-3 border-t border-slate-200 bg-slate-50/50 flex items-center justify-between">
+        <span className="text-[10px] text-slate-400 font-mono">Status: {selectedNode.status}</span>
         <button
           onClick={() => {
             deleteNode(selectedNode.id);
             setRightPanelOpen(false);
           }}
-          className="flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs text-rose-700 hover:bg-rose-50 border border-rose-300 transition-colors font-semibold shadow-sm"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors font-medium"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>Delete</span>
