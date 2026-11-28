@@ -74,16 +74,16 @@ export const ComparisonPage: React.FC = () => {
 
   const renderStatus = (item: { val: string; status: string }, isOurApp = false) => {
     return (
-      <div className={`p-3 rounded-lg border text-xs space-y-1 h-full flex flex-col justify-between ${
+      <div className={`p-3 rounded-card border text-xs space-y-1 h-full flex flex-col justify-between ${
         isOurApp
-          ? 'bg-blue-50/50 border-blue-200 text-slate-900'
-          : 'bg-slate-50 border-slate-200 text-slate-600'
+          ? 'bg-surface-2 border-accent-amber/50 text-text'
+          : 'bg-surface-2 border-border text-text-muted'
       }`}>
         <div className="flex items-center gap-1.5 font-medium mb-1">
-          {item.status === 'yes' && <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
-          {item.status === 'partial' && <Minus className="w-3.5 h-3.5 text-amber-600 shrink-0" />}
-          {item.status === 'no' && <X className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
-          <span className={`text-[11px] font-mono ${isOurApp ? 'text-blue-900 font-semibold' : 'text-slate-500'}`}>
+          {item.status === 'yes' && <Check className="w-3.5 h-3.5 text-accent-green shrink-0" strokeWidth={2} />}
+          {item.status === 'partial' && <Minus className="w-3.5 h-3.5 text-accent-amber shrink-0" strokeWidth={2} />}
+          {item.status === 'no' && <X className="w-3.5 h-3.5 text-text-faint shrink-0" strokeWidth={2} />}
+          <span className={`text-[10px] font-mono ${isOurApp ? 'text-accent-amber font-semibold' : 'text-text-faint'}`}>
             {item.status === 'yes' ? 'Supported' : item.status === 'partial' ? 'Partial' : 'Not Supported'}
           </span>
         </div>
@@ -93,48 +93,48 @@ export const ComparisonPage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-slate-50 text-slate-900 overflow-hidden select-none">
+    <div className="flex flex-col h-screen w-screen bg-bg text-text overflow-hidden select-none">
       <TopBar />
 
-      <main className="flex-1 overflow-y-auto p-6 max-w-6xl mx-auto w-full space-y-6">
+      <main className="flex-1 overflow-y-auto p-6 max-w-6xl mx-auto w-full space-y-6 precision-scrollbar">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <button
                 onClick={() => setActiveScreen('workspace')}
-                className="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors"
+                className="text-xs font-medium text-text-muted hover:text-text flex items-center gap-1 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Canvas</span>
               </button>
             </div>
-            <h1 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
-              <Scale className="w-5 h-5 text-slate-700" />
+            <h1 className="text-xl font-semibold text-text flex items-center gap-2">
+              <Scale className="w-5 h-5 text-accent-amber" strokeWidth={1.75} />
               <span>Comparative Benchmark</span>
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-text-muted mt-0.5">
               Evaluating ResearchGraph against existing tools across Spatial Mapping, Multi-Agent Autonomy, and Reproducibility.
             </p>
           </div>
 
           <button
             onClick={() => setActiveScreen('workspace')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs shadow-sm transition-colors"
+            className="flex items-center gap-1.5 h-8 px-3 rounded-card bg-accent-amber hover:bg-[#E59E30] text-bg font-medium text-xs transition-colors"
           >
             <span>Launch Canvas</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 text-bg" />
           </button>
         </div>
 
         {/* Comparison Table */}
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+        <div className="bg-surface border border-border rounded-panel overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
+                <tr className="border-b border-border bg-surface-2 text-[11px] font-semibold text-text-muted uppercase tracking-wider">
                   <th className="p-3.5 w-1/4">Capability</th>
-                  <th className="p-3.5 w-1/5 bg-blue-50/60 text-blue-900 border-x border-blue-100">
+                  <th className="p-3.5 w-1/5 bg-surface-3 text-accent-amber border-x border-border">
                     ResearchGraph
                   </th>
                   <th className="p-3.5 w-1/6">Notion / Obsidian</th>
@@ -143,13 +143,13 @@ export const ComparisonPage: React.FC = () => {
                   <th className="p-3.5 w-1/6">Jupyter</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className="divide-y divide-border text-xs">
                 {comparisonRows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/40 transition-colors">
-                    <td className="p-3.5 font-medium text-slate-900 align-top">
+                  <tr key={idx} className="hover:bg-surface-2/60 transition-colors">
+                    <td className="p-3.5 font-medium text-text align-top">
                       {row.feature}
                     </td>
-                    <td className="p-2.5 bg-blue-50/20 border-x border-blue-100/60 align-top">
+                    <td className="p-2.5 bg-surface-3/30 border-x border-border align-top">
                       {renderStatus(row.researchGraph, true)}
                     </td>
                     <td className="p-2.5 align-top">

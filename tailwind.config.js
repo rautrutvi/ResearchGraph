@@ -8,34 +8,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: {
-          bg: '#090d16',
-          panel: '#0f172a',
-          card: '#131d33',
-          border: '#1e293b',
-          borderLight: '#334155'
+        bg: '#14161B',
+        surface: {
+          DEFAULT: '#1B1E25',
+          2: '#232733',
+          3: '#2B3040',
+        },
+        border: {
+          DEFAULT: '#2F3544',
+          strong: '#3E465A',
+        },
+        text: {
+          DEFAULT: '#E8EAEE',
+          muted: '#9AA3B2',
+          faint: '#6B7385',
         },
         accent: {
-          blue: '#38bdf8',
-          purple: '#a855f7',
-          emerald: '#10b981',
-          amber: '#f59e0b',
-          rose: '#f43f5e'
+          amber: '#F2A93B',
+          sky: '#5AA9FF',
+          teal: '#2EC4B6',
+          green: '#6FCF6A',
+          coral: '#FF6B5B',
+          orchid: '#B58CFF',
+          rose: '#F472A8',
+          slate: '#8EA0C0',
+          yellow: '#E6D26A',
         }
       },
-      keyframes: {
-        glowPulse: {
-          '0%, 100%': { boxShadow: '0 0 15px rgba(56, 189, 248, 0.4)' },
-          '50%': { boxShadow: '0 0 25px rgba(56, 189, 248, 0.8)' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0', transform: 'scale(0.96)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
-        }
+      borderRadius: {
+        card: '8px',
+        panel: '10px',
       },
-      animation: {
-        'glow': 'glowPulse 2s ease-in-out infinite',
-        'fade-in': 'fadeIn 0.25s ease-out forwards',
+      fontFamily: {
+        sans: ['"IBM Plex Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      boxShadow: {
+        subtle: '0 1px 2px rgba(0, 0, 0, 0.4)',
       }
     },
   },

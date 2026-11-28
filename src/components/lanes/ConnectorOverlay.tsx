@@ -85,18 +85,6 @@ export const ConnectorOverlay: React.FC<{ containerRef: React.RefObject<HTMLDivE
       className="absolute inset-0 pointer-events-none z-10 overflow-visible"
       style={{ width: '100%', height: '100%', minWidth: '1400px' }}
     >
-      <defs>
-        <linearGradient id="edge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.7" />
-          <stop offset="50%" stopColor="#8b5cf6" stopOpacity="0.7" />
-          <stop offset="100%" stopColor="#10b981" stopOpacity="0.7" />
-        </linearGradient>
-
-        <filter id="glow-edge" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="1" stdDeviation="2" floodOpacity="0.15" />
-        </filter>
-      </defs>
-
       {lines.map((line) => {
         const dx = Math.abs(line.toX - line.fromX) * 0.5;
         const pathData = `M ${line.fromX} ${line.fromY} C ${line.fromX + dx} ${line.fromY}, ${line.toX - dx} ${line.toY}, ${line.toX} ${line.toY}`;
@@ -104,44 +92,43 @@ export const ConnectorOverlay: React.FC<{ containerRef: React.RefObject<HTMLDivE
         const midY = (line.fromY + line.toY) / 2;
 
         return (
-          <g key={line.id} className="transition-all duration-300">
-            {/* Background wider hit target */}
+          <g key={line.id} className="transition-all duration-120">
+            {/* Edge line */}
             <path
               d={pathData}
               fill="none"
-              stroke={line.suggested ? '#f59e0b' : '#94a3b8'}
-              strokeWidth={line.suggested ? 2.5 : 2}
-              strokeDasharray={line.suggested ? '6 4' : undefined}
-              className={line.suggested ? 'animate-pulse' : ''}
-              opacity={line.suggested ? 0.9 : 0.45}
+              stroke={line.suggested ? '#F2A93B' : '#3E465A'}
+              strokeWidth={1.5}
+              strokeDasharray={line.suggested ? '4 4' : undefined}
+              opacity={line.suggested ? 0.9 : 0.75}
             />
 
             {/* If suggested link: render small Accept / Reject interactive badge */}
             {line.suggested && (
               <foreignObject
-                x={midX - 60}
+                x={midX - 58}
                 y={midY - 14}
-                width={120}
+                width={116}
                 height={28}
                 className="overflow-visible pointer-events-auto"
               >
-                <div className="flex items-center justify-center gap-1 bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 shadow-sm px-2 py-0.5 rounded-full text-[10px] select-none">
-                  <span className="text-amber-800 dark:text-amber-300 font-semibold text-[9px] mr-0.5">
+                <div className="flex items-center justify-center gap-1 bg-surface-2 border border-accent-amber/80 px-2 py-0.5 rounded-card text-[10px] select-none shadow-sm">
+                  <span className="text-accent-amber font-mono text-[9px] mr-0.5 font-medium">
                     Suggested
                   </span>
                   <button
                     onClick={() => acceptSuggestedEdge(line.id)}
-                    className="p-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer"
+                    className="p-0.5 rounded bg-accent-teal hover:bg-[#28B0A3] text-bg transition-colors cursor-pointer"
                     title="Accept connection"
                   >
-                    <Check className="w-2.5 h-2.5" />
+                    <Check className="w-2.5 h-2.5" strokeWidth={2.5} />
                   </button>
                   <button
                     onClick={() => rejectSuggestedEdge(line.id)}
-                    className="p-0.5 rounded-full hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                    className="p-0.5 rounded text-accent-coral hover:bg-surface-3 transition-colors cursor-pointer"
                     title="Reject"
                   >
-                    <X className="w-2.5 h-2.5" />
+                    <X className="w-2.5 h-2.5" strokeWidth={2.5} />
                   </button>
                 </div>
               </foreignObject>

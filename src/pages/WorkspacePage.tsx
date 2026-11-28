@@ -16,9 +16,8 @@ import {
   Bot,
   Layers,
   Award,
-  Sparkles,
   FlaskConical,
-  HelpCircle
+  Link2
 } from 'lucide-react';
 
 export const WorkspacePage: React.FC = () => {
@@ -41,7 +40,7 @@ export const WorkspacePage: React.FC = () => {
   const resultNodes = nodes.filter((n) => getNodeLane(n) === 'results');
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-100/70 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-bg text-text">
       {/* Top Bar with Research Question & Global Actions */}
       <TopBar />
 
@@ -50,11 +49,8 @@ export const WorkspacePage: React.FC = () => {
         {/* 4-Lane Left-to-Right Pipeline Container */}
         <main
           ref={pipelineContainerRef}
-          className="flex-1 overflow-x-auto overflow-y-hidden p-5 relative select-none"
+          className="flex-1 overflow-x-auto overflow-y-hidden p-5 relative select-none bg-canvas-dots"
         >
-          {/* Dot Grid Background */}
-          <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:20px_20px] opacity-60 pointer-events-none" />
-
           {/* SVG Animated Connector Overlay */}
           <ConnectorOverlay containerRef={pipelineContainerRef} />
 
@@ -76,7 +72,7 @@ export const WorkspacePage: React.FC = () => {
                   icon={UploadCloud}
                   title="No sources added yet"
                   description="Drop your first paper PDF, paste an arXiv/GitHub link, or load our sample project."
-                  actionText="Load Sample Project"
+                  actionText="Load sample project"
                   onAction={loadSampleProject}
                   colorScheme="blue"
                 />
@@ -128,10 +124,10 @@ export const WorkspacePage: React.FC = () => {
                 <button
                   onClick={startOrganizeSequence}
                   disabled={isOrganizing}
-                  className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                  className="w-full h-8 flex items-center justify-center gap-1.5 px-3 rounded-card bg-accent-amber hover:bg-[#E59E30] disabled:opacity-50 text-bg text-xs font-medium transition-colors duration-120 cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{isOrganizing ? 'Clusterer Mapping...' : 'Cluster & Suggest Links'}</span>
+                  <Link2 className="w-3.5 h-3.5 text-bg" strokeWidth={1.75} />
+                  <span>{isOrganizing ? 'Clusterer mapping...' : 'Cluster and link'}</span>
                 </button>
               )}
 
@@ -140,7 +136,7 @@ export const WorkspacePage: React.FC = () => {
                   icon={Layers}
                   title="No clusters formed yet"
                   description="The Clusterer agent will organize related architectures into thematic containers and propose suggested links."
-                  actionText={inputNodes.length > 0 ? 'Cluster with AI' : undefined}
+                  actionText={inputNodes.length > 0 ? 'Cluster and link' : undefined}
                   onAction={inputNodes.length > 0 ? startOrganizeSequence : undefined}
                   colorScheme="orange"
                 />
@@ -164,27 +160,27 @@ export const WorkspacePage: React.FC = () => {
             >
               {/* Synthesized Answer Card if present */}
               {answerCard && (
-                <div className="bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border-2 border-emerald-500/80 rounded-2xl p-4 shadow-sm space-y-2 select-none animate-fade-in">
+                <div className="bg-surface-2 border border-accent-green/60 rounded-card p-3 space-y-2 select-none">
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
-                      <Award className="w-4 h-4 text-emerald-600" />
+                    <span className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-accent-green">
+                      <Award className="w-4 h-4 text-accent-green" strokeWidth={1.75} />
                       <span>Synthesized Answer</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200 text-[10px] font-bold">
-                      Optimal
+                    <span className="px-2 py-0.5 rounded-full bg-accent-green text-bg text-[10px] font-mono font-medium">
+                      optimal
                     </span>
                   </div>
 
-                  <h4 className="font-bold text-xs text-slate-900 dark:text-slate-100 leading-snug">
+                  <h4 className="font-medium text-xs text-text leading-snug">
                     {answerCard.title}
                   </h4>
 
-                  <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
+                  <p className="text-[11px] text-text-muted leading-relaxed font-normal">
                     {answerCard.summary}
                   </p>
 
-                  <div className="p-2 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800 text-[10px] text-emerald-900 dark:text-emerald-300">
-                    <span className="font-bold">Recommendation: </span>
+                  <div className="p-2 rounded-card bg-surface border border-accent-green/40 text-[11px] text-text-muted">
+                    <span className="text-accent-green font-medium">Recommendation: </span>
                     {answerCard.recommendation}
                   </div>
                 </div>

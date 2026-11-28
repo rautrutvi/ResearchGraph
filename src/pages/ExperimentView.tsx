@@ -64,43 +64,43 @@ export const ExperimentView: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-slate-50 text-slate-900 overflow-hidden select-none">
+    <div className="flex flex-col h-screen w-screen bg-bg text-text overflow-hidden select-none">
       <TopBar />
 
-      <main className="flex-1 overflow-y-auto p-6 max-w-5xl mx-auto w-full space-y-6">
+      <main className="flex-1 overflow-y-auto p-6 max-w-5xl mx-auto w-full space-y-6 precision-scrollbar">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <button
                 onClick={() => setActiveScreen('workspace')}
-                className="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors"
+                className="text-xs font-medium text-text-muted hover:text-text flex items-center gap-1 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Canvas</span>
               </button>
             </div>
-            <h1 className="text-xl font-semibold text-slate-900 flex items-center gap-2">
-              <FlaskConical className="w-5 h-5 text-blue-600" />
+            <h1 className="text-xl font-semibold text-text flex items-center gap-2">
+              <FlaskConical className="w-5 h-5 text-accent-amber" strokeWidth={1.75} />
               <span>Experiment Reproduction Engine</span>
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-text-muted mt-0.5">
               Automated reproduction pipeline with stack trace capture and self-healing Debugger agents.
             </p>
           </div>
 
           <button
             onClick={() => setActiveScreen('workspace')}
-            className="px-3 py-1.5 rounded-md bg-white border border-slate-200 text-xs text-slate-700 hover:bg-slate-50 font-medium transition-colors shadow-sm"
+            className="h-8 px-3 rounded-card bg-transparent border border-border-strong text-xs text-text-muted hover:text-text hover:bg-surface-3 font-medium transition-colors"
           >
             View on Canvas
           </button>
         </div>
 
         {/* Paper Selection & Action Card */}
-        <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div className="p-4 rounded-panel bg-surface border border-border flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider block">
+            <span className="text-[10px] uppercase font-semibold text-text-muted tracking-wider block">
               Target Architecture
             </span>
             <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export const ExperimentView: React.FC = () => {
                   value={selectedPaperId}
                   onChange={(e) => setSelectedPaperId(e.target.value)}
                   disabled={isExperimentRunning}
-                  className="bg-slate-50 border border-slate-200 rounded-md px-3 py-1.5 text-xs text-slate-900 font-medium focus:outline-none focus:border-blue-600 min-w-[320px]"
+                  className="bg-surface-2 border border-border rounded-card px-3 py-1.5 text-xs text-text font-medium focus:outline-none focus:border-accent-amber min-w-[320px]"
                 >
                   {papers.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -119,10 +119,10 @@ export const ExperimentView: React.FC = () => {
                 </select>
               ) : (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-500 italic">No papers or code added yet.</span>
+                  <span className="text-xs text-text-faint italic">No sources added yet.</span>
                   <button
                     onClick={loadSampleProject}
-                    className="px-2.5 py-1 rounded bg-purple-50 text-purple-700 text-xs font-semibold hover:bg-purple-100 border border-purple-200"
+                    className="h-7 px-2.5 rounded-card bg-surface-2 text-text-muted text-xs font-medium hover:text-text border border-border-strong"
                   >
                     Load Sample Project
                   </button>
@@ -135,7 +135,7 @@ export const ExperimentView: React.FC = () => {
             <button
               onClick={handleRunReproduce}
               disabled={isExperimentRunning || papers.length === 0}
-              className="flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-sm disabled:opacity-50 transition-colors"
+              className="h-8 flex items-center gap-2 px-4 rounded-card bg-accent-amber hover:bg-[#E59E30] text-bg font-medium text-xs disabled:opacity-50 transition-colors cursor-pointer"
             >
               {isExperimentRunning ? (
                 <>
@@ -144,7 +144,7 @@ export const ExperimentView: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Play className="w-3.5 h-3.5" />
+                  <Play className="w-3.5 h-3.5 text-bg" strokeWidth={1.75} />
                   <span>Reproduce Benchmark</span>
                 </>
               )}
@@ -153,13 +153,13 @@ export const ExperimentView: React.FC = () => {
         </div>
 
         {/* Stepper Pipeline */}
-        <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
-            <span className="uppercase font-mono text-[11px] text-slate-500 tracking-wider">
+        <div className="p-4 rounded-panel bg-surface border border-border space-y-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-text">
+            <span className="uppercase font-mono text-[11px] text-text-muted tracking-wider">
               Execution Progression
             </span>
             {isExperimentRunning && (
-              <span className="text-blue-600 font-mono text-[11px] font-medium">
+              <span className="text-accent-amber font-mono text-[11px] font-medium">
                 Step {currentExperimentStep + 1} of 6 executing...
               </span>
             )}
@@ -174,17 +174,17 @@ export const ExperimentView: React.FC = () => {
               const isFail = step.key === 'failure' && isPast;
               const isFix = step.key === 'fix' && isPast;
 
-              let cardBg = 'bg-slate-50 border-slate-200 text-slate-500';
-              if (isFail) cardBg = 'bg-rose-50 border-rose-200 text-rose-800 font-medium';
-              else if (isFix) cardBg = 'bg-amber-50 border-amber-200 text-amber-800 font-medium';
-              else if (isPast) cardBg = 'bg-emerald-50 border-emerald-200 text-emerald-800 font-medium';
-              else if (isCurrent) cardBg = 'bg-blue-50 border-blue-400 text-blue-900 font-medium ring-1 ring-blue-400';
+              let cardBg = 'bg-surface-2 border-border text-text-faint';
+              if (isFail) cardBg = 'bg-surface-2 border-accent-coral text-accent-coral font-medium';
+              else if (isFix) cardBg = 'bg-surface-2 border-accent-orchid text-accent-orchid font-medium';
+              else if (isPast) cardBg = 'bg-surface-2 border-accent-green text-accent-green font-medium';
+              else if (isCurrent) cardBg = 'bg-surface-3 border-accent-amber text-text font-medium ring-1 ring-accent-amber';
 
               return (
-                <div key={step.key} className={`p-3 rounded-lg border transition-all text-left ${cardBg}`}>
+                <div key={step.key} className={`p-3 rounded-card border transition-colors text-left ${cardBg}`}>
                   <div className="flex items-center justify-between mb-1.5">
-                    <Icon className="w-3.5 h-3.5" />
-                    {isPast && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
+                    <Icon className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    {isPast && <CheckCircle2 className="w-3.5 h-3.5 text-accent-green" strokeWidth={2} />}
                   </div>
                   <p className="text-[11px] font-medium leading-tight">{step.label}</p>
                 </div>
@@ -194,34 +194,34 @@ export const ExperimentView: React.FC = () => {
 
           {/* Step Log Output */}
           {experimentSteps.length > 0 && (
-            <div className="mt-3 p-3.5 rounded-lg bg-slate-900 font-mono text-xs space-y-2 text-slate-200">
-              <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
-                <span className="flex items-center gap-1.5 text-slate-100 font-medium text-xs">
-                  <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="mt-3 p-3.5 rounded-card bg-surface-2 font-mono text-xs space-y-2 text-text border border-border">
+              <div className="flex items-center justify-between text-text-muted border-b border-border pb-2">
+                <span className="flex items-center gap-1.5 text-text font-medium text-xs">
+                  <Terminal className="w-3.5 h-3.5 text-accent-green" strokeWidth={1.75} />
                   <span>Sandbox Subprocess Output</span>
                 </span>
-                <span className="text-[10px] text-slate-400">Target Architecture: Intel Core / x86_64</span>
+                <span className="text-[10px] text-text-faint">Target Architecture: Linux / x86_64</span>
               </div>
 
               {experimentSteps.slice(0, currentExperimentStep + 1).map((s, i) => (
                 <div key={i} className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-400">[{s.step.toUpperCase()}]</span>
-                    <span className="font-semibold text-slate-100">{s.title}</span>
+                    <span className="text-text-faint">[{s.step.toUpperCase()}]</span>
+                    <span className="font-semibold text-text">{s.title}</span>
                   </div>
-                  <p className="text-slate-400 text-[11px] pl-4">{s.description}</p>
+                  <p className="text-text-muted text-[11px] pl-4">{s.description}</p>
                   {s.error && (
-                    <div className="p-2 rounded bg-rose-950/60 border border-rose-600/40 text-rose-300 text-[11px] mt-1 pl-3 font-mono">
+                    <div className="p-2 rounded-card bg-surface border border-accent-coral/40 text-accent-coral text-[11px] mt-1 pl-3 font-mono">
                       <b>Stack Trace: </b> {s.error}
                     </div>
                   )}
                   {s.fix && (
-                    <div className="p-2 rounded bg-amber-950/60 border border-amber-600/40 text-amber-300 text-[11px] mt-1 pl-3 font-mono">
+                    <div className="p-2 rounded-card bg-surface border border-accent-orchid/40 text-accent-orchid text-[11px] mt-1 pl-3 font-mono">
                       <b>Debugger Fix: </b> {s.fix}
                     </div>
                   )}
                   {s.metrics && (
-                    <div className="p-2 rounded bg-emerald-950/50 border border-emerald-600/40 text-emerald-300 text-[11px] mt-1 flex items-center justify-between font-mono">
+                    <div className="p-2 rounded-card bg-surface border border-accent-green/40 text-text text-[11px] mt-1 flex items-center justify-between font-mono">
                       <span>Accuracy: {s.metrics.accuracy}</span>
                       <span>Latency: {s.metrics.latency}</span>
                       <span>Throughput: {s.metrics.throughput}</span>
@@ -234,29 +234,29 @@ export const ExperimentView: React.FC = () => {
         </div>
 
         {/* "What If" Parameter Variation Box */}
-        <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4">
+        <div className="p-4 rounded-panel bg-surface border border-border space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-semibold text-sm text-slate-900 flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-slate-700" />
+              <h3 className="font-semibold text-sm text-text flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-text-muted" strokeWidth={1.75} />
                 <span>Sensitivity Analysis ("What If" Testing)</span>
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-text-muted mt-0.5">
                 Vary experimental hyperparameters and generate a child result node linked to baseline findings.
               </p>
             </div>
             {baseResultNode && (
-              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-surface-2 text-text-muted border border-border">
                 Baseline: {baseResultNode.metrics?.accuracy || '91.2%'} @ 18.4ms
               </span>
             )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1.5">
-              <label className="text-[11px] font-mono text-slate-600 font-medium flex items-center justify-between">
+            <div className="bg-surface-2 p-3 rounded-card border border-border space-y-1.5">
+              <label className="text-[11px] font-mono text-text-muted font-medium flex items-center justify-between">
                 <span>Resolution</span>
-                <span className="text-slate-900 font-semibold">{whatIfImageSize}px</span>
+                <span className="text-text font-semibold">{whatIfImageSize}px</span>
               </label>
               <input
                 type="range"
@@ -265,24 +265,24 @@ export const ExperimentView: React.FC = () => {
                 step="32"
                 value={whatIfImageSize}
                 onChange={(e) => setWhatIfImageSize(Number(e.target.value))}
-                className="w-full accent-blue-600 cursor-pointer"
+                className="w-full accent-[#F2A93B] cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+              <div className="flex justify-between text-[10px] text-text-faint font-mono">
                 <span>32px</span>
                 <span>128px (Base)</span>
                 <span>256px</span>
               </div>
             </div>
 
-            <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1.5">
-              <label className="text-[11px] font-mono text-slate-600 font-medium flex items-center justify-between">
+            <div className="bg-surface-2 p-3 rounded-card border border-border space-y-1.5">
+              <label className="text-[11px] font-mono text-text-muted font-medium flex items-center justify-between">
                 <span>Batch Size</span>
-                <span className="text-slate-900 font-semibold">{whatIfBatchSize}</span>
+                <span className="text-text font-semibold">{whatIfBatchSize}</span>
               </label>
               <select
                 value={whatIfBatchSize}
                 onChange={(e) => setWhatIfBatchSize(Number(e.target.value))}
-                className="w-full bg-white border border-slate-200 rounded-md p-1.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                className="w-full bg-surface border border-border rounded-card p-1.5 text-xs text-text focus:outline-none focus:border-accent-amber"
               >
                 <option value={1}>1 (Single Stream)</option>
                 <option value={8}>8 (Recommended)</option>
@@ -290,17 +290,17 @@ export const ExperimentView: React.FC = () => {
               </select>
             </div>
 
-            <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1.5">
-              <label className="text-[11px] font-mono text-slate-600 font-medium flex items-center justify-between">
+            <div className="bg-surface-2 p-3 rounded-card border border-border space-y-1.5">
+              <label className="text-[11px] font-mono text-text-muted font-medium flex items-center justify-between">
                 <span>Precision</span>
-                <span className="text-slate-900 font-semibold">{whatIfQuantization}</span>
+                <span className="text-text font-semibold">{whatIfQuantization}</span>
               </label>
               <select
                 value={whatIfQuantization}
                 onChange={(e) => setWhatIfQuantization(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-md p-1.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                className="w-full bg-surface border border-border rounded-card p-1.5 text-xs text-text focus:outline-none focus:border-accent-amber"
               >
-                <option value="INT8">INT8 (CPU Accelerated)</option>
+                <option value="INT8">INT8 (Accelerated)</option>
                 <option value="FP16">FP16 Half</option>
                 <option value="FP32">FP32 Full</option>
               </select>
@@ -311,7 +311,7 @@ export const ExperimentView: React.FC = () => {
             <button
               onClick={handleRunWhatIf}
               disabled={isWhatIfRunning || !baseResultNode}
-              className="flex items-center gap-2 px-4 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs shadow-sm disabled:opacity-50 transition-colors"
+              className="h-8 flex items-center gap-2 px-4 rounded-card bg-accent-amber hover:bg-[#E59E30] text-bg font-medium text-xs disabled:opacity-50 transition-colors cursor-pointer"
             >
               {isWhatIfRunning ? (
                 <>
@@ -320,7 +320,7 @@ export const ExperimentView: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Sliders className="w-3.5 h-3.5" />
+                  <Sliders className="w-3.5 h-3.5 text-bg" strokeWidth={1.75} />
                   <span>Re-run Parameter Test & Link</span>
                 </>
               )}
@@ -329,48 +329,48 @@ export const ExperimentView: React.FC = () => {
 
           {/* Side by side comparison cards */}
           {whatIfComparison && (
-            <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-                <span className="font-semibold text-xs text-slate-900 flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4 text-emerald-600" />
+            <div className="p-4 rounded-card bg-surface-2 border border-border space-y-3">
+              <div className="flex items-center justify-between border-b border-border pb-2">
+                <span className="font-semibold text-xs text-text flex items-center gap-1.5">
+                  <TrendingUp className="w-4 h-4 text-accent-green" strokeWidth={1.75} />
                   <span>Comparative Results</span>
                 </span>
-                <span className="text-[10px] text-slate-500 font-mono">Linked to parent on canvas</span>
+                <span className="text-[10px] text-text-faint font-mono">Linked to parent on canvas</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Old Baseline */}
-                <div className="p-3 rounded-md bg-white border border-slate-200 space-y-1.5 shadow-sm">
-                  <span className="text-[10px] uppercase font-mono text-slate-400 font-semibold">Baseline (128px)</span>
+                <div className="p-3 rounded-card bg-surface border border-border space-y-1.5">
+                  <span className="text-[10px] uppercase font-mono text-text-faint font-semibold">Baseline (128px)</span>
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-500">Accuracy (mAP):</span>
-                    <span className="font-semibold text-slate-900">{whatIfComparison.old.accuracy}</span>
+                    <span className="text-text-muted">Accuracy (mAP):</span>
+                    <span className="font-semibold text-text">{whatIfComparison.old.accuracy}</span>
                   </div>
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-500">Latency:</span>
-                    <span className="font-semibold text-slate-900">{whatIfComparison.old.latency}</span>
+                    <span className="text-text-muted">Latency:</span>
+                    <span className="font-semibold text-text">{whatIfComparison.old.latency}</span>
                   </div>
                 </div>
 
                 {/* New Variation */}
-                <div className="p-3 rounded-md bg-white border border-slate-200 space-y-1.5 shadow-sm">
-                  <span className="text-[10px] uppercase font-mono text-blue-600 font-semibold">
+                <div className="p-3 rounded-card bg-surface border border-border space-y-1.5">
+                  <span className="text-[10px] uppercase font-mono text-accent-amber font-semibold">
                     Variation ({whatIfComparison.new.imageSize}px)
                   </span>
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-500">Accuracy (mAP):</span>
-                    <span className="font-semibold text-slate-900">{whatIfComparison.new.accuracy}</span>
+                    <span className="text-text-muted">Accuracy (mAP):</span>
+                    <span className="font-semibold text-text">{whatIfComparison.new.accuracy}</span>
                   </div>
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-slate-500">Latency:</span>
-                    <span className="font-semibold text-blue-600">{whatIfComparison.new.latency}</span>
+                    <span className="text-text-muted">Latency:</span>
+                    <span className="font-semibold text-accent-green">{whatIfComparison.new.latency}</span>
                   </div>
                 </div>
               </div>
 
               {/* Conclusion narrative */}
-              <div className="p-3 rounded bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed font-sans">
-                <span className="font-semibold text-slate-900">Synthesis: </span>
+              <div className="p-3 rounded-card bg-surface border border-border text-xs text-text-muted leading-relaxed font-sans">
+                <span className="font-semibold text-text">Synthesis: </span>
                 {whatIfComparison.conclusion}
               </div>
             </div>
