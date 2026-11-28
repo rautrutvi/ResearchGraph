@@ -21,72 +21,22 @@ interface SourceCardProps {
 const TYPE_CONFIG: Record<
   NodeType,
   {
-    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+    icon: React.ComponentType<{ className?: string; strokeWidth?: number; style?: React.CSSProperties }>;
     label: string;
-    borderAccent: string;
-    iconColor: string;
+    accentColor: string;
+    glowClass: string;
   }
 > = {
-  paper: {
-    icon: FileText,
-    label: 'Paper',
-    borderAccent: 'border-l-accent-sky',
-    iconColor: 'text-accent-sky'
-  },
-  webpage: {
-    icon: Globe,
-    label: 'Webpage',
-    borderAccent: 'border-l-accent-teal',
-    iconColor: 'text-accent-teal'
-  },
-  dataset: {
-    icon: Database,
-    label: 'Dataset',
-    borderAccent: 'border-l-accent-amber',
-    iconColor: 'text-accent-amber'
-  },
-  code: {
-    icon: Code2,
-    label: 'Repository',
-    borderAccent: 'border-l-[#8EA0C0]',
-    iconColor: 'text-[#8EA0C0]'
-  },
-  note: {
-    icon: StickyNote,
-    label: 'Note',
-    borderAccent: 'border-l-[#E6D26A]',
-    iconColor: 'text-[#E6D26A]'
-  },
-  result: {
-    icon: CheckCircle2,
-    label: 'Result',
-    borderAccent: 'border-l-accent-green',
-    iconColor: 'text-accent-green'
-  },
-  failure: {
-    icon: HelpCircle,
-    label: 'Failure',
-    borderAccent: 'border-l-accent-coral',
-    iconColor: 'text-accent-coral'
-  },
-  fix: {
-    icon: HelpCircle,
-    label: 'Fix',
-    borderAccent: 'border-l-accent-orchid',
-    iconColor: 'text-accent-orchid'
-  },
-  question: {
-    icon: HelpCircle,
-    label: 'Question',
-    borderAccent: 'border-l-accent-rose',
-    iconColor: 'text-accent-rose'
-  },
-  group: {
-    icon: FileText,
-    label: 'Group',
-    borderAccent: 'border-l-text-faint',
-    iconColor: 'text-text-muted'
-  }
+  paper: { icon: FileText, label: 'Paper', accentColor: '#5AA9FF', glowClass: 'card-glow-blue' },
+  webpage: { icon: Globe, label: 'Webpage', accentColor: '#2EC4B6', glowClass: 'card-glow-teal' },
+  dataset: { icon: Database, label: 'Dataset', accentColor: '#F2A93B', glowClass: 'card-glow-amber' },
+  code: { icon: Code2, label: 'Repository', accentColor: '#8EA0C0', glowClass: 'card-glow-blue' },
+  note: { icon: StickyNote, label: 'Note', accentColor: '#E6D26A', glowClass: 'card-glow-amber' },
+  result: { icon: CheckCircle2, label: 'Result', accentColor: '#6FCF6A', glowClass: 'card-glow-green' },
+  failure: { icon: HelpCircle, label: 'Failure', accentColor: '#FF6B5B', glowClass: 'card-glow-coral' },
+  fix: { icon: HelpCircle, label: 'Fix', accentColor: '#B58CFF', glowClass: 'card-glow-orchid' },
+  question: { icon: HelpCircle, label: 'Question', accentColor: '#F472A8', glowClass: 'card-glow-coral' },
+  group: { icon: FileText, label: 'Group', accentColor: '#6B7385', glowClass: '' },
 };
 
 export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
@@ -95,27 +45,35 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
   const config = TYPE_CONFIG[node.type] || TYPE_CONFIG.paper;
   const Icon = config.icon;
 
-  const handleCardClick = () => {
-    setSelectedNodeId(node.id);
-  };
-
   return (
     <div
       id={`card-${node.id}`}
-      onClick={handleCardClick}
+      onClick={() => setSelectedNodeId(node.id)}
       draggable
-      onDragStart={(e) => {
-        e.dataTransfer.setData('text/plain', node.id);
+      onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
+      className={`relative group rounded-lg p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter ${config.glowClass}`}
+      style={{
+        backgroundColor: 'var(--surface-2)',
+        borderLeft: `4px solid ${config.accentColor}`,
+        border: isSelected ? '1.5px solid var(--amber)' : '1px solid var(--border)',
+        borderLeftWidth: '4px',
+        borderLeftColor: config.accentColor,
+        boxShadow: isSelected ? '0 0 0 2px rgba(242,169,59,0.25)' : undefined,
       }}
-      className={`relative group bg-surface-2 rounded-card border-l-[3px] ${config.borderAccent} border border-border p-3 transition-colors duration-120 hover:bg-surface-3 hover:border-border-strong cursor-grab active:cursor-grabbing select-none ${
-        isSelected ? 'border-accent-amber ring-1 ring-accent-amber' : ''
-      }`}
     >
       {/* Top Meta Header */}
-      <div className="flex items-center justify-between mb-1.5">
-        <div className="flex items-center gap-1.5">
-          <Icon className={`w-3.5 h-3.5 ${config.iconColor}`} strokeWidth={1.75} />
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-text-muted">
+      <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center gap-2">
+          <div
+            className="w-6 h-6 rounded-md flex items-center justify-center"
+            style={{ backgroundColor: `${config.accentColor}20` }}
+          >
+            <Icon className="w-3.5 h-3.5" style={{ color: config.accentColor }} strokeWidth={1.75} />
+          </div>
+          <span
+            className="text-[10px] font-bold uppercase tracking-widest"
+            style={{ color: config.accentColor }}
+          >
             {config.label}
           </span>
         </div>
@@ -127,18 +85,17 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="p-1 rounded text-text-faint hover:text-accent-amber transition-colors"
+              className="p-1 rounded transition-colors"
+              style={{ color: 'var(--text-faint)' }}
               title="Open publication"
             >
               <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
             </a>
           )}
           <button
-            onClick={(e) => {
-              e.stopPropagation();
-              deleteNode(node.id);
-            }}
-            className="p-1 rounded text-text-faint hover:text-accent-coral transition-colors"
+            onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
+            className="p-1 rounded transition-colors hover:opacity-80"
+            style={{ color: 'var(--text-faint)' }}
             title="Remove source"
           >
             <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -146,23 +103,28 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
         </div>
       </div>
 
-      {/* Title & Short Description */}
+      {/* Title & Description */}
       <div className="space-y-1">
-        <h4 className="font-medium text-xs text-text line-clamp-2 leading-snug">
+        <h4 className="font-semibold text-xs line-clamp-2 leading-snug" style={{ color: 'var(--text)' }}>
           {node.title}
         </h4>
-        <p className="text-[11px] text-text-muted line-clamp-2 leading-relaxed">
+        <p className="text-[11px] line-clamp-2 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
           {node.summary}
         </p>
       </div>
 
       {/* Tags & Quick Actions */}
-      <div className="mt-2.5 pt-2 border-t border-border flex items-center justify-between">
+      <div className="mt-2.5 pt-2 flex items-center justify-between" style={{ borderTop: '1px solid var(--border)' }}>
         <div className="flex items-center gap-1 overflow-hidden max-w-[170px]">
           {node.tags.slice(0, 2).map((t) => (
             <span
               key={t}
-              className="px-1.5 py-0.5 rounded bg-surface border border-border text-text-faint font-mono text-[10px] truncate"
+              className="px-1.5 py-0.5 rounded-md font-mono text-[10px] truncate"
+              style={{
+                backgroundColor: `${config.accentColor}15`,
+                color: config.accentColor,
+                border: `1px solid ${config.accentColor}30`,
+              }}
             >
               #{t}
             </span>
@@ -171,14 +133,12 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
 
         {(node.type === 'paper' || node.type === 'code') && (
           <button
-            onClick={(e) => {
-              e.stopPropagation();
-              runExperimentSequence(node.id);
-            }}
-            className="flex items-center gap-1 px-2 py-1 rounded-card bg-accent-amber hover:bg-[#E59E30] text-bg text-[11px] font-medium transition-colors duration-120 cursor-pointer"
-            title="Run reproduction benchmark in Lane 4"
+            onClick={(e) => { e.stopPropagation(); runExperimentSequence(node.id); }}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all duration-150 cursor-pointer hover:opacity-90"
+            style={{ backgroundColor: 'var(--amber)', color: 'var(--bg)' }}
+            title="Run reproduction benchmark"
           >
-            <FlaskConical className="w-3 h-3 text-bg" strokeWidth={1.75} />
+            <FlaskConical className="w-3 h-3" strokeWidth={1.75} />
             <span>Reproduce</span>
           </button>
         )}
