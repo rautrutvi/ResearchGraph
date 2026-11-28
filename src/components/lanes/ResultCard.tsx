@@ -51,7 +51,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
       className="relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
-        backgroundColor: isHovered ? '#3E9874' : isSelected ? '#3E9874' : '#12704F',
+        backgroundColor: isHovered ? '#34D399' : isSelected ? '#34D399' : '#10B981',
       }}
     >
       {/* Top Header */}
@@ -59,7 +59,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-[4px] flex items-center justify-center font-bold"
-            style={{ backgroundColor: '#093D2D' }}
+            style={{ backgroundColor: '#047857' }}
           >
             <Icon className="w-3.5 h-3.5 text-white" strokeWidth={2} />
           </div>
@@ -70,7 +70,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded-[4px] text-white hover:bg-[#3E9874] transition-colors"
+          className="p-1 rounded-[4px] text-white hover:bg-[#34D399] transition-colors"
           title="Remove result"
         >
           <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -83,7 +83,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       </h4>
 
       {/* Description */}
-      <p className="text-[11px] line-clamp-3 leading-relaxed mb-2 font-normal" style={{ color: '#D2F5E6' }}>
+      <p className="text-[11px] line-clamp-3 leading-relaxed mb-2 font-normal" style={{ color: '#D1FAE5' }}>
         {node.summary}
       </p>
 
@@ -92,10 +92,10 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div
           className="p-2.5 rounded-[10px] text-[10px] font-mono mb-2 font-bold text-white"
           style={{
-            backgroundColor: '#E5484D',
+            backgroundColor: '#EF4444',
           }}
         >
-          <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-[#FFE3CC]">
+          <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-[#FFEDD5]">
             Error Captured:
           </span>
           {node.experimentData.errorLog}
@@ -107,31 +107,31 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div
           className="p-2.5 rounded-[10px] text-[10px] font-mono mb-2 font-bold"
           style={{
-            backgroundColor: '#A98BEA',
-            color: '#1E0B44',
+            backgroundColor: '#E9D5FF',
+            color: '#2E1065',
           }}
         >
-          <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-[#1E0B44]">
+          <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-[#2E1065]">
             Remediation:
           </span>
           {node.experimentData.fixLog}
         </div>
       )}
 
-      {/* Metric Number Tiles - Inner Box (--green-inner #7FD9AE, dark mono text #052A1D) */}
+      {/* Metric Number Tiles - Inner Box (--green-inner #A7F3D0, dark mono text #064E3B) */}
       {node.metrics && (
         <div className="grid grid-cols-2 gap-2 my-2">
           {node.metrics.accuracy && (
             <div
               className="rounded-[10px] p-2.5 text-center"
               style={{
-                backgroundColor: '#7FD9AE',
+                backgroundColor: '#A7F3D0',
               }}
             >
-              <span className="text-[9px] uppercase font-mono font-bold block mb-0.5 text-[#052A1D]">
+              <span className="text-[9px] uppercase font-mono font-bold block mb-0.5 text-[#064E3B]">
                 Accuracy
               </span>
-              <span className="text-xl font-bold font-mono tracking-tight text-[#052A1D]">
+              <span className="text-xl font-bold font-mono tracking-tight text-[#064E3B]">
                 {node.metrics.accuracy}
               </span>
             </div>
@@ -140,13 +140,13 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
             <div
               className="rounded-[10px] p-2.5 text-center"
               style={{
-                backgroundColor: '#7FD9AE',
+                backgroundColor: '#A7F3D0',
               }}
             >
-              <span className="text-[9px] uppercase font-mono font-bold block mb-0.5 text-[#052A1D]">
+              <span className="text-[9px] uppercase font-mono font-bold block mb-0.5 text-[#064E3B]">
                 Latency
               </span>
-              <span className="text-xl font-bold font-mono tracking-tight text-[#052A1D]">
+              <span className="text-xl font-bold font-mono tracking-tight text-[#064E3B]">
                 {node.metrics.latency}
               </span>
             </div>
@@ -173,12 +173,12 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
             <div
               className="rounded-[10px] p-2.5 space-y-2"
               style={{
-                backgroundColor: '#7FD9AE',
+                backgroundColor: '#A7F3D0',
               }}
             >
-              <div className="flex items-center justify-between text-xs font-bold text-[#052A1D]">
+              <div className="flex items-center justify-between text-xs font-bold text-[#064E3B]">
                 <span>Vary Dimension:</span>
-                <span className="font-mono text-[#052A1D] text-sm">{sliderVal}px</span>
+                <span className="font-mono text-[#064E3B] text-sm">{sliderVal}px</span>
               </div>
               <input
                 type="range"
@@ -203,9 +203,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); setShowWhatIfControls(false); }}
-                  className="h-7 px-2 text-[10px] font-bold rounded-[6px] text-white cursor-pointer hover:bg-[#0E543C]"
+                  className="h-7 px-2 text-[10px] font-bold rounded-[6px] text-white cursor-pointer hover:bg-[#064E3B]"
                   style={{
-                    backgroundColor: '#093D2D',
+                    backgroundColor: '#047857',
                   }}
                 >
                   Close
@@ -216,20 +216,20 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         </div>
       )}
 
-      {/* Answer Box - Inner Box (--green-inner #7FD9AE, dark text #052A1D, radius 10px) */}
+      {/* Answer Box - Inner Box (--green-inner #A7F3D0, dark text #064E3B, radius 10px) */}
       {isAnswer && (
         <div
           className="p-2.5 rounded-[10px] text-xs my-1"
           style={{
-            backgroundColor: '#7FD9AE',
-            color: '#052A1D',
+            backgroundColor: '#A7F3D0',
+            color: '#064E3B',
           }}
         >
-          <div className="flex items-center gap-1.5 font-bold mb-0.5 text-[#052A1D]">
-            <Award className="w-4 h-4 text-[#052A1D]" strokeWidth={2} />
+          <div className="flex items-center gap-1.5 font-bold mb-0.5 text-[#064E3B]">
+            <Award className="w-4 h-4 text-[#064E3B]" strokeWidth={2} />
             <span>Optimal Strategy Verified</span>
           </div>
-          <p className="text-[10px] leading-relaxed font-normal text-[#052A1D]">
+          <p className="text-[10px] leading-relaxed font-normal text-[#064E3B]">
             Satisfies all constraints with zero performance regressions.
           </p>
         </div>

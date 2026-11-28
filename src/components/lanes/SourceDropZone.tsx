@@ -92,14 +92,14 @@ export const SourceDropZone: React.FC = () => {
 
   return (
     <div className="space-y-2.5">
-      {/* Drop Zone: Solid fill #2A55B8, switches to #5C8DE8 on drag. No borders. */}
+      {/* Drop Zone: Solid fill #3B82F6, switches to #BFDBFE on drag. No borders. */}
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className="relative rounded-[12px] p-3 text-center cursor-pointer select-none"
         style={{
-          backgroundColor: isDragging ? '#5C8DE8' : '#2A55B8',
+          backgroundColor: isDragging ? '#BFDBFE' : '#3B82F6',
         }}
         onClick={() => {
           const input = document.getElementById('source-file-upload') as HTMLInputElement;
@@ -129,18 +129,18 @@ export const SourceDropZone: React.FC = () => {
           <span className="text-xs font-bold text-white">
             Drag papers here or click to upload
           </span>
-          <span className="text-[10px] font-medium" style={{ color: '#D3E0FF' }}>
+          <span className="text-[10px] font-medium" style={{ color: '#E0E7FF' }}>
             PDF, arXiv links, GitHub URLs, notes
           </span>
         </div>
       </div>
 
-      {/* Paste-URL Row: Inner Box (--blue-inner #5C8DE8, dark text #0B1B3F, radius 10px) */}
+      {/* Paste-URL Row: Inner Box (--blue-inner #BFDBFE, dark text #0B1B3F, radius 10px) */}
       <form
         onSubmit={handleLinkSubmit}
         className="space-y-2 p-2.5 rounded-[10px]"
         style={{
-          backgroundColor: '#5C8DE8',
+          backgroundColor: '#BFDBFE',
         }}
       >
         <div className="relative">
@@ -155,16 +155,16 @@ export const SourceDropZone: React.FC = () => {
             onChange={(e) => setLinkInput(e.target.value)}
             placeholder="Paste URL, arXiv link or title..."
             disabled={isSubmitting}
-            className="w-full rounded-[6px] pl-8 pr-2.5 py-1.5 text-xs text-white focus:outline-none placeholder-[#D3E0FF]"
+            className="w-full rounded-[6px] pl-8 pr-2.5 py-1.5 text-xs text-white focus:outline-none placeholder-[#E0E7FF]"
             style={{
-              backgroundColor: '#2A55B8',
+              backgroundColor: '#3B82F6',
               color: '#FFFFFF',
             }}
             onFocus={(e) => {
-              e.target.style.backgroundColor = '#3D68C8';
+              e.target.style.backgroundColor = '#60A5FA';
             }}
             onBlur={(e) => {
-              e.target.style.backgroundColor = '#2A55B8';
+              e.target.style.backgroundColor = '#3B82F6';
             }}
           />
         </div>
@@ -173,7 +173,7 @@ export const SourceDropZone: React.FC = () => {
           {/* Type Selector */}
           <div
             className="flex items-center p-0.5 rounded-[6px]"
-            style={{ backgroundColor: '#2A55B8' }}
+            style={{ backgroundColor: '#3B82F6' }}
           >
             {typeButtons.map((btn) => (
               <button
@@ -182,8 +182,8 @@ export const SourceDropZone: React.FC = () => {
                 onClick={() => setSelectedType(btn.type)}
                 className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold"
                 style={{
-                  backgroundColor: selectedType === btn.type ? '#17316F' : 'transparent',
-                  color: selectedType === btn.type ? '#FFFFFF' : '#D3E0FF',
+                  backgroundColor: selectedType === btn.type ? '#1D4ED8' : 'transparent',
+                  color: selectedType === btn.type ? '#FFFFFF' : '#E0E7FF',
                 }}
               >
                 {btn.label}
@@ -213,9 +213,9 @@ export const SourceDropZone: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowNoteModal(true)}
-            className="h-7 w-7 rounded-[6px] flex items-center justify-center text-white cursor-pointer hover:bg-[#3D68C8] transition-colors"
+            className="h-7 w-7 rounded-[6px] flex items-center justify-center text-white cursor-pointer hover:bg-[#60A5FA] transition-colors"
             style={{
-              backgroundColor: '#2A55B8',
+              backgroundColor: '#3B82F6',
             }}
             title="Write a note"
           >
@@ -230,7 +230,7 @@ export const SourceDropZone: React.FC = () => {
           <div
             className="w-full max-w-md p-5 space-y-4 rounded-[14px]"
             style={{
-              backgroundColor: '#17316F',
+              backgroundColor: '#2563EB',
             }}
           >
             <div className="flex items-center justify-between pb-1">

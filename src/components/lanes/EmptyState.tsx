@@ -12,20 +12,20 @@ interface EmptyStateProps {
 
 const schemeColors = {
   blue: {
-    bg: '#2A55B8',
-    mutedText: '#D3E0FF',
+    bg: '#3B82F6',
+    mutedText: '#E0E7FF',
   },
   purple: {
-    bg: '#5B2DA8',
-    mutedText: '#E4D9FF',
+    bg: '#8B5CF6',
+    mutedText: '#EDE9FE',
   },
   orange: {
-    bg: '#9A4812',
-    mutedText: '#FFE3CC',
+    bg: '#F97316',
+    mutedText: '#FFEDD5',
   },
   green: {
-    bg: '#12704F',
-    mutedText: '#D2F5E6',
+    bg: '#10B981',
+    mutedText: '#D1FAE5',
   },
 };
 

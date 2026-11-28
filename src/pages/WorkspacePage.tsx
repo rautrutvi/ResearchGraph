@@ -160,7 +160,7 @@ export const WorkspacePage: React.FC = () => {
                 <div
                   className="relative z-10 rounded-[12px] p-3 space-y-2 select-none"
                   style={{
-                    backgroundColor: '#12704F',
+                    backgroundColor: '#10B981',
                   }}
                 >
                   <div className="flex items-center justify-between">
@@ -170,7 +170,7 @@ export const WorkspacePage: React.FC = () => {
                     </span>
                     <span
                       className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold"
-                      style={{ backgroundColor: '#2FBF71', color: '#14161B' }}
+                      style={{ backgroundColor: '#22C55E', color: '#14161B' }}
                     >
                       OPTIMAL
                     </span>
@@ -180,18 +180,18 @@ export const WorkspacePage: React.FC = () => {
                     {answerCard.title}
                   </h4>
 
-                  <p className="text-[11px] leading-relaxed font-normal" style={{ color: '#D2F5E6' }}>
+                  <p className="text-[11px] leading-relaxed font-normal" style={{ color: '#D1FAE5' }}>
                     {answerCard.summary}
                   </p>
 
                   <div
                     className="p-2.5 rounded-[10px] text-[11px] font-normal"
                     style={{
-                      backgroundColor: '#7FD9AE',
-                      color: '#052A1D',
+                      backgroundColor: '#A7F3D0',
+                      color: '#064E3B',
                     }}
                   >
-                    <span className="font-bold text-[#052A1D]">Recommendation: </span>
+                    <span className="font-bold text-[#064E3B]">Recommendation: </span>
                     {answerCard.recommendation}
                   </div>
                 </div>

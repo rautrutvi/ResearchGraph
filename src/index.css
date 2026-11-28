@@ -5,43 +5,43 @@
 :root {
   --bg: #14161B;
 
-  /* INPUT lane (blue) */
-  --blue-lane: #17316F;
-  --blue-card: #2A55B8;
-  --blue-card-hover: #3D68C8;
-  --blue-inner: #5C8DE8;
+  /* INPUT lane (blue) - Bright Solid */
+  --blue-lane: #2563EB;
+  --blue-card: #3B82F6;
+  --blue-card-hover: #60A5FA;
+  --blue-inner: #BFDBFE;
   --blue-inner-text: #0B1B3F;
-  --blue-muted: #D3E0FF;
+  --blue-muted: #E0E7FF;
 
-  /* SUMMARIES lane (purple) */
-  --purple-lane: #371868;
-  --purple-card: #5B2DA8;
-  --purple-card-hover: #7B52C0;
-  --purple-inner: #A98BEA;
-  --purple-inner-text: #1E0B44;
-  --purple-muted: #E4D9FF;
+  /* SUMMARIES lane (purple) - Bright Solid */
+  --purple-lane: #7C3AED;
+  --purple-card: #8B5CF6;
+  --purple-card-hover: #A855F7;
+  --purple-inner: #E9D5FF;
+  --purple-inner-text: #2E1065;
+  --purple-muted: #EDE9FE;
 
-  /* GROUPS AND LINKS lane (orange) */
-  --orange-lane: #5A2606;
-  --orange-card: #9A4812;
-  --orange-card-hover: #BA6B34;
-  --orange-inner: #F0A868;
-  --orange-inner-text: #3A1700;
-  --orange-muted: #FFE3CC;
+  /* GROUPS AND LINKS lane (orange) - Bright Solid */
+  --orange-lane: #EA580C;
+  --orange-card: #F97316;
+  --orange-card-hover: #FB923C;
+  --orange-inner: #FED7AA;
+  --orange-inner-text: #7C2D12;
+  --orange-muted: #FFEDD5;
 
-  /* RESULTS lane (green) */
-  --green-lane: #093D2D;
-  --green-card: #12704F;
-  --green-card-hover: #3E9874;
-  --green-inner: #7FD9AE;
-  --green-inner-text: #052A1D;
-  --green-muted: #D2F5E6;
+  /* RESULTS lane (green) - Bright Solid */
+  --green-lane: #059669;
+  --green-card: #10B981;
+  --green-card-hover: #34D399;
+  --green-inner: #A7F3D0;
+  --green-inner-text: #064E3B;
+  --green-muted: #D1FAE5;
 
   /* Action & Status colors */
   --amber: #F2A93B;
   --amber-dark: #14161B;
-  --success: #2FBF71;
-  --danger: #E5484D;
+  --success: #22C55E;
+  --danger: #EF4444;
 
   /* Neutrals for TopBar & SidePanel */
   --surface: #1B1E25;
