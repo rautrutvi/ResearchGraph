@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#14161B',
+        bg: '#F1F5F9',
         blue: {
           lane: '#2563EB',
           card: '#DBEAFE',
