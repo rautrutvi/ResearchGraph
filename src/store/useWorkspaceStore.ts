@@ -170,17 +170,28 @@ const loadSavedState = () => {
 
 const saved = loadSavedState();
 
+const defaultAnswerCard: AnswerCardData = {
+  title: 'Synthesized Answer: FlashAttention-2 + AWQ INT4',
+  summary: 'Recommendation: FlashAttention-2 with INT4 weight quantization is the optimal choice. It maintains 91.8% MMLU accuracy while running in 16.4ms/token.',
+  recommendation: 'Satisfies all constraints (<30ms, >90% accuracy). Ideal for deployment on commodity GPUs.',
+  metrics: {
+    accuracy: '91.8% MMLU',
+    latency: '16.4ms',
+    score: 'Optimal'
+  }
+};
+
 export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-  nodes: saved?.nodes || SEED_NODES,
-  edges: saved?.edges || SEED_EDGES,
+  nodes: (saved?.nodes && saved.nodes.length > 0) ? saved.nodes : computeTidyPositions(SAMPLE_PROJECT_DATA.nodes),
+  edges: (saved?.edges && saved.edges.length > 0) ? saved.edges : SAMPLE_PROJECT_DATA.edges,
   agents: saved?.agents || INITIAL_AGENTS,
-  agentActions: saved?.agentActions || INITIAL_ACTIONS,
+  agentActions: (saved?.agentActions && saved.agentActions.length > 0) ? saved.agentActions : SAMPLE_PROJECT_DATA.actions,
   controllerFeed: saved?.controllerFeed || INITIAL_CONTROLLER_FEED,
 
-  researchQuestion: saved?.researchQuestion || '',
-  constraints: saved?.constraints || [],
+  researchQuestion: saved?.researchQuestion || SAMPLE_PROJECT_DATA.question,
+  constraints: (saved?.constraints && saved.constraints.length > 0) ? saved.constraints : SAMPLE_PROJECT_DATA.constraints,
   isDarkMode: saved?.isDarkMode || false,
-  answerCard: saved?.answerCard || null,
+  answerCard: saved?.answerCard !== undefined ? saved.answerCard : defaultAnswerCard,
 
   selectedNodeId: null,
   searchQuery: '',

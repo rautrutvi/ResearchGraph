@@ -49,11 +49,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       onMouseLeave={() => setIsHovered(false)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative z-10 rounded-[10px] p-3 cursor-grab active:cursor-grabbing select-none"
+      className="relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
-        backgroundColor: isHovered ? '#187A5A' : '#11694D',
-        border: isSelected ? '2px solid #F2A93B' : '1px solid #2FA27B',
-        boxShadow: '0 1px 2px #00000066',
+        backgroundColor: isHovered ? '#3E9874' : isSelected ? '#3E9874' : '#12704F',
       }}
     >
       {/* Top Header */}
@@ -61,7 +59,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-[4px] flex items-center justify-center font-bold"
-            style={{ backgroundColor: '#0B4F3A', border: '1px solid #2FA27B' }}
+            style={{ backgroundColor: '#093D2D' }}
           >
             <Icon className="w-3.5 h-3.5 text-white" strokeWidth={2} />
           </div>
@@ -72,7 +70,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded-[4px] text-white hover:bg-[#1F8A66] transition-colors"
+          className="p-1 rounded-[4px] text-white hover:bg-[#3E9874] transition-colors"
           title="Remove result"
         >
           <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -92,13 +90,12 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       {/* Failure Stack Trace - Inner Box */}
       {isFailure && node.experimentData?.errorLog && (
         <div
-          className="p-2 rounded-[8px] text-[10px] font-mono mb-2 font-bold text-white"
+          className="p-2.5 rounded-[10px] text-[10px] font-mono mb-2 font-bold text-white"
           style={{
-            backgroundColor: '#8A1F1F',
-            border: '1px solid #E5484D',
+            backgroundColor: '#E5484D',
           }}
         >
-          <span className="block text-[9px] uppercase tracking-wider mb-0.5" style={{ color: '#FFE3CC' }}>
+          <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-[#FFE3CC]">
             Error Captured:
           </span>
           {node.experimentData.errorLog}
@@ -108,56 +105,48 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       {/* Fix Patch - Inner Box */}
       {isFix && node.experimentData?.fixLog && (
         <div
-          className="p-2 rounded-[8px] text-[10px] font-mono mb-2 font-bold text-white"
+          className="p-2.5 rounded-[10px] text-[10px] font-mono mb-2 font-bold"
           style={{
-            backgroundColor: '#7340C8',
-            border: '1px solid #8554DB',
+            backgroundColor: '#A98BEA',
+            color: '#1E0B44',
           }}
         >
-          <span className="block text-[9px] uppercase tracking-wider mb-0.5" style={{ color: '#E4D9FF' }}>
+          <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-[#1E0B44]">
             Remediation:
           </span>
           {node.experimentData.fixLog}
         </div>
       )}
 
-      {/* Metric Number Tiles - Inner Box (--green-inner, big mono white numbers, tiny uppercase label in --green-muted-text) */}
+      {/* Metric Number Tiles - Inner Box (--green-inner #7FD9AE, dark mono text #052A1D) */}
       {node.metrics && (
         <div className="grid grid-cols-2 gap-2 my-2">
           {node.metrics.accuracy && (
             <div
-              className="rounded-[8px] p-2 text-center"
+              className="rounded-[10px] p-2.5 text-center"
               style={{
-                backgroundColor: '#1F8A66',
-                border: '1px solid #2FA27B',
+                backgroundColor: '#7FD9AE',
               }}
             >
-              <span
-                className="text-[9px] uppercase font-mono font-bold block mb-0.5"
-                style={{ color: '#D2F5E6' }}
-              >
+              <span className="text-[9px] uppercase font-mono font-bold block mb-0.5 text-[#052A1D]">
                 Accuracy
               </span>
-              <span className="text-xl font-bold font-mono tracking-tight text-white">
+              <span className="text-xl font-bold font-mono tracking-tight text-[#052A1D]">
                 {node.metrics.accuracy}
               </span>
             </div>
           )}
           {node.metrics.latency && (
             <div
-              className="rounded-[8px] p-2 text-center"
+              className="rounded-[10px] p-2.5 text-center"
               style={{
-                backgroundColor: '#1F8A66',
-                border: '1px solid #2FA27B',
+                backgroundColor: '#7FD9AE',
               }}
             >
-              <span
-                className="text-[9px] uppercase font-mono font-bold block mb-0.5"
-                style={{ color: '#D2F5E6' }}
-              >
+              <span className="text-[9px] uppercase font-mono font-bold block mb-0.5 text-[#052A1D]">
                 Latency
               </span>
-              <span className="text-xl font-bold font-mono tracking-tight text-white">
+              <span className="text-xl font-bold font-mono tracking-tight text-[#052A1D]">
                 {node.metrics.latency}
               </span>
             </div>
@@ -165,9 +154,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         </div>
       )}
 
-      {/* What-If Sensitivity Testing Control */}
+      {/* What-If Sensitivity Testing Control - No divider line */}
       {!isFailure && !isFix && !isAnswer && (
-        <div className="mt-2 pt-2" style={{ borderTop: '1px solid #2FA27B' }}>
+        <div className="mt-2 pt-1">
           {!showWhatIfControls ? (
             <button
               onClick={(e) => { e.stopPropagation(); setShowWhatIfControls(true); }}
@@ -175,7 +164,6 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
               style={{
                 backgroundColor: '#F2A93B',
                 color: '#14161B',
-                boxShadow: '0 1px 2px #00000066',
               }}
             >
               <Sliders className="w-3.5 h-3.5" strokeWidth={2} />
@@ -183,15 +171,14 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
             </button>
           ) : (
             <div
-              className="rounded-[8px] p-2.5 space-y-2"
+              className="rounded-[10px] p-2.5 space-y-2"
               style={{
-                backgroundColor: '#1F8A66',
-                border: '1px solid #2FA27B',
+                backgroundColor: '#7FD9AE',
               }}
             >
-              <div className="flex items-center justify-between text-xs font-bold text-white">
+              <div className="flex items-center justify-between text-xs font-bold text-[#052A1D]">
                 <span>Vary Dimension:</span>
-                <span className="font-mono text-white text-sm">{sliderVal}px</span>
+                <span className="font-mono text-[#052A1D] text-sm">{sliderVal}px</span>
               </div>
               <input
                 type="range"
@@ -216,10 +203,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); setShowWhatIfControls(false); }}
-                  className="h-7 px-2 text-[10px] font-bold rounded-[6px] text-white cursor-pointer"
+                  className="h-7 px-2 text-[10px] font-bold rounded-[6px] text-white cursor-pointer hover:bg-[#0E543C]"
                   style={{
-                    backgroundColor: '#0B4F3A',
-                    border: '1px solid #2FA27B',
+                    backgroundColor: '#093D2D',
                   }}
                 >
                   Close
@@ -230,20 +216,20 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         </div>
       )}
 
-      {/* Answer Box - Inner Box */}
+      {/* Answer Box - Inner Box (--green-inner #7FD9AE, dark text #052A1D, radius 10px) */}
       {isAnswer && (
         <div
-          className="p-2.5 rounded-[8px] text-xs my-1"
+          className="p-2.5 rounded-[10px] text-xs my-1"
           style={{
-            backgroundColor: '#1F8A66',
-            border: '1px solid #2FA27B',
+            backgroundColor: '#7FD9AE',
+            color: '#052A1D',
           }}
         >
-          <div className="flex items-center gap-1.5 font-bold mb-0.5 text-white">
-            <Award className="w-4 h-4 text-white" strokeWidth={2} />
+          <div className="flex items-center gap-1.5 font-bold mb-0.5 text-[#052A1D]">
+            <Award className="w-4 h-4 text-[#052A1D]" strokeWidth={2} />
             <span>Optimal Strategy Verified</span>
           </div>
-          <p className="text-[10px] leading-relaxed font-normal" style={{ color: '#D2F5E6' }}>
+          <p className="text-[10px] leading-relaxed font-normal text-[#052A1D]">
             Satisfies all constraints with zero performance regressions.
           </p>
         </div>

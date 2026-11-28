@@ -6,36 +6,36 @@
   --bg: #14161B;
 
   /* INPUT lane (blue) */
-  --blue-lane: #1D3F8F;
-  --blue-card: #2B54B5;
-  --blue-card-hover: #335FC3;
-  --blue-inner: #3B6BD0;
-  --blue-muted-text: #D3E0FF;
-  --blue-border: #4A7BE0;
+  --blue-lane: #17316F;
+  --blue-card: #2A55B8;
+  --blue-card-hover: #3D68C8;
+  --blue-inner: #5C8DE8;
+  --blue-inner-text: #0B1B3F;
+  --blue-muted: #D3E0FF;
 
   /* SUMMARIES lane (purple) */
-  --purple-lane: #43207F;
+  --purple-lane: #371868;
   --purple-card: #5B2DA8;
-  --purple-card-hover: #6737B8;
-  --purple-inner: #7340C8;
-  --purple-muted-text: #E4D9FF;
-  --purple-border: #8554DB;
+  --purple-card-hover: #7B52C0;
+  --purple-inner: #A98BEA;
+  --purple-inner-text: #1E0B44;
+  --purple-muted: #E4D9FF;
 
   /* GROUPS AND LINKS lane (orange) */
-  --orange-lane: #6E2E08;
-  --orange-card: #8F4210;
-  --orange-card-hover: #A44E12;
-  --orange-inner: #B85A14;
-  --orange-muted-text: #FFE3CC;
-  --orange-border: #D06E22;
+  --orange-lane: #5A2606;
+  --orange-card: #9A4812;
+  --orange-card-hover: #BA6B34;
+  --orange-inner: #F0A868;
+  --orange-inner-text: #3A1700;
+  --orange-muted: #FFE3CC;
 
   /* RESULTS lane (green) */
-  --green-lane: #0B4F3A;
-  --green-card: #11694D;
-  --green-card-hover: #187A5A;
-  --green-inner: #1F8A66;
-  --green-muted-text: #D2F5E6;
-  --green-border: #2FA27B;
+  --green-lane: #093D2D;
+  --green-card: #12704F;
+  --green-card-hover: #3E9874;
+  --green-inner: #7FD9AE;
+  --green-inner-text: #052A1D;
+  --green-muted: #D2F5E6;
 
   /* Action & Status colors */
   --amber: #F2A93B;
@@ -47,8 +47,6 @@
   --surface: #1B1E25;
   --surface-2: #232733;
   --surface-3: #2B3040;
-  --border: #2F3544;
-  --border-strong: #3E465A;
   --text: #E8EAEE;
   --text-muted: #9AA3B2;
   --text-faint: #6B7385;
@@ -121,8 +119,8 @@
 
 /* Solid status chips */
 .chip-running {
-  background-color: #3B6BD0;
-  color: #FFFFFF;
+  background-color: #5C8DE8;
+  color: #0B1B3F;
 }
 .chip-awaiting {
   background-color: #F2A93B;
@@ -139,5 +137,4 @@
 .chip-paused {
   background-color: #3E465A;
   color: #E8EAEE;
-  border: 1px solid #4A7BE0;
 }

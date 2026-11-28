@@ -122,7 +122,6 @@ export const WorkspacePage: React.FC = () => {
                   style={{
                     backgroundColor: '#F2A93B',
                     color: '#14161B',
-                    boxShadow: '0 1px 2px #00000066',
                   }}
                 >
                   <Link2 className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={2} />
@@ -159,11 +158,9 @@ export const WorkspacePage: React.FC = () => {
             >
               {answerCard && (
                 <div
-                  className="relative z-10 rounded-[10px] p-3 space-y-2 select-none"
+                  className="relative z-10 rounded-[12px] p-3 space-y-2 select-none"
                   style={{
-                    backgroundColor: '#11694D',
-                    border: '1px solid #2FA27B',
-                    boxShadow: '0 1px 2px #00000066',
+                    backgroundColor: '#12704F',
                   }}
                 >
                   <div className="flex items-center justify-between">
@@ -188,13 +185,13 @@ export const WorkspacePage: React.FC = () => {
                   </p>
 
                   <div
-                    className="p-2 rounded-[8px] text-[11px] font-normal text-white"
+                    className="p-2.5 rounded-[10px] text-[11px] font-normal"
                     style={{
-                      backgroundColor: '#1F8A66',
-                      border: '1px solid #2FA27B',
+                      backgroundColor: '#7FD9AE',
+                      color: '#052A1D',
                     }}
                   >
-                    <span className="font-bold text-white">Recommendation: </span>
+                    <span className="font-bold text-[#052A1D]">Recommendation: </span>
                     {answerCard.recommendation}
                   </div>
                 </div>

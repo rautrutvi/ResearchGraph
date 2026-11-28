@@ -12,23 +12,19 @@ interface EmptyStateProps {
 
 const schemeColors = {
   blue: {
-    bg: '#2B54B5',
-    border: '1.5px dashed #4A7BE0',
+    bg: '#2A55B8',
     mutedText: '#D3E0FF',
   },
   purple: {
     bg: '#5B2DA8',
-    border: '1.5px dashed #8554DB',
     mutedText: '#E4D9FF',
   },
   orange: {
-    bg: '#8F4210',
-    border: '1.5px dashed #D06E22',
+    bg: '#9A4812',
     mutedText: '#FFE3CC',
   },
   green: {
-    bg: '#11694D',
-    border: '1.5px dashed #2FA27B',
+    bg: '#12704F',
     mutedText: '#D2F5E6',
   },
 };
@@ -45,11 +41,9 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 
   return (
     <div
-      className="p-3.5 rounded-[10px] text-left space-y-2.5 select-none my-1"
+      className="p-3.5 rounded-[12px] text-left space-y-2.5 select-none my-1"
       style={{
         backgroundColor: colors.bg,
-        border: colors.border,
-        boxShadow: '0 1px 2px #00000066',
       }}
     >
       <div className="flex items-center gap-2">
@@ -70,7 +64,6 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           style={{
             backgroundColor: '#F2A93B',
             color: '#14161B',
-            boxShadow: '0 1px 2px #00000066',
           }}
         >
           <span>{actionText}</span>

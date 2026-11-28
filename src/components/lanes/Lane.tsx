@@ -14,32 +14,36 @@ interface LaneProps {
 
 const colorTheme = {
   blue: {
-    laneBg: '#1D3F8F',
-    border: '1px solid #4A7BE0',
-    innerBg: '#3B6BD0',
+    laneBg: '#17316F',
+    cardBg: '#2A55B8',
+    innerBg: '#5C8DE8',
+    innerText: '#0B1B3F',
     mutedText: '#D3E0FF',
-    dragOverBg: '#2B54B5',
+    dragOverBg: '#224699',
   },
   purple: {
-    laneBg: '#43207F',
-    border: '1px solid #8554DB',
-    innerBg: '#7340C8',
+    laneBg: '#371868',
+    cardBg: '#5B2DA8',
+    innerBg: '#A98BEA',
+    innerText: '#1E0B44',
     mutedText: '#E4D9FF',
-    dragOverBg: '#5B2DA8',
+    dragOverBg: '#482088',
   },
   orange: {
-    laneBg: '#6E2E08',
-    border: '1px solid #D06E22',
-    innerBg: '#B85A14',
+    laneBg: '#5A2606',
+    cardBg: '#9A4812',
+    innerBg: '#F0A868',
+    innerText: '#3A1700',
     mutedText: '#FFE3CC',
-    dragOverBg: '#8F4210',
+    dragOverBg: '#76340B',
   },
   green: {
-    laneBg: '#0B4F3A',
-    border: '1px solid #2FA27B',
-    innerBg: '#1F8A66',
+    laneBg: '#093D2D',
+    cardBg: '#12704F',
+    innerBg: '#7FD9AE',
+    innerText: '#052A1D',
     mutedText: '#D2F5E6',
-    dragOverBg: '#11694D',
+    dragOverBg: '#0E543C',
   },
 };
 
@@ -79,20 +83,13 @@ export const Lane: React.FC<LaneProps> = ({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="flex-1 min-w-[240px] max-w-[360px] flex flex-col rounded-[12px] overflow-hidden select-none"
+      className="flex-1 min-w-[240px] max-w-[360px] flex flex-col rounded-[14px] overflow-hidden select-none"
       style={{
         backgroundColor: isDragOver ? theme.dragOverBg : theme.laneBg,
-        border: theme.border,
-        boxShadow: '0 1px 2px #00000066',
       }}
     >
-      {/* Lane Header - Sits on the lane color itself, separated by 1px solid border */}
-      <div
-        className="px-4 py-3 shrink-0"
-        style={{
-          borderBottom: theme.border,
-        }}
-      >
+      {/* Lane Header - Flat solid fill with no divider line */}
+      <div className="px-4 py-3 shrink-0">
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-2">
             <Icon className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
@@ -105,8 +102,7 @@ export const Lane: React.FC<LaneProps> = ({
             className="px-2 py-0.5 rounded-[6px] text-xs font-mono font-bold"
             style={{
               backgroundColor: theme.innerBg,
-              color: '#FFFFFF',
-              border: theme.border,
+              color: theme.innerText,
             }}
           >
             {count}
@@ -122,7 +118,7 @@ export const Lane: React.FC<LaneProps> = ({
       </div>
 
       {/* Lane Content Container */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-3 relative precision-scrollbar">
+      <div className="flex-1 overflow-y-auto p-3 space-y-2.5 relative precision-scrollbar">
         {children}
       </div>
     </div>

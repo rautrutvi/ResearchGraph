@@ -77,61 +77,7 @@ export const ConnectorOverlay: React.FC<{ containerRef: React.RefObject<HTMLDivE
     };
   }, [calculateLines, containerRef]);
 
-  if (lines.length === 0) return null;
-
-  return (
-    <svg
-      className="absolute inset-0 pointer-events-none z-10 overflow-visible w-full h-full"
-    >
-      {lines.map((line) => {
-        const dx = Math.abs(line.toX - line.fromX) * 0.5;
-        const pathData = `M ${line.fromX} ${line.fromY} C ${line.fromX + dx} ${line.fromY}, ${line.toX - dx} ${line.toY}, ${line.toX} ${line.toY}`;
-        const midX = (line.fromX + line.toX) / 2;
-        const midY = (line.fromY + line.toY) / 2;
-
-        return (
-          <g key={line.id} className="transition-all duration-120">
-            <path
-              d={pathData}
-              fill="none"
-              stroke={line.suggested ? '#F59E0B' : '#94A3B8'}
-              strokeWidth={2.5}
-              strokeDasharray={line.suggested ? '6 4' : undefined}
-              opacity={1}
-            />
-
-            {line.suggested && (
-              <foreignObject
-                x={midX - 58}
-                y={midY - 14}
-                width={116}
-                height={28}
-                className="overflow-visible pointer-events-auto"
-              >
-                <div className="flex items-center justify-center gap-1 bg-[#1E293B] border-2 border-amber-500 px-2 py-0.5 rounded-lg text-[10px] select-none shadow-xl">
-                  <span className="text-amber-300 font-mono text-[9px] mr-0.5 font-bold">
-                    Suggested
-                  </span>
-                  <button
-                    onClick={() => acceptSuggestedEdge(line.id)}
-                    className="p-1 rounded bg-emerald-500 text-black hover:bg-emerald-400 transition-colors cursor-pointer"
-                    title="Accept connection"
-                  >
-                    <Check className="w-3 h-3" strokeWidth={3} />
-                  </button>
-                  <button
-                    onClick={() => rejectSuggestedEdge(line.id)}
-                    className="p-1 rounded bg-red-600 text-white hover:bg-red-500 transition-colors cursor-pointer"
-                    title="Reject"
-                  >
-                    <X className="w-3 h-3" strokeWidth={3} />
-                  </button>
-                </div>
-              </foreignObject>
-            )}
-          </g>
-        );
-      })}
-    </svg>
-  );
+  // User rule: Hide curved connector lines between and behind the lanes.
+  // Store data, edges and action logic remain completely untouched.
+  return null;
 };

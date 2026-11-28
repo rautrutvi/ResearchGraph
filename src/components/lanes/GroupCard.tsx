@@ -35,11 +35,9 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
       onMouseLeave={() => setIsHovered(false)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative z-10 rounded-[10px] p-3 cursor-grab active:cursor-grabbing select-none"
+      className="relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
-        backgroundColor: isHovered ? '#A44E12' : '#8F4210',
-        border: isSelected ? '2px solid #F2A93B' : '1px solid #D06E22',
-        boxShadow: '0 1px 2px #00000066',
+        backgroundColor: isHovered ? '#BA6B34' : isSelected ? '#BA6B34' : '#9A4812',
       }}
     >
       {/* Top Header */}
@@ -47,7 +45,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-[4px] flex items-center justify-center font-bold"
-            style={{ backgroundColor: '#6E2E08', border: '1px solid #D06E22' }}
+            style={{ backgroundColor: '#5A2606' }}
           >
             <Layers className="w-3.5 h-3.5 text-white" strokeWidth={2} />
           </div>
@@ -58,7 +56,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded-[4px] text-white hover:bg-[#B85A14] transition-colors"
+          className="p-1 rounded-[4px] text-white hover:bg-[#BA6B34] transition-colors"
           title="Remove group"
         >
           <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -73,17 +71,16 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
         {node.summary}
       </p>
 
-      {/* Suggested Links - Inner Box (--orange-inner, 1px --orange-border, radius 8px) */}
+      {/* Suggested Links - Inner Box (--orange-inner #F0A868, dark text #3A1700, radius 10px) */}
       {suggestedEdges.length > 0 && (
         <div
-          className="rounded-[8px] p-2 space-y-1.5 mb-2"
+          className="rounded-[10px] p-2.5 space-y-1.5 mb-2"
           style={{
-            backgroundColor: '#B85A14',
-            border: '1px solid #D06E22',
+            backgroundColor: '#F0A868',
           }}
         >
-          <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white">
-            <Link2 className="w-3.5 h-3.5 text-white" strokeWidth={2} />
+          <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#3A1700]">
+            <Link2 className="w-3.5 h-3.5 text-[#3A1700]" strokeWidth={2} />
             <span>Suggested Link</span>
           </div>
 
@@ -92,8 +89,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
               key={edge.id}
               className="flex items-center justify-between gap-1 p-1.5 rounded-[6px] text-xs"
               style={{
-                backgroundColor: '#8F4210',
-                border: '1px solid #D06E22',
+                backgroundColor: '#9A4812',
               }}
             >
               <span className="font-mono truncate max-w-[110px] text-[10px] font-bold text-white">
@@ -132,16 +128,12 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
         </div>
       )}
 
-      {/* Footer Tags: background = --orange-lane, 1px --orange-border, white text, radius 6px */}
-      <div
-        className="pt-2 flex items-center justify-between text-[10px]"
-        style={{ borderTop: '1px solid #D06E22' }}
-      >
+      {/* Footer Tags: background = --orange-lane #5A2606, white text, radius 6px */}
+      <div className="pt-1.5 flex items-center justify-between text-[10px]">
         <span
           className="px-2 py-0.5 rounded-[6px] font-mono text-[9px] font-bold text-white"
           style={{
-            backgroundColor: '#6E2E08',
-            border: '1px solid #D06E22',
+            backgroundColor: '#5A2606',
           }}
         >
           By Clusterer
@@ -149,8 +141,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
         <span
           className="px-2 py-0.5 rounded-[6px] font-mono text-[9px] font-bold text-white"
           style={{
-            backgroundColor: '#6E2E08',
-            border: '1px solid #D06E22',
+            backgroundColor: '#5A2606',
           }}
         >
           Mapped
