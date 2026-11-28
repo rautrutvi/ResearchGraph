@@ -26,18 +26,24 @@ export const ExperimentView: React.FC = () => {
     runWhatIfSequence,
     whatIfComparison,
     isWhatIfRunning,
-    setActiveScreen
+    setActiveScreen,
+    loadSampleProject
   } = useWorkspaceStore();
 
-  const [selectedPaperId, setSelectedPaperId] = useState<string>('node-p1');
+  const papers = nodes.filter((n) => n.type === 'paper' || n.type === 'code');
+  const [selectedPaperId, setSelectedPaperId] = useState<string>(papers[0]?.id || '');
   const [whatIfImageSize, setWhatIfImageSize] = useState<number>(64);
   const [whatIfBatchSize, setWhatIfBatchSize] = useState<number>(8);
   const [whatIfQuantization, setWhatIfQuantization] = useState<string>('INT8');
 
-  const papers = nodes.filter((n) => n.type === 'paper');
+  React.useEffect(() => {
+    if (!selectedPaperId && papers.length > 0) {
+      setSelectedPaperId(papers[0].id);
+    }
+  }, [papers, selectedPaperId]);
 
   const resultNodes = nodes.filter((n) => n.type === 'result');
-  const baseResultNode = resultNodes.find((n) => n.id === 'node-res-1') || resultNodes[0];
+  const baseResultNode = resultNodes[0];
 
   const handleRunReproduce = async () => {
     await runExperimentSequence(selectedPaperId);
@@ -98,25 +104,37 @@ export const ExperimentView: React.FC = () => {
               Target Architecture
             </span>
             <div className="flex items-center gap-3">
-              <select
-                value={selectedPaperId}
-                onChange={(e) => setSelectedPaperId(e.target.value)}
-                disabled={isExperimentRunning}
-                className="bg-slate-50 border border-slate-200 rounded-md px-3 py-1.5 text-xs text-slate-900 font-medium focus:outline-none focus:border-blue-600 min-w-[320px]"
-              >
-                {papers.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.title}
-                  </option>
-                ))}
-              </select>
+              {papers.length > 0 ? (
+                <select
+                  value={selectedPaperId}
+                  onChange={(e) => setSelectedPaperId(e.target.value)}
+                  disabled={isExperimentRunning}
+                  className="bg-slate-50 border border-slate-200 rounded-md px-3 py-1.5 text-xs text-slate-900 font-medium focus:outline-none focus:border-blue-600 min-w-[320px]"
+                >
+                  {papers.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.title}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-slate-500 italic">No papers or code added yet.</span>
+                  <button
+                    onClick={loadSampleProject}
+                    className="px-2.5 py-1 rounded bg-purple-50 text-purple-700 text-xs font-semibold hover:bg-purple-100 border border-purple-200"
+                  >
+                    Load Sample Project
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={handleRunReproduce}
-              disabled={isExperimentRunning}
+              disabled={isExperimentRunning || papers.length === 0}
               className="flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-sm disabled:opacity-50 transition-colors"
             >
               {isExperimentRunning ? (

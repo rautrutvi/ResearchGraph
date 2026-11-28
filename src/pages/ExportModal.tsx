@@ -13,15 +13,15 @@ interface ExportModalProps {
 }
 
 export const ExportModal: React.FC<ExportModalProps> = ({ onClose }) => {
-  const { nodes, edges } = useWorkspaceStore();
+  const { nodes, edges, researchQuestion, constraints } = useWorkspaceStore();
   const [markdown, setMarkdown] = useState('');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    api.exportWorkspace(nodes, edges).then((md) => {
+    api.exportWorkspace(nodes, edges, researchQuestion, constraints).then((md) => {
       setMarkdown(md);
     });
-  }, [nodes, edges]);
+  }, [nodes, edges, researchQuestion, constraints]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(markdown);

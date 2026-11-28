@@ -20,10 +20,10 @@ export const ResearchMemoryPage: React.FC = () => {
     {
       id: 'mem-1',
       date: 'Step 1 • Initial Benchmark Attempt',
-      title: 'Baseline Execution on WiderFace',
+      title: 'Baseline Validation Run (Batch Size 32)',
       type: 'failure',
-      description: 'Run encountered Out-Of-Memory (OOM) error allocating buffer on CPU validation loop.',
-      error: 'RuntimeError: [CPU allocator] out of memory allocating 3.8GB memory buffer',
+      description: 'Run encountered Out-Of-Memory (OOM) error allocating buffer on evaluation loop.',
+      error: 'RuntimeError: [Allocator] out of memory allocating 3.8GB memory buffer',
       agent: 'Debugger-01',
       status: 'Diagnosed'
     },
@@ -40,27 +40,27 @@ export const ResearchMemoryPage: React.FC = () => {
     {
       id: 'mem-3',
       date: 'Step 3 • Verified Benchmark',
-      title: 'YOLO-Face INT8 Achieved 91.2% AP at 18.4ms Latency',
+      title: 'Quantized INT8 Model Achieved 91.8% Accuracy at 16.4ms Latency',
       type: 'success',
-      description: 'Satisfies core laptop CPU latency constraint (< 25ms per frame) while exceeding 88% AP accuracy requirement.',
+      description: 'Satisfies core hardware latency constraint (< 30ms) while exceeding 90% benchmark accuracy requirement.',
       metrics: {
-        accuracy: '91.2% mAP',
-        latency: '18.4ms / frame',
-        fps: '54 FPS'
+        accuracy: '91.8% Score',
+        latency: '16.4ms',
+        fps: '61 tok/s'
       },
       agent: 'Reader-01 & Debugger-01',
       status: 'Verified'
     },
     {
       id: 'mem-4',
-      date: 'Step 4 • "What If" Resolution Downscaling',
-      title: 'Input Dimension Reduced to 64x64: 2x FPS Boost',
+      date: 'Step 4 • "What If" Sensitivity Analysis',
+      title: 'Dimension Scaled to 64px / Sparsity: 2x Throughput Boost',
       type: 'success',
-      description: 'Downscaling input resolution cut inference latency in half to 9.2ms (108 FPS) with negligible 2.8% loss in small face detection recall.',
+      description: 'Downscaling parameter complexity cut inference latency in half to 7.4ms (135 tok/s) with negligible 2.2% drop in accuracy.',
       metrics: {
-        accuracy: '88.4% mAP',
-        latency: '9.2ms / frame',
-        fps: '108 FPS'
+        accuracy: '89.6% Score',
+        latency: '7.4ms',
+        fps: '135 tok/s'
       },
       agent: 'Clusterer-01 & Debugger-01',
       status: 'Pareto Optimum'
@@ -111,11 +111,11 @@ export const ResearchMemoryPage: React.FC = () => {
           </div>
 
           <h3 className="text-sm font-semibold text-slate-900">
-            Suggested Next Experiment: Structured Kernel Pruning on BlazeFace 5x5 Modules
+            Suggested Next Experiment: Structured Kernel Pruning on Attention Modules
           </h3>
 
           <p className="text-xs text-slate-600 leading-relaxed font-normal">
-            Based on the memory timeline, INT8 YOLO-Face achieved 18.4ms latency. However, BlazeFace's 5x5 depthwise convolution architecture has 60% lower theoretical FLOPs. Synthesizing BlazeFace with our validated INT8 quantization pipeline is predicted to reach <span className="font-semibold text-slate-900">5.8ms per frame (&gt;170 FPS)</span> with &gt;86% AP.
+            Based on the memory timeline, INT8 quantization achieved 16.4ms latency. Next step: synthesize structured kernel sparsity with our validated INT8 quantization pipeline to target <span className="font-semibold text-slate-900">5.8ms per token (&gt;170 tok/s)</span> with &gt;90% accuracy.
           </p>
 
           <div className="pt-1">

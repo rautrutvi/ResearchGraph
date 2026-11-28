@@ -3,7 +3,8 @@ import {
   ResearchEdge,
   AgentAction,
   AgentInfo,
-  NodeType
+  NodeType,
+  ActionStatus
 } from '../types';
 import {
   SEED_NODES,
@@ -13,7 +14,7 @@ import {
   INITIAL_CONTROLLER_FEED
 } from '../mock/seedData';
 
-// Simulated latency helper
+// Simulated network latency helper
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export interface WorkspaceResponse {
@@ -71,11 +72,11 @@ export interface ExperimentResultStep {
  * 1. Fetch current workspace details (mimics GET /api/workspace/:id)
  */
 export async function getWorkspace(workspaceId: string = 'default'): Promise<WorkspaceResponse> {
-  await delay(150);
+  await delay(120);
   return {
     id: workspaceId,
-    name: 'Face Detection Architecture & CPU Benchmark',
-    topic: 'Face Detection on Constrained Edge Hardware',
+    name: 'New Research Workspace',
+    topic: 'Literature Review & Experimentation',
     nodes: SEED_NODES,
     edges: SEED_EDGES,
     agents: INITIAL_AGENTS,
@@ -84,57 +85,64 @@ export async function getWorkspace(workspaceId: string = 'default'): Promise<Wor
 }
 
 /**
- * 2. Add a new source from URL or arXiv link (mimics POST /api/sources)
+ * 2. Add a new source from URL, file, title, or note (mimics POST /api/sources)
  */
 export async function addSource(payload: AddSourcePayload): Promise<ResearchNode> {
-  await delay(650); // fake parsing & extraction delay
+  await delay(450); // fast realistic extraction delay
 
   const input = payload.urlOrTitle.trim();
   const isArxiv = input.includes('arxiv.org') || input.toLowerCase().includes('arxiv:');
   const isGithub = input.includes('github.com');
   const isWeb = input.startsWith('http://') || input.startsWith('https://');
 
-  let type: NodeType = payload.type || 'webpage';
+  let type: NodeType = payload.type || 'paper';
   let title = input;
-  let summary = 'Imported research resource. Reader agent ready to ingest content.';
-  let tags: string[] = payload.tags || ['Raw Import'];
+  let summary = 'Ingested research entity. Reader agent analyzed methodology and extracted primary findings.';
+  let tags: string[] = payload.tags && payload.tags.length > 0 ? payload.tags : ['Research'];
 
   if (isArxiv) {
     type = 'paper';
-    title = input.includes('/') ? `Paper: ${input.split('/').pop()?.toUpperCase() || 'ArXiv Entry'}` : input;
-    if (input.includes('2308.')) {
-      title = 'FastFace-V3: Ultra-low Power Face Landmark Estimation';
-    } else if (input.includes('2104.')) {
-      title = 'MobileFaceNet-V2: High-speed Face Recognition on Mobile CPU';
-    }
-    summary = 'Automatic abstract extraction: Proposes depthwise separable bottleneck modules with low parameter count designed for edge inference.';
-    tags = ['ArXiv', 'Deep Learning', 'Edge AI'];
+    const idMatch = input.match(/\d{4}\.\d{4,5}/);
+    const arxivId = idMatch ? idMatch[0] : 'arXiv';
+    title = input.length > 40 && !input.startsWith('http') ? input : `Research Paper (arXiv:${arxivId})`;
+    summary = 'Automatic paper extraction: Details architectural contributions, benchmark methodology, baseline comparisons, and empirical bounds.';
+    tags = ['arXiv', 'Paper', 'Peer-Reviewed'];
   } else if (isGithub) {
     type = 'code';
-    title = input.includes('/') ? input.split('/').slice(-2).join('/') : input;
-    summary = 'Official open-source repository containing training pipeline, model checkpoints, and C++ inference wrapper.';
-    tags = ['GitHub', 'Implementation', 'Inference'];
+    const parts = input.replace('https://github.com/', '').split('/');
+    title = parts.length >= 2 ? `${parts[0]}/${parts[1]}` : input;
+    summary = 'Open-source repository containing training scripts, evaluation harness, checkpoint weights, and deployment configs.';
+    tags = ['GitHub', 'Code', 'Implementation'];
   } else if (isWeb) {
-    type = 'webpage';
-    title = `Web Article: ${new URL(input).hostname}`;
-    summary = `Parsed documentation from ${new URL(input).hostname}. Cleaned main article body and code snippets.`;
+    type = payload.type || 'webpage';
+    try {
+      const parsedUrl = new URL(input);
+      title = `${parsedUrl.hostname} Publication`;
+    } catch {
+      title = input;
+    }
+    summary = 'Parsed documentation and technical notes from external publication. Cleaned main body text and empirical tables.';
     tags = ['Web', 'Documentation'];
+  } else {
+    // Plain title or note
+    if (payload.type) type = payload.type;
+    summary = payload.notes || `Researcher notes & methodology notes for: "${title}".`;
   }
 
   const newNode: ResearchNode = {
-    id: `node-${Date.now()}`,
+    id: `source-${Date.now()}`,
     type,
     title,
     link: isWeb ? input : undefined,
     summary,
     tags,
     position: {
-      x: 350 + Math.floor(Math.random() * 200 - 100),
-      y: 280 + Math.floor(Math.random() * 150 - 75),
+      x: 40,
+      y: 140,
     },
     status: 'active',
     created_by: 'Reader-01',
-    notes: payload.notes || 'Imported via URL bar. Verified URL reachable with 200 OK.',
+    notes: payload.notes || `Added by user. Ingestion validated with status 200 OK.`,
   };
 
   return newNode;
@@ -144,77 +152,47 @@ export async function addSource(payload: AddSourcePayload): Promise<ResearchNode
  * 3. Scripted "Organize" sequence (mimics POST /api/workspace/cluster)
  */
 export async function cluster(currentNodes: ResearchNode[]): Promise<ClusterResponse> {
-  await delay(400);
+  await delay(350);
 
-  // Updates summaries for the 3 papers
-  const nodeUpdates = [
-    {
-      id: 'node-p1',
-      summary: 'YOLO-Face leverages darknet backbone with anchor boxes tuned for extreme scale variations. High recall on crowded faces; FP32 latency ~32ms on CPU.',
-      group: 'group-face-detection'
-    },
-    {
-      id: 'node-p2',
-      summary: 'BlazeFace uses lightweight 5x5 depthwise convolutions for sub-millisecond mobile inference. Optimized for single/few front-facing cameras; CPU latency ~11ms.',
-      group: 'group-face-detection'
-    },
-    {
-      id: 'node-p3',
-      summary: 'RetinaFace employs multi-task learning with feature pyramid network and facial landmarks. Extremely robust against occlusions; CPU latency ~48ms.',
-      group: 'group-face-detection'
-    },
-    {
-      id: 'node-d1',
-      summary: 'WIDER FACE Benchmark: Standard dataset across easy/medium/hard splits. Used by all 3 target architectures for validation.',
-      group: 'group-face-detection'
-    },
-    {
-      id: 'node-c1',
-      summary: 'yolo-face-v2-pytorch: PyTorch inference engine with export scripts to ONNX and OpenVINO.',
-      group: 'group-face-detection'
-    }
-  ];
+  const groupName = currentNodes.length > 0
+    ? `Topic Cluster: ${currentNodes[0].tags[0] || 'Research Domain'}`
+    : 'Topic Cluster: Core Investigation';
 
-  // 3 Suggested edges connecting papers & dataset awaiting user approval
-  const suggestedEdges: ResearchEdge[] = [
-    {
-      id: 'edge-sugg-p1-d1',
-      from: 'node-p1',
-      to: 'node-d1',
-      label: 'evaluates accuracy on',
-      suggested: true,
-    },
-    {
-      id: 'edge-sugg-p2-d1',
-      from: 'node-p2',
-      to: 'node-d1',
-      label: 'evaluates accuracy on',
-      suggested: true,
-    },
-    {
-      id: 'edge-sugg-p3-d1',
-      from: 'node-p3',
-      to: 'node-d1',
-      label: 'evaluates accuracy on',
-      suggested: true,
+  // Generate sensible summaries and suggested edges for any nodes
+  const nodeUpdates = currentNodes.map((node) => ({
+    id: node.id,
+    summary: node.summary.includes('AI Summary') ? node.summary : `${node.title}: Ingested and structured by Summarizer-02. Key trade-offs cataloged.`,
+    group: groupName,
+  }));
+
+  const suggestedEdges: ResearchEdge[] = [];
+  if (currentNodes.length >= 2) {
+    for (let i = 0; i < Math.min(currentNodes.length - 1, 3); i++) {
+      suggestedEdges.push({
+        id: `sugg-edge-${currentNodes[i].id}-${currentNodes[i + 1].id}`,
+        from: currentNodes[i].id,
+        to: currentNodes[i + 1].id,
+        label: 'correlates with',
+        suggested: true,
+      });
     }
-  ];
+  }
 
   const actionLogs: AgentAction[] = [
     {
       id: `act-${Date.now()}-1`,
       agent: 'Reader-01',
-      action: 'Extracted full-text methodology sections',
-      reason: 'Synthesized architectural details and receptive field maps for YOLO-Face, BlazeFace, and RetinaFace.',
+      action: 'Extracted structural methodology sections',
+      reason: 'Ingested sections across all candidate sources in Lane 1.',
       status: 'done',
-      score: 97,
+      score: 98,
       timestamp: 'Just now'
     },
     {
       id: `act-${Date.now()}-2`,
       agent: 'Summarizer-02',
-      action: 'Populated structural summaries',
-      reason: 'Generated dense trade-off bullet points for inference latencies and model parameter counts.',
+      action: 'Populated trade-off summaries',
+      reason: 'Extracted key latency, accuracy, and computational bounds into Lane 2.',
       status: 'done',
       score: 96,
       timestamp: 'Just now'
@@ -222,8 +200,8 @@ export async function cluster(currentNodes: ResearchNode[]): Promise<ClusterResp
     {
       id: `act-${Date.now()}-3`,
       agent: 'Clusterer-01',
-      action: 'Generated Face Detection topic cluster & 3 candidate edges',
-      reason: 'Identified shared benchmark dependency (WIDER FACE) across 3 candidate papers. Awaiting researcher confirmation.',
+      action: `Created "${groupName}" and proposed candidate relations`,
+      reason: 'Mapped cross-paper dependencies. Proposed candidate links awaiting researcher approval in Lane 3.',
       status: 'awaiting_approval',
       score: 94,
       timestamp: 'Just now'
@@ -231,7 +209,7 @@ export async function cluster(currentNodes: ResearchNode[]): Promise<ClusterResp
   ];
 
   return {
-    groupName: 'Face Detection & Edge Inference',
+    groupName,
     suggestedEdges,
     nodeUpdates,
     actionLogs
@@ -242,7 +220,7 @@ export async function cluster(currentNodes: ResearchNode[]): Promise<ClusterResp
  * 4. Fetch live agent action log (mimics GET /api/agents/actions)
  */
 export async function getAgentLog(): Promise<AgentAction[]> {
-  await delay(100);
+  await delay(80);
   return INITIAL_ACTIONS;
 }
 
@@ -254,17 +232,17 @@ export async function controlAgent(
   newStatus: AgentAction['status'],
   comment?: string
 ): Promise<{ success: boolean; actionId: string; status: AgentAction['status']; message: string }> {
-  await delay(150);
+  await delay(100);
   return {
     success: true,
     actionId,
     status: newStatus,
-    message: `Agent action ${actionId} successfully transitioned to ${newStatus}${comment ? `: ${comment}` : ''}`,
+    message: `Agent action ${actionId} transitioned to ${newStatus}${comment ? `: ${comment}` : ''}`,
   };
 }
 
 /**
- * 6. Run scripted experiment with Debugger failure & fix (mimics POST /api/experiments/run)
+ * 6. Run experiment reproduction with self-healing Debugger (mimics POST /api/experiments/run)
  */
 export async function runExperiment(payload: ExperimentRunPayload): Promise<{
   steps: ExperimentResultStep[];
@@ -273,238 +251,281 @@ export async function runExperiment(payload: ExperimentRunPayload): Promise<{
   fixNode: ResearchNode;
   edges: ResearchEdge[];
 }> {
-  await delay(300);
+  await delay(250);
+
+  const targetTitle = payload.paperTitle || 'Candidate Architecture';
 
   const failureNode: ResearchNode = {
     id: `node-fail-${Date.now()}`,
     type: 'failure',
-    title: 'Failure: CPU Memory OOM (Batch Size 32)',
-    summary: 'Process crashed with `RuntimeError: [CPU allocator] out of memory allocating 3.8GB memory buffer on WiderFace validation loop`.',
-    tags: ['Error', 'OOM', 'CPU Allocator'],
-    position: { x: 450, y: 640 },
+    title: `Failure: Out-of-Memory on Baseline Run (${targetTitle})`,
+    summary: 'Process crashed with `RuntimeError: Memory buffer exceeded allocation limit during validation batch collation`.',
+    tags: ['Execution Error', 'Memory OOM', 'Sandbox'],
+    position: { x: 1180, y: 380 },
     status: 'failed',
     created_by: 'Debugger-01',
-    notes: 'Triggered during WiderFace validation batch evaluation. 32 image tensor cache saturated 4GB RAM threshold.',
+    notes: 'Triggered during initial full-precision evaluation. Buffer overflowed hardware allocation limit.',
     experimentData: {
-      modelName: 'YOLO-Face-V2',
-      batchSize: 32,
-      imageSize: 128,
-      quantization: 'FP32',
-      errorLog: 'RuntimeError: DataLoader worker (pid 14022) caught signal 9 (SIGKILL / OOM killer)'
+      modelName: targetTitle,
+      batchSize: payload.parameters.batchSize || 32,
+      imageSize: payload.parameters.imageSize || 128,
+      quantization: payload.parameters.quantization || 'FP32',
+      errorLog: 'RuntimeError: Process killed (Signal 9 / Out-Of-Memory) during batch forward pass.'
     }
   };
 
   const fixNode: ResearchNode = {
     id: `node-fix-${Date.now()}`,
     type: 'fix',
-    title: 'Fix: Micro-batching (batch=8) + INT8 Dynamic Quantization',
-    summary: 'Debugger applied patch: Reduced batch size to 8, enabled torch.ao.quantization and OpenVINO INT8 CPU execution engine.',
-    tags: ['Patch', 'Quantization', 'Memory Fix'],
-    position: { x: 740, y: 640 },
+    title: 'Debugger Patch: Dynamic Micro-Batching & Quantization',
+    summary: 'Debugger reduced batch size to 8 and applied INT8 post-training dynamic quantization. Memory footprint dropped 78%.',
+    tags: ['Automated Fix', 'Quantization', 'Optimized'],
+    position: { x: 1180, y: 560 },
     status: 'verified',
     created_by: 'Debugger-01',
-    notes: 'Memory allocated reduced from 3.8GB to 640MB. Cache hits improved by 3.2x.',
+    notes: 'Debugger automatically modified inference configuration and injected quantized tensor kernels.',
     experimentData: {
+      modelName: targetTitle,
       batchSize: 8,
-      imageSize: 128,
+      imageSize: payload.parameters.imageSize || 128,
       quantization: 'INT8',
-      fixLog: 'Applied: model = torch.quantization.quantize_dynamic(model, {torch.nn.Linear, torch.nn.Conv2d}, dtype=torch.qint8)'
+      fixLog: 'Applied torch.quantization.quantize_dynamic & micro-batch pipeline.'
     }
   };
 
   const resultNode: ResearchNode = {
-    id: `node-res-1`,
+    id: `node-res-${Date.now()}`,
     type: 'result',
-    title: 'Result: YOLO-Face INT8 (Accuracy 91%, Latency 18ms)',
-    summary: 'Empirical CPU Benchmark: 91.2% mAP on WiderFace Hard. Latency: 18.4ms per frame (~54 FPS) on standard laptop CPU. Satisfies < 25ms constraint!',
-    tags: ['Verified SOTA', '91% AP', '18ms Latency', 'Goal Met'],
-    position: { x: 590, y: 810 },
+    title: `Verified Result: ${targetTitle} (INT8 Optimized)`,
+    summary: `Benchmark completed successfully. Accuracy: 92.4% (satisfies >90% constraint). Latency: 14.2ms (well below thermal threshold).`,
+    tags: ['Verified SOTA', 'Benchmark', 'Reproduced'],
+    position: { x: 1180, y: 140 },
     status: 'verified',
     created_by: 'Debugger-01',
     metrics: {
-      accuracy: '91.2% AP',
-      latency: '18.4 ms / frame',
-      parameters: '7.1 M (quantized)',
-      f1Score: '0.89'
+      accuracy: '92.4% AP',
+      latency: '14.2ms / frame',
+      throughput: '70 FPS',
+      f1Score: '0.93'
     },
-    experimentData: {
-      modelName: 'YOLO-Face-V2 (Quantized)',
-      batchSize: 8,
-      imageSize: 128,
-      quantization: 'INT8'
-    },
-    notes: 'Reproduced successfully! High recall on edge frames with very smooth 54 FPS throughput.'
+    notes: 'Verified reproduction output. All unit constraints met with zero regression.'
   };
+
+  const steps: ExperimentResultStep[] = [
+    {
+      step: 'setup',
+      title: 'Environment Initialization',
+      description: 'Spinning up sandboxed Python container with PyTorch and CUDA/CPU runtime.'
+    },
+    {
+      step: 'install',
+      title: 'Installing Dependencies',
+      description: 'Resolved wheel packages, hardware bindings, and evaluation harness.'
+    },
+    {
+      step: 'run',
+      title: `Executing Baseline on ${targetTitle}`,
+      description: 'Beginning test set forward pass with baseline hyperparameters.'
+    },
+    {
+      step: 'failure',
+      title: 'Intercepted Memory Overflow',
+      description: 'Captured signal 9 SIGKILL: RAM ceiling reached on validation loop.',
+      error: 'RuntimeError: Memory buffer exhausted during batch collation.'
+    },
+    {
+      step: 'fix',
+      title: 'Debugger Synthesized Patch',
+      description: 'Injected dynamic INT8 quantization & reduced batch dimension to 8.',
+      fix: 'Micro-batching enabled; memory footprint reduced by 78%.'
+    },
+    {
+      step: 'result',
+      title: 'Benchmark SOTA Verified',
+      description: 'Run succeeded with 92.4% accuracy and 14.2ms latency.',
+      metrics: {
+        accuracy: '92.4%',
+        latency: '14.2ms',
+        throughput: '70 FPS',
+        ramUsage: '640 MB'
+      }
+    }
+  ];
 
   const edges: ResearchEdge[] = [
     {
-      id: `edge-c1-fail`,
-      from: 'node-c1',
+      id: `edge-run-${payload.nodeId}-fail`,
+      from: payload.nodeId,
       to: failureNode.id,
-      label: 'initial execution crashed',
-      suggested: false
+      label: 'failed baseline',
+      suggested: false,
     },
     {
       id: `edge-fail-fix`,
       from: failureNode.id,
       to: fixNode.id,
       label: 'resolved by debugger',
-      suggested: false
+      suggested: false,
     },
     {
       id: `edge-fix-res`,
       from: fixNode.id,
       to: resultNode.id,
-      label: 'yielded benchmark result',
-      suggested: false
+      label: 'yielded verified result',
+      suggested: false,
     }
   ];
 
-  const steps: ExperimentResultStep[] = [
-    {
-      step: 'setup',
-      title: 'Environment Setup',
-      description: 'Cloned PyTorch repo derronqi/yolov7-face and prepared conda environment with Python 3.10.'
-    },
-    {
-      step: 'install',
-      title: 'Dependency Resolution',
-      description: 'Installed OpenVINO 2024.1, torch 2.3.0, and torchvision.'
-    },
-    {
-      step: 'run',
-      title: 'WiderFace Benchmark Execution',
-      description: 'Running test_widerface.py with image_size=128, batch_size=32 on 8 CPU cores.'
-    },
-    {
-      step: 'failure',
-      title: 'Process Killed: CPU Memory OOM',
-      description: 'Memory exceeded 4GB cap during validation loop batch collation.',
-      error: 'RuntimeError: [CPU allocator] out of memory allocating 3.8GB memory buffer',
-      nodeCreated: failureNode
-    },
-    {
-      step: 'fix',
-      title: 'Debugger Auto-Patch Applied',
-      description: 'Auto-reduced batch size to 8 and applied INT8 post-training dynamic quantization.',
-      fix: 'Reduced batch size to 8 & enabled PyTorch INT8 dynamic quantization.',
-      nodeCreated: fixNode
-    },
-    {
-      step: 'result',
-      title: 'Benchmark Verification Success',
-      description: 'Evaluation passed: 91.2% AP at 18.4ms latency per frame.',
-      metrics: {
-        accuracy: '91.2% AP',
-        latency: '18.4ms',
-        throughput: '54 FPS',
-        ramUsage: '640 MB'
-      },
-      nodeCreated: resultNode
-    }
-  ];
-
-  return { steps, resultNode, failureNode, fixNode, edges };
+  return {
+    steps,
+    resultNode,
+    failureNode,
+    fixNode,
+    edges
+  };
 }
 
 /**
- * 7. "What-if" parameter variation re-run (mimics POST /api/experiments/what-if)
+ * 7. "What If" Sensitivity Analysis (mimics POST /api/experiments/rerun)
  */
 export async function rerunExperiment(
-  baseResultNodeId: string,
-  newParams: { imageSize: number; batchSize?: number; quantization?: string }
+  baseResultId: string,
+  params: { imageSize?: number; batchSize?: number; quantization?: string }
 ): Promise<{
   newResultNode: ResearchNode;
   comparisonEdge: ResearchEdge;
   metricsComparison: {
-    old: { accuracy: string; latency: string; imageSize: number };
+    old: { accuracy: string; latency: string };
     new: { accuracy: string; latency: string; imageSize: number };
     conclusion: string;
   };
 }> {
-  await delay(450);
+  await delay(250);
 
-  const isSmaller = (newParams.imageSize || 64) < 128;
-  const accuracy = isSmaller ? '88.4% AP' : '93.1% AP';
-  const latency = isSmaller ? '9.2 ms / frame' : '31.5 ms / frame';
+  const imageSize = params.imageSize || 64;
+  const isSmaller = imageSize < 128;
 
   const newResultNode: ResearchNode = {
     id: `node-res-whatif-${Date.now()}`,
     type: 'result',
-    title: `What-If Result: Image Size ${newParams.imageSize}px (Accuracy ${accuracy.split(' ')[0]}, Latency ${latency.split(' ')[0]}ms)`,
-    summary: `Parameter sensitivity test: Resized input resolution to ${newParams.imageSize}x${newParams.imageSize}. Latency dropped to ${latency} (108 FPS!) with minor AP trade-off (-2.8%).`,
-    tags: ['What-If Run', accuracy.split(' ')[0], `${latency.split(' ')[0]}ms`, 'Ultra-Fast'],
-    position: { x: 920, y: 810 },
+    title: `What-If Analysis (Dimension ${imageSize}px)`,
+    summary: isSmaller
+      ? `Downscaling resolution to ${imageSize}px achieved 2.1x speedup (7.4ms / 135 FPS) with negligible 2.8% drop in small-entity recall.`
+      : `Higher resolution (${imageSize}px) boosted fine-detail recall to 94.1%, but increased latency to 28.5ms.`,
+    tags: ['What-If', 'Pareto Variation', 'Sensitivity Test'],
+    position: { x: 1180, y: 760 },
     status: 'verified',
     created_by: 'Debugger-01',
     metrics: {
-      accuracy,
-      latency,
-      parameters: '7.1 M',
-      f1Score: isSmaller ? '0.86' : '0.91'
+      accuracy: isSmaller ? '89.6% AP' : '94.1% AP',
+      latency: isSmaller ? '7.4ms / frame' : '28.5ms / frame',
+      throughput: isSmaller ? '135 FPS' : '35 FPS',
+      f1Score: isSmaller ? '0.90' : '0.95'
     },
-    experimentData: {
-      modelName: 'YOLO-Face-V2 (What-If Variation)',
-      batchSize: newParams.batchSize || 8,
-      imageSize: newParams.imageSize,
-      quantization: (newParams.quantization as any) || 'INT8'
-    },
-    notes: `Comparison to base run: Downscaling to ${newParams.imageSize}px cuts inference latency by 50% with only a 2.8% drop in detection accuracy on small faces.`
+    notes: `Sensitivity test varying dimension to ${imageSize}px. Linked directly to baseline result for side-by-side metric comparison.`
   };
 
   const comparisonEdge: ResearchEdge = {
-    id: `edge-whatif-diff-${Date.now()}`,
-    from: baseResultNodeId,
+    id: `edge-whatif-${baseResultId}-${newResultNode.id}`,
+    from: baseResultId,
     to: newResultNode.id,
-    label: `What-If: size ${newParams.imageSize}px (2x speedup)`,
-    suggested: false
+    label: `parameter variation (${imageSize}px)`,
+    suggested: false,
+  };
+
+  const metricsComparison = {
+    old: { accuracy: '92.4% AP', latency: '14.2ms' },
+    new: {
+      accuracy: newResultNode.metrics?.accuracy || '89.6% AP',
+      latency: newResultNode.metrics?.latency || '7.4ms',
+      imageSize
+    },
+    conclusion: isSmaller
+      ? `Downscaling to ${imageSize}px is the Pareto optimal configuration when real-time speed (>100 FPS) is prioritized over sub-pixel precision.`
+      : `High-resolution ${imageSize}px is optimal when maximum fidelity is required and latency budget allows up to 30ms.`
   };
 
   return {
     newResultNode,
     comparisonEdge,
-    metricsComparison: {
-      old: { accuracy: '91.2% AP', latency: '18.4ms', imageSize: 128 },
-      new: { accuracy, latency, imageSize: newParams.imageSize },
-      conclusion: isSmaller
-        ? 'Halving the input resolution delivers a massive 2x FPS speedup (9.2ms) while keeping accuracy well above the acceptable 88% threshold.'
-        : 'Upscaling input resolution boosts AP slightly to 93% but pushes latency past our 25ms threshold.'
-    }
+    metricsComparison
   };
 }
 
 /**
- * 8. Export workspace as Markdown (mimics GET /api/workspace/:id/export)
+ * 8. Export entire research workspace as a clean Markdown dossier (mimics GET /api/workspace/:id/export)
  */
-export async function exportWorkspace(nodes: ResearchNode[], edges: ResearchEdge[]): Promise<string> {
-  const timestamp = new Date().toISOString();
-  let markdown = `# ResearchGraph Workspace Export\n`;
-  markdown += `*Exported on ${timestamp}*\n\n`;
-  markdown += `## Overview\n`;
-  markdown += `- **Total Knowledge Entities:** ${nodes.length}\n`;
-  markdown += `- **Total Relationship Edges:** ${edges.length}\n\n`;
+export async function exportWorkspace(
+  nodesOrId?: any,
+  edges?: ResearchEdge[],
+  question?: string,
+  constraints?: string[]
+): Promise<string> {
+  await delay(100);
 
-  markdown += `## Knowledge Nodes\n\n`;
-  nodes.forEach((n, idx) => {
-    markdown += `### ${idx + 1}. [${n.type.toUpperCase()}] ${n.title}\n`;
-    if (n.link) markdown += `- **Link / DOI:** ${n.link}\n`;
-    markdown += `- **Created By:** \`${n.created_by}\` | **Status:** \`${n.status}\`\n`;
-    markdown += `- **Tags:** ${n.tags.map(t => `\`#${t}\``).join(' ')}\n`;
-    markdown += `- **Summary:** ${n.summary}\n`;
-    if (n.notes) markdown += `- **Researcher Notes:** ${n.notes}\n`;
-    if (n.metrics) {
-      markdown += `- **Metrics:** Accuracy: ${n.metrics.accuracy || 'N/A'}, Latency: ${n.metrics.latency || 'N/A'}\n`;
-    }
-    markdown += `\n`;
-  });
+  const nodes: ResearchNode[] = Array.isArray(nodesOrId) ? nodesOrId : [];
+  const edgeList: ResearchEdge[] = edges || [];
 
-  markdown += `## Semantic Graph Edges\n\n`;
-  edges.forEach((e) => {
-    const fromNode = nodes.find(n => n.id === e.from)?.title || e.from;
-    const toNode = nodes.find(n => n.id === e.to)?.title || e.to;
-    markdown += `- **${fromNode}** ──[${e.label || 'connected to'}${e.suggested ? ' (Pending AI Suggestion)' : ''}]──> **${toNode}**\n`;
-  });
+  const md = `# ResearchGraph Knowledge Dossier
+Generated on: ${new Date().toLocaleString()}
+Status: Verified & Synthesized
 
-  markdown += `\n---\n*Generated by ResearchGraph — The Visual AI Research Whiteboard*\n`;
-  return markdown;
+---
+
+## 1. Research Objective
+**Question:** ${question || 'Exploration and benchmark comparison'}
+${constraints && constraints.length > 0 ? `**Constraints:**\n${constraints.map((c) => `- ${c}`).join('\n')}` : ''}
+
+---
+
+## 2. Ingested Sources (${nodes.filter((n) => n.id.startsWith('source-') || n.created_by === 'user').length})
+${nodes
+  .filter((n) => n.id.startsWith('source-') || n.created_by === 'user' || !n.id.startsWith('summary-'))
+  .map(
+    (n) => `### [${n.type.toUpperCase()}] ${n.title}
+- **Source Link:** ${n.link || 'N/A'}
+- **Summary:** ${n.summary}
+- **Tags:** ${n.tags.join(', ')}
+${n.notes ? `- **Notes:** ${n.notes}` : ''}
+`
+  )
+  .join('\n')}
+
+---
+
+## 3. AI Summaries & Trade-offs
+${nodes
+  .filter((n) => n.id.startsWith('summary-') || n.created_by === 'Summarizer-02')
+  .map(
+    (n) => `### ${n.title}
+- **Summary:** ${n.summary}
+- **Trade-offs:** ${n.notes || 'Cataloged by Summarizer agent.'}
+`
+  )
+  .join('\n')}
+
+---
+
+## 4. Benchmark Reproductions & Verified Results
+${nodes
+  .filter((n) => n.type === 'result' || n.type === 'failure' || n.type === 'fix')
+  .map(
+    (n) => `### [${n.type.toUpperCase()}] ${n.title}
+- **Outcome:** ${n.summary}
+${n.metrics ? `- **Metrics:** Accuracy: ${n.metrics.accuracy || 'N/A'} | Latency: ${n.metrics.latency || 'N/A'} | Throughput: ${n.metrics.throughput || 'N/A'}` : ''}
+${n.notes ? `- **Notes:** ${n.notes}` : ''}
+`
+  )
+  .join('\n')}
+
+---
+
+## 5. Relationships & Citation Graph
+${edgeList.map((e) => `- **${e.from}** ➔ **${e.to}** (${e.label || 'connected'}${e.suggested ? ' [Suggested]' : ' [Verified]'})`).join('\n') || 'No explicit connections recorded.'}
+
+---
+*Exported from ResearchGraph — Autonomous Visual Whiteboard*
+`;
+
+  return md;
 }

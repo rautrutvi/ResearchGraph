@@ -85,7 +85,7 @@ export const LandingPage: React.FC = () => {
             onClick={handleTryDemo}
             className="flex items-center gap-2 px-5 py-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-sm transition-colors"
           >
-            <span>Try Face Detection Benchmark</span>
+            <span>Launch Research Pipeline</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
