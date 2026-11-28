@@ -34,25 +34,25 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
 
   const cardConfig = isFailure
     ? {
-        bg: '#991B1B', // Solid Red 800
-        border: '2px solid #F87171',
-        borderLeft: '6px solid #FECACA',
-        badgeBg: '#7F1D1D',
+        bg: '#DC2626', // Solid Red 600
+        border: '2px solid #FCA5A5',
+        borderLeft: '6px solid #FEE2E2',
+        badgeBg: '#991B1B',
         titleColor: '#FFFFFF',
       }
     : isFix
     ? {
-        bg: '#6D28D9', // Solid Purple 700
-        border: '2px solid #C084FC',
-        borderLeft: '6px solid #E9D5FF',
-        badgeBg: '#4C1D95',
+        bg: '#7C3AED', // Solid Purple 600
+        border: '2px solid #D8B4FE',
+        borderLeft: '6px solid #F3E8FF',
+        badgeBg: '#581C87',
         titleColor: '#FFFFFF',
       }
     : {
-        bg: '#047857', // Solid Green 700
-        border: '2px solid #34D399',
-        borderLeft: '6px solid #A7F3D0',
-        badgeBg: '#065F46',
+        bg: '#059669', // Solid Emerald 600
+        border: '2px solid #6EE7B7',
+        borderLeft: '6px solid #D1FAE5',
+        badgeBg: '#047857',
         titleColor: '#FFFFFF',
       };
 
@@ -70,12 +70,13 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       onClick={() => setSelectedNodeId(node.id)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-lg"
+      className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-xl"
       style={{
         backgroundColor: cardConfig.bg,
         border: isSelected ? '3px solid #FFFFFF' : cardConfig.border,
         borderLeft: cardConfig.borderLeft,
-        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.3)',
+        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.4)',
+        opacity: 1,
       }}
     >
       {/* Top Header */}
@@ -107,7 +108,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       </h4>
 
       {/* Description */}
-      <p className="text-[11px] line-clamp-3 leading-relaxed mb-2 font-medium text-white/95">
+      <p className="text-[11px] line-clamp-3 leading-relaxed mb-2 font-medium text-white">
         {node.summary}
       </p>
 
@@ -116,8 +117,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div
           className="p-2 rounded-lg text-[10px] font-mono mb-2 shadow-inner font-bold text-white"
           style={{
-            backgroundColor: '#7F1D1D',
+            backgroundColor: '#991B1B',
             border: '1.5px solid #FCA5A5',
+            opacity: 1,
           }}
         >
           <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-red-200">Error Captured:</span>
@@ -130,8 +132,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div
           className="p-2 rounded-lg text-[10px] font-mono mb-2 shadow-inner font-bold text-white"
           style={{
-            backgroundColor: '#4C1D95',
+            backgroundColor: '#581C87',
             border: '1.5px solid #D8B4FE',
+            opacity: 1,
           }}
         >
           <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-purple-200">Remediation:</span>
@@ -139,15 +142,16 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         </div>
       )}
 
-      {/* Big Number Metrics - 100% Solid Colored boxes */}
+      {/* Big Number Metrics - 100% Solid Opaque Colored boxes */}
       {node.metrics && (
         <div className="grid grid-cols-2 gap-2 my-2">
           {node.metrics.accuracy && (
             <div
               className="rounded-xl p-2 text-center shadow-inner"
               style={{
-                backgroundColor: '#022C22',
-                border: '2px solid #34D399',
+                backgroundColor: '#064E3B',
+                border: '2px solid #A7F3D0',
+                opacity: 1,
               }}
             >
               <span className="text-[9px] uppercase font-mono font-black block mb-0.5 text-emerald-200">
@@ -162,8 +166,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
             <div
               className="rounded-xl p-2 text-center shadow-inner"
               style={{
-                backgroundColor: '#172554',
-                border: '2px solid #60A5FA',
+                backgroundColor: '#1E3A8A',
+                border: '2px solid #93C5FD',
+                opacity: 1,
               }}
             >
               <span className="text-[9px] uppercase font-mono font-black block mb-0.5 text-blue-200">
@@ -183,7 +188,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
           {!showWhatIfControls ? (
             <button
               onClick={(e) => { e.stopPropagation(); setShowWhatIfControls(true); }}
-              className="w-full h-7 flex items-center justify-center gap-1.5 px-2 rounded-lg text-[11px] font-black transition-all duration-150 cursor-pointer shadow hover:opacity-90 active:scale-95"
+              className="w-full h-7 flex items-center justify-center gap-1.5 px-2 rounded-lg text-[11px] font-black transition-all duration-150 cursor-pointer shadow hover:opacity-95 active:scale-95"
               style={{
                 backgroundColor: '#F59E0B',
                 color: '#000000',
@@ -195,11 +200,11 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
           ) : (
             <div
               className="rounded-xl p-2.5 space-y-2 shadow-inner"
-              style={{ backgroundColor: '#022C22', border: '1.5px solid #34D399' }}
+              style={{ backgroundColor: '#064E3B', border: '1.5px solid #6EE7B7', opacity: 1 }}
             >
               <div className="flex items-center justify-between text-xs font-black text-white">
                 <span>Vary Dimension:</span>
-                <span className="font-mono font-black text-emerald-300 text-sm">{sliderVal}px</span>
+                <span className="font-mono font-black text-emerald-200 text-sm">{sliderVal}px</span>
               </div>
               <input
                 type="range"
@@ -217,7 +222,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
                   onClick={handleWhatIfRun}
                   disabled={isWhatIfRunning}
                   className="flex-1 h-7 flex items-center justify-center gap-1 px-2 rounded-lg text-[10px] font-black transition-all duration-150 shadow disabled:opacity-50 cursor-pointer"
-                  style={{ backgroundColor: '#10B981', color: '#000000' }}
+                  style={{ backgroundColor: '#F59E0B', color: '#000000' }}
                 >
                   <RotateCcw className="w-3 h-3" strokeWidth={2.5} />
                   <span>{isWhatIfRunning ? 'Evaluating...' : 'Re-run'}</span>
@@ -225,7 +230,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
                 <button
                   onClick={(e) => { e.stopPropagation(); setShowWhatIfControls(false); }}
                   className="h-7 px-2 text-[10px] font-bold rounded-lg text-white"
-                  style={{ border: '1px solid #10B981' }}
+                  style={{ border: '1px solid #6EE7B7' }}
                 >
                   Close
                 </button>
@@ -238,17 +243,18 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       {/* Answer Box */}
       {isAnswer && (
         <div
-          className="p-2 rounded-xl text-xs font-normal my-1 shadow-inner"
+          className="p-2.5 rounded-xl text-xs font-normal my-1 shadow-inner"
           style={{
-            backgroundColor: '#022C22',
-            border: '2px solid #34D399',
+            backgroundColor: '#064E3B',
+            border: '2px solid #6EE7B7',
+            opacity: 1,
           }}
         >
           <div className="flex items-center gap-1.5 font-black mb-0.5 text-emerald-200">
             <Award className="w-4 h-4" strokeWidth={2.5} />
             <span>Optimal Strategy Verified</span>
           </div>
-          <p className="text-[10px] leading-relaxed text-emerald-100 font-medium">
+          <p className="text-[10px] leading-relaxed text-emerald-100 font-bold">
             Satisfies all constraints with zero performance regressions.
           </p>
         </div>

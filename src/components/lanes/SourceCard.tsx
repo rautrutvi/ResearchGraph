@@ -156,12 +156,13 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
       onClick={() => setSelectedNodeId(node.id)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-lg"
+      className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-xl"
       style={{
         backgroundColor: config.bg,
         border: isSelected ? '3px solid #FFFFFF' : config.border,
         borderLeft: config.borderLeft,
-        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.3)',
+        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.4)',
+        opacity: 1,
       }}
     >
       {/* Top Meta Header */}
@@ -206,7 +207,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
         <h4 className="font-extrabold text-xs text-white line-clamp-2 leading-snug">
           {node.title}
         </h4>
-        <p className="text-[11px] line-clamp-2 leading-relaxed text-white/90 font-medium">
+        <p className="text-[11px] line-clamp-2 leading-relaxed text-white/95 font-medium">
           {node.summary}
         </p>
       </div>

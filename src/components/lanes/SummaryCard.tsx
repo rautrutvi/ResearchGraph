@@ -21,12 +21,13 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
       onClick={() => setSelectedNodeId(node.id)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-lg"
+      className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-xl"
       style={{
-        backgroundColor: '#581C87', // 100% Solid Royal Purple
+        backgroundColor: '#6D28D9', // 100% Solid Royal Purple
         border: isSelected ? '3px solid #FFFFFF' : '2px solid #A855F7',
         borderLeft: '6px solid #E9D5FF',
-        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.3)',
+        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.4)',
+        opacity: 1,
       }}
     >
       {/* Top Badge */}
@@ -34,7 +35,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-md flex items-center justify-center font-bold shadow"
-            style={{ backgroundColor: '#3B0764' }}
+            style={{ backgroundColor: '#4C1D95' }}
           >
             <Bot className="w-3.5 h-3.5 text-purple-200" strokeWidth={2.5} />
           </div>
@@ -61,8 +62,9 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
       <p
         className="text-[11px] line-clamp-3 leading-relaxed rounded-lg p-2 mb-1.5 font-medium text-white shadow-inner"
         style={{
-          backgroundColor: '#3B0764',
-          border: '1.5px solid #9333EA',
+          backgroundColor: '#4C1D95',
+          border: '1.5px solid #A855F7',
+          opacity: 1,
         }}
       >
         {node.summary}
@@ -71,10 +73,11 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
       {/* Key Trade-Offs */}
       {node.notes && (
         <div
-          className="flex items-start gap-1.5 p-1.5 rounded-lg text-[10px] mb-1.5 font-bold text-purple-100"
+          className="flex items-start gap-1.5 p-1.5 rounded-lg text-[10px] mb-1.5 font-bold text-purple-100 shadow-inner"
           style={{
-            backgroundColor: '#3B0764',
-            border: '1.5px solid #9333EA',
+            backgroundColor: '#4C1D95',
+            border: '1.5px solid #A855F7',
+            opacity: 1,
           }}
         >
           <Sliders className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-300" strokeWidth={2.5} />

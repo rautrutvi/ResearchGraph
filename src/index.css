@@ -3,25 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --bg: #14161B;
-  --surface: #1B1E25;
-  --surface-2: #232733;
-  --surface-3: #2B3040;
-  --border: #2F3544;
-  --border-strong: #3E465A;
-  --text: #E8EAEE;
-  --text-muted: #9AA3B2;
-  --text-faint: #6B7385;
+  --bg: #0D111A;
+  --surface: #141B29;
+  --surface-2: #1C263B;
+  --surface-3: #263552;
+  --border: #2D3D5E;
+  --border-strong: #3F5582;
+  --text: #FFFFFF;
+  --text-muted: #CBD5E1;
+  --text-faint: #94A3B8;
 
-  --amber: #F2A93B;
-  --sky: #5AA9FF;
-  --teal: #2EC4B6;
-  --green: #6FCF6A;
-  --coral: #FF6B5B;
-  --orchid: #B58CFF;
-  --rose: #F472A8;
-  --slate-code: #8EA0C0;
-  --yellow-note: #E6D26A;
+  --amber: #F59E0B;
+  --sky: #3B82F6;
+  --teal: #14B8A6;
+  --green: #10B981;
+  --coral: #EF4444;
+  --orchid: #A855F7;
+  --rose: #EC4899;
 }
 
 @layer base {
@@ -31,78 +29,13 @@
     font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
   }
-
-  /* ── Force all Tailwind custom-color utilities to actually work ── */
-  /* Background colors */
-  .bg-bg { background-color: var(--bg) !important; }
-  .bg-surface { background-color: var(--surface) !important; }
-  .bg-surface-2 { background-color: var(--surface-2) !important; }
-  .bg-surface-3 { background-color: var(--surface-3) !important; }
-
-  /* Accent backgrounds */
-  .bg-accent-amber { background-color: var(--amber) !important; }
-  .bg-accent-sky { background-color: var(--sky) !important; }
-  .bg-accent-teal { background-color: var(--teal) !important; }
-  .bg-accent-green { background-color: var(--green) !important; }
-  .bg-accent-coral { background-color: var(--coral) !important; }
-  .bg-accent-orchid { background-color: var(--orchid) !important; }
-  .bg-accent-rose { background-color: var(--rose) !important; }
-
-  /* Text colors */
-  .text-text { color: var(--text) !important; }
-  .text-text-muted { color: var(--text-muted) !important; }
-  .text-text-faint { color: var(--text-faint) !important; }
-  .text-bg { color: var(--bg) !important; }
-  .text-accent-amber { color: var(--amber) !important; }
-  .text-accent-sky { color: var(--sky) !important; }
-  .text-accent-teal { color: var(--teal) !important; }
-  .text-accent-green { color: var(--green) !important; }
-  .text-accent-coral { color: var(--coral) !important; }
-  .text-accent-orchid { color: var(--orchid) !important; }
-  .text-accent-rose { color: var(--rose) !important; }
-
-  /* Border colors */
-  .border-border { border-color: var(--border) !important; }
-  .border-border-strong { border-color: var(--border-strong) !important; }
-  .border-accent-amber { border-color: var(--amber) !important; }
-  .border-accent-sky { border-color: var(--sky) !important; }
-  .border-accent-teal { border-color: var(--teal) !important; }
-  .border-accent-green { border-color: var(--green) !important; }
-  .border-accent-coral { border-color: var(--coral) !important; }
-  .border-accent-orchid { border-color: var(--orchid) !important; }
-
-  /* Left border accents */
-  .border-l-accent-sky { border-left-color: var(--sky) !important; }
-  .border-l-accent-teal { border-left-color: var(--teal) !important; }
-  .border-l-accent-amber { border-left-color: var(--amber) !important; }
-  .border-l-accent-green { border-left-color: var(--green) !important; }
-  .border-l-accent-coral { border-left-color: var(--coral) !important; }
-  .border-l-accent-orchid { border-left-color: var(--orchid) !important; }
-  .border-l-accent-rose { border-left-color: var(--rose) !important; }
-  .border-l-text-faint { border-left-color: var(--text-faint) !important; }
-
-  /* Top border accents */
-  .border-t-accent-sky { border-top-color: var(--sky) !important; }
-  .border-t-accent-teal { border-top-color: var(--teal) !important; }
-  .border-t-accent-amber { border-top-color: var(--amber) !important; }
-  .border-t-accent-green { border-top-color: var(--green) !important; }
-
-  /* Ring colors */
-  .ring-accent-amber { --tw-ring-color: var(--amber) !important; }
-
-  /* Placeholder text */
-  .placeholder-text-faint::placeholder { color: var(--text-faint) !important; }
-
-  /* Border radius tokens */
-  .rounded-card { border-radius: 8px !important; }
-  .rounded-panel { border-radius: 10px !important; }
 }
 
-/* Precise dot grid background for whiteboard canvas (dots at 6% white opacity) */
+/* Canvas background - 100% Solid Opaque Dark Slate */
 .bg-canvas-dots {
-  background-color: #14161B;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: #0B0E17;
+  background-image: radial-gradient(#1E293B 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
 }
 
 /* Thin precision scrollbar */
@@ -111,14 +44,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0B0E17;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: #334155;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-faint);
+  background: #475569;
 }
 
 /* Card appearance animation */
@@ -145,104 +78,48 @@
   }
 }
 
-/* Slow subtle pulse for running status */
-@keyframes subtlePulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
-}
-
-.pulse-subtle {
-  animation: subtlePulse 2.4s ease-in-out infinite;
-}
-
-/* ── COLORFUL LANE HEADER STRIPS ── */
+/* ── 100% SOLID OPAQUE LANE HEADERS ── */
 .lane-header-blue {
-  background: linear-gradient(135deg, rgba(90, 169, 255, 0.15) 0%, rgba(90, 169, 255, 0.05) 100%);
-  border-bottom: 2px solid var(--sky);
+  background-color: #1D4ED8 !important;
+  border-bottom: 2px solid #60A5FA !important;
 }
 .lane-header-purple {
-  background: linear-gradient(135deg, rgba(46, 196, 182, 0.15) 0%, rgba(46, 196, 182, 0.05) 100%);
-  border-bottom: 2px solid var(--teal);
+  background-color: #7E22CE !important;
+  border-bottom: 2px solid #C084FC !important;
 }
 .lane-header-orange {
-  background: linear-gradient(135deg, rgba(242, 169, 59, 0.15) 0%, rgba(242, 169, 59, 0.05) 100%);
-  border-bottom: 2px solid var(--amber);
+  background-color: #C2410C !important;
+  border-bottom: 2px solid #FDBA74 !important;
 }
 .lane-header-green {
-  background: linear-gradient(135deg, rgba(111, 207, 106, 0.15) 0%, rgba(111, 207, 106, 0.05) 100%);
-  border-bottom: 2px solid var(--green);
+  background-color: #047857 !important;
+  border-bottom: 2px solid #6EE7B7 !important;
 }
 
-/* ── COLORFUL TOPBAR ── */
-.topbar-gradient {
-  background: linear-gradient(180deg, #1E2130 0%, var(--surface) 100%);
-  border-bottom: 1px solid var(--border-strong);
-}
-
-/* ── COLORFUL SIDE PANEL HEADER ── */
-.sidepanel-header {
-  background: linear-gradient(180deg, #1E2130 0%, var(--surface) 100%);
-}
-
-/* ── Bold status chip styles ── */
+/* ── 100% SOLID STATUS CHIPS ── */
 .chip-running {
-  background-color: var(--sky);
-  color: var(--bg);
-  animation: subtlePulse 2.4s ease-in-out infinite;
+  background-color: #2563EB;
+  color: #FFFFFF;
 }
 .chip-awaiting {
-  background-color: var(--amber);
-  color: var(--bg);
+  background-color: #D97706;
+  color: #FFFFFF;
 }
 .chip-done {
-  background-color: var(--green);
-  color: var(--bg);
+  background-color: #059669;
+  color: #FFFFFF;
 }
 .chip-failed {
-  background-color: var(--coral);
-  color: #fff;
+  background-color: #DC2626;
+  color: #FFFFFF;
 }
 .chip-paused {
-  background-color: var(--surface-3);
-  color: var(--text-faint);
-  border: 1px solid var(--border);
+  background-color: #334155;
+  color: #E2E8F0;
+  border: 1px solid #64748B;
 }
 
-/* ── Colored card hover glow ── */
-.card-glow-blue:hover { box-shadow: 0 0 0 1px var(--sky), 0 2px 8px rgba(90,169,255,0.15); }
-.card-glow-teal:hover { box-shadow: 0 0 0 1px var(--teal), 0 2px 8px rgba(46,196,182,0.15); }
-.card-glow-amber:hover { box-shadow: 0 0 0 1px var(--amber), 0 2px 8px rgba(242,169,59,0.15); }
-.card-glow-green:hover { box-shadow: 0 0 0 1px var(--green), 0 2px 8px rgba(111,207,106,0.15); }
-.card-glow-coral:hover { box-shadow: 0 0 0 1px var(--coral), 0 2px 8px rgba(255,107,91,0.15); }
-.card-glow-orchid:hover { box-shadow: 0 0 0 1px var(--orchid), 0 2px 8px rgba(181,140,255,0.15); }
-
-/* ── Active nav tab indicator ── */
-.nav-tab-active {
-  background-color: var(--surface-3);
-  color: var(--text);
-  box-shadow: inset 0 -2px 0 var(--amber);
-}
-
-/* ── Fancy drop zone pulse ── */
-@keyframes dropPulse {
-  0%, 100% { border-color: var(--sky); background-color: rgba(90,169,255,0.08); }
-  50% { border-color: var(--amber); background-color: rgba(242,169,59,0.08); }
-}
-.drop-zone-active {
-  animation: dropPulse 1.5s ease-in-out infinite;
-}
-
-/* ── Agent badge colors ── */
-.agent-badge-R { background-color: var(--sky); color: var(--bg); }
-.agent-badge-S { background-color: var(--teal); color: var(--bg); }
-.agent-badge-C { background-color: var(--amber); color: var(--bg); }
-.agent-badge-D { background-color: var(--orchid); color: var(--bg); }
-
-/* ── PRECISION SCROLLBAR CLASS ── */
-.precision-scrollbar::-webkit-scrollbar { width: 4px; }
+/* Precision scrollbar */
+.precision-scrollbar::-webkit-scrollbar { width: 5px; }
 .precision-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.precision-scrollbar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+.precision-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }

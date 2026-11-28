@@ -85,22 +85,23 @@ export const SourceDropZone: React.FC = () => {
   };
 
   const typeButtons = [
-    { type: 'paper' as NodeType, label: 'Paper', bg: '#1D4ED8', color: '#FFFFFF' },
-    { type: 'code' as NodeType, label: 'Code', bg: '#4338CA', color: '#FFFFFF' },
-    { type: 'dataset' as NodeType, label: 'Data', bg: '#B45309', color: '#FFFFFF' },
+    { type: 'paper' as NodeType, label: 'Paper', bg: '#2563EB', color: '#FFFFFF' },
+    { type: 'code' as NodeType, label: 'Code', bg: '#4F46E5', color: '#FFFFFF' },
+    { type: 'dataset' as NodeType, label: 'Data', bg: '#D97706', color: '#FFFFFF' },
   ];
 
   return (
-    <div className="space-y-2.5">
-      {/* Drop Zone - 100% Solid Royal Blue Box */}
+    <div className="space-y-2.5" style={{ opacity: 1 }}>
+      {/* Drop Zone - 100% Solid Opaque Blue Box */}
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className="relative rounded-xl p-3.5 text-center transition-all duration-200 cursor-pointer select-none shadow-lg"
+        className="relative rounded-xl p-3.5 text-center transition-all duration-200 cursor-pointer select-none shadow-xl"
         style={{
-          border: isDragging ? '2.5px solid #FFFFFF' : '2px solid #60A5FA',
-          backgroundColor: isDragging ? '#2563EB' : '#1D4ED8',
+          border: isDragging ? '3px solid #FFFFFF' : '2px solid #60A5FA',
+          backgroundColor: '#1E40AF', // Solid Blue 800
+          opacity: 1,
         }}
         onClick={() => {
           const input = document.getElementById('source-file-upload') as HTMLInputElement;
@@ -127,25 +128,25 @@ export const SourceDropZone: React.FC = () => {
 
         <div className="flex flex-col items-center justify-center space-y-1">
           <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center shadow"
-            style={{ backgroundColor: '#1E3A8A' }}
+            className="w-8 h-8 rounded-lg flex items-center justify-center shadow-md"
+            style={{ backgroundColor: '#1D4ED8' }}
           >
             <UploadCloud className="w-5 h-5 text-white" strokeWidth={2.5} />
           </div>
           <span className="text-xs font-black text-white tracking-wide">
-            Drag papers here or click
+            Drag papers here or click to upload
           </span>
-          <span className="text-[10px] font-semibold text-blue-100">
+          <span className="text-[10px] font-bold text-blue-200">
             PDF, arXiv links, GitHub URLs, notes
           </span>
         </div>
       </div>
 
-      {/* Quick Paste & Add Form - Solid Blue Box */}
+      {/* Quick Paste & Add Form - 100% Solid Blue Box */}
       <form
         onSubmit={handleLinkSubmit}
-        className="space-y-2 p-2.5 rounded-xl shadow-lg"
-        style={{ backgroundColor: '#1E3A8A', border: '2px solid #3B82F6' }}
+        className="space-y-2 p-2.5 rounded-xl shadow-xl"
+        style={{ backgroundColor: '#1E3A8A', border: '2px solid #3B82F6', opacity: 1 }}
       >
         <div className="relative">
           <Link2
@@ -163,6 +164,7 @@ export const SourceDropZone: React.FC = () => {
               backgroundColor: '#172554',
               border: '1.5px solid #60A5FA',
               color: '#FFFFFF',
+              opacity: 1,
             }}
           />
         </div>
@@ -193,7 +195,7 @@ export const SourceDropZone: React.FC = () => {
           <button
             type="submit"
             disabled={!linkInput.trim() || isSubmitting}
-            className="flex-1 h-7 flex items-center justify-center gap-1 px-2.5 rounded-lg text-xs font-black transition-all duration-150 cursor-pointer hover:opacity-90 active:scale-95 disabled:opacity-40 shadow"
+            className="flex-1 h-7 flex items-center justify-center gap-1 px-2.5 rounded-lg text-xs font-black transition-all duration-150 cursor-pointer hover:opacity-95 active:scale-95 disabled:opacity-40 shadow-md"
             style={{ backgroundColor: '#F59E0B', color: '#000000' }}
           >
             {isSubmitting ? (
@@ -209,7 +211,7 @@ export const SourceDropZone: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowNoteModal(true)}
-            className="h-7 w-7 rounded-lg flex items-center justify-center transition-all duration-150 shadow"
+            className="h-7 w-7 rounded-lg flex items-center justify-center transition-all duration-150 shadow-md"
             style={{
               backgroundColor: '#F59E0B',
               color: '#000000',
@@ -223,10 +225,10 @@ export const SourceDropZone: React.FC = () => {
 
       {/* Note Modal */}
       {showNoteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: 'rgba(0,0,0,0.8)' }}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: '#000000' }}>
           <div
             className="w-full max-w-md p-5 space-y-4 rounded-2xl shadow-2xl"
-            style={{ backgroundColor: '#1E3A8A', border: '2px solid #60A5FA' }}
+            style={{ backgroundColor: '#1E3A8A', border: '2px solid #60A5FA', opacity: 1 }}
           >
             <div className="flex items-center justify-between pb-2" style={{ borderBottom: '1.5px solid #3B82F6' }}>
               <div className="flex items-center gap-2">
@@ -255,6 +257,7 @@ export const SourceDropZone: React.FC = () => {
                   style={{
                     backgroundColor: '#172554',
                     border: '1.5px solid #60A5FA',
+                    opacity: 1,
                   }}
                   autoFocus
                 />
@@ -269,10 +272,11 @@ export const SourceDropZone: React.FC = () => {
                   onChange={(e) => setNoteContent(e.target.value)}
                   placeholder="Add experimental criteria, target hardware specifications, or literature notes..."
                   rows={4}
-                  className="w-full rounded-lg p-2.5 text-xs text-white placeholder-blue-200 focus:outline-none"
+                  className="w-full rounded-lg p-2.5 text-xs text-white placeholder-blue-200 focus:outline-none font-medium"
                   style={{
                     backgroundColor: '#172554',
                     border: '1.5px solid #60A5FA',
+                    opacity: 1,
                   }}
                 />
               </div>

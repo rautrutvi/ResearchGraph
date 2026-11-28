@@ -14,9 +14,9 @@ interface LaneProps {
 
 const colorTheme = {
   blue: {
-    bg: '#172554', // Solid rich dark blue
-    border: '2px solid #3B82F6',
-    headerBg: '#1D4ED8', // Solid bright royal blue
+    bg: '#111C30', // 100% Solid Opaque Blue Panel
+    border: '2px solid #2563EB',
+    headerBg: '#1D4ED8', // Solid Vivid Royal Blue
     headerBorder: '2px solid #60A5FA',
     dot: '#93C5FD',
     titleColor: '#FFFFFF',
@@ -24,14 +24,13 @@ const colorTheme = {
     countBg: '#1E3A8A',
     countBorder: '#93C5FD',
     countText: '#FFFFFF',
-    dropBorder: '#93C5FD',
-    dropBg: '#1E40AF',
-    boxGlow: '0 4px 14px rgba(29, 78, 216, 0.4)',
+    dropBorder: '#60A5FA',
+    boxGlow: '0 4px 16px rgba(0,0,0,0.5)',
   },
   purple: {
-    bg: '#3B0764', // Solid rich dark purple
-    border: '2px solid #A855F7',
-    headerBg: '#7E22CE', // Solid bright royal purple
+    bg: '#201035', // 100% Solid Opaque Purple Panel
+    border: '2px solid #7C3AED',
+    headerBg: '#7E22CE', // Solid Vivid Royal Purple
     headerBorder: '2px solid #C084FC',
     dot: '#E9D5FF',
     titleColor: '#FFFFFF',
@@ -40,38 +39,35 @@ const colorTheme = {
     countBorder: '#D8B4FE',
     countText: '#FFFFFF',
     dropBorder: '#C084FC',
-    dropBg: '#6B21A8',
-    boxGlow: '0 4px 14px rgba(126, 34, 206, 0.4)',
+    boxGlow: '0 4px 16px rgba(0,0,0,0.5)',
   },
   orange: {
-    bg: '#451A03', // Solid rich dark amber/orange
-    border: '2px solid #F59E0B',
-    headerBg: '#B45309', // Solid bright amber/orange
-    headerBorder: '2px solid #FCD34D',
+    bg: '#2E1505', // 100% Solid Opaque Amber/Orange Panel
+    border: '2px solid #EA580C',
+    headerBg: '#C2410C', // Solid Vivid Orange
+    headerBorder: '2px solid #FDBA74',
     dot: '#FEF3C7',
     titleColor: '#FFFFFF',
     iconColor: '#FFFFFF',
-    countBg: '#78350F',
+    countBg: '#7C2D12',
     countBorder: '#FDE68A',
     countText: '#FFFFFF',
-    dropBorder: '#FCD34D',
-    dropBg: '#92400E',
-    boxGlow: '0 4px 14px rgba(180, 83, 9, 0.4)',
+    dropBorder: '#FDBA74',
+    boxGlow: '0 4px 16px rgba(0,0,0,0.5)',
   },
   green: {
-    bg: '#022C22', // Solid rich dark emerald
-    border: '2px solid #10B981',
-    headerBg: '#047857', // Solid bright emerald green
+    bg: '#0A2117', // 100% Solid Opaque Emerald Panel
+    border: '2px solid #059669',
+    headerBg: '#047857', // Solid Vivid Emerald Green
     headerBorder: '2px solid #6EE7B7',
     dot: '#D1FAE5',
     titleColor: '#FFFFFF',
     iconColor: '#FFFFFF',
-    countBg: '#065F46',
+    countBg: '#064E3B',
     countBorder: '#A7F3D0',
     countText: '#FFFFFF',
     dropBorder: '#6EE7B7',
-    dropBg: '#065F46',
-    boxGlow: '0 4px 14px rgba(4, 120, 87, 0.4)',
+    boxGlow: '0 4px 16px rgba(0,0,0,0.5)',
   },
 };
 
@@ -111,19 +107,21 @@ export const Lane: React.FC<LaneProps> = ({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="flex-1 min-w-[240px] max-w-[360px] flex flex-col rounded-2xl overflow-hidden transition-all duration-200 select-none shadow-xl"
+      className="flex-1 min-w-[240px] max-w-[360px] flex flex-col rounded-2xl overflow-hidden transition-all duration-200 select-none shadow-2xl"
       style={{
         backgroundColor: theme.bg,
         border: isDragOver ? `3px solid ${theme.dropBorder}` : theme.border,
         boxShadow: theme.boxGlow,
+        opacity: 1,
       }}
     >
-      {/* Lane Header - 100% Solid Bright Colored Header */}
+      {/* 100% Solid Opaque Header */}
       <div
         className="px-4 py-3 shrink-0"
         style={{
           backgroundColor: theme.headerBg,
           borderBottom: theme.headerBorder,
+          opacity: 1,
         }}
       >
         <div className="flex items-center justify-between mb-1">
@@ -145,7 +143,7 @@ export const Lane: React.FC<LaneProps> = ({
           </div>
 
           <span
-            className="px-2 py-0.5 rounded-full text-xs font-mono font-black shrink-0"
+            className="px-2 py-0.5 rounded-full text-xs font-mono font-black shrink-0 shadow"
             style={{
               backgroundColor: theme.countBg,
               color: theme.countText,
@@ -156,13 +154,13 @@ export const Lane: React.FC<LaneProps> = ({
           </span>
         </div>
 
-        <p className="text-[11px] font-semibold text-white/90 pl-5 truncate">
+        <p className="text-[11px] font-bold text-white pl-5 truncate">
           {hint}
         </p>
       </div>
 
       {/* Lane Content Container */}
-      <div className="flex-1 overflow-y-auto p-3 space-y-3 relative precision-scrollbar">
+      <div className="flex-1 overflow-y-auto p-3 space-y-3 relative precision-scrollbar" style={{ opacity: 1 }}>
         {children}
       </div>
     </div>
