@@ -14,64 +14,64 @@ interface LaneProps {
 
 const colorTheme = {
   blue: {
-    bg: '#0F1829',
-    border: '2px solid #2563EB',
-    headerBg: '#172744',
-    headerBorder: '2px solid #2563EB',
-    dot: '#3B82F6',
-    titleColor: '#93C5FD',
-    iconColor: '#60A5FA',
+    bg: '#172554', // Solid rich dark blue
+    border: '2px solid #3B82F6',
+    headerBg: '#1D4ED8', // Solid bright royal blue
+    headerBorder: '2px solid #60A5FA',
+    dot: '#93C5FD',
+    titleColor: '#FFFFFF',
+    iconColor: '#FFFFFF',
     countBg: '#1E3A8A',
-    countBorder: '#3B82F6',
-    countText: '#DBEAFE',
-    dropBorder: '#3B82F6',
-    dropBg: '#172B4D',
-    boxGlow: '0 4px 20px rgba(37,99,235,0.25)',
+    countBorder: '#93C5FD',
+    countText: '#FFFFFF',
+    dropBorder: '#93C5FD',
+    dropBg: '#1E40AF',
+    boxGlow: '0 4px 14px rgba(29, 78, 216, 0.4)',
   },
   purple: {
-    bg: '#1A102A',
-    border: '2px solid #7C3AED',
-    headerBg: '#27173F',
-    headerBorder: '2px solid #7C3AED',
-    dot: '#A855F7',
-    titleColor: '#D8B4FE',
-    iconColor: '#C084FC',
-    countBg: '#4C1D95',
-    countBorder: '#8B5CF6',
-    countText: '#F3E8FF',
-    dropBorder: '#A855F7',
-    dropBg: '#2D1B4D',
-    boxGlow: '0 4px 20px rgba(124,58,237,0.25)',
+    bg: '#3B0764', // Solid rich dark purple
+    border: '2px solid #A855F7',
+    headerBg: '#7E22CE', // Solid bright royal purple
+    headerBorder: '2px solid #C084FC',
+    dot: '#E9D5FF',
+    titleColor: '#FFFFFF',
+    iconColor: '#FFFFFF',
+    countBg: '#581C87',
+    countBorder: '#D8B4FE',
+    countText: '#FFFFFF',
+    dropBorder: '#C084FC',
+    dropBg: '#6B21A8',
+    boxGlow: '0 4px 14px rgba(126, 34, 206, 0.4)',
   },
   orange: {
-    bg: '#241405',
-    border: '2px solid #D97706',
-    headerBg: '#361E08',
-    headerBorder: '2px solid #D97706',
-    dot: '#F59E0B',
-    titleColor: '#FDE68A',
-    iconColor: '#FBBF24',
+    bg: '#451A03', // Solid rich dark amber/orange
+    border: '2px solid #F59E0B',
+    headerBg: '#B45309', // Solid bright amber/orange
+    headerBorder: '2px solid #FCD34D',
+    dot: '#FEF3C7',
+    titleColor: '#FFFFFF',
+    iconColor: '#FFFFFF',
     countBg: '#78350F',
-    countBorder: '#F59E0B',
-    countText: '#FEF3C7',
-    dropBorder: '#F59E0B',
-    dropBg: '#3D220A',
-    boxGlow: '0 4px 20px rgba(217,119,6,0.25)',
+    countBorder: '#FDE68A',
+    countText: '#FFFFFF',
+    dropBorder: '#FCD34D',
+    dropBg: '#92400E',
+    boxGlow: '0 4px 14px rgba(180, 83, 9, 0.4)',
   },
   green: {
-    bg: '#0A1E14',
-    border: '2px solid #059669',
-    headerBg: '#112F1F',
-    headerBorder: '2px solid #059669',
-    dot: '#10B981',
-    titleColor: '#A7F3D0',
-    iconColor: '#34D399',
-    countBg: '#064E3B',
-    countBorder: '#10B981',
-    countText: '#D1FAE5',
-    dropBorder: '#10B981',
-    dropBg: '#163825',
-    boxGlow: '0 4px 20px rgba(5,150,105,0.25)',
+    bg: '#022C22', // Solid rich dark emerald
+    border: '2px solid #10B981',
+    headerBg: '#047857', // Solid bright emerald green
+    headerBorder: '2px solid #6EE7B7',
+    dot: '#D1FAE5',
+    titleColor: '#FFFFFF',
+    iconColor: '#FFFFFF',
+    countBg: '#065F46',
+    countBorder: '#A7F3D0',
+    countText: '#FFFFFF',
+    dropBorder: '#6EE7B7',
+    dropBg: '#065F46',
+    boxGlow: '0 4px 14px rgba(4, 120, 87, 0.4)',
   },
 };
 
@@ -111,33 +111,33 @@ export const Lane: React.FC<LaneProps> = ({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="flex-1 min-w-[320px] max-w-[370px] flex flex-col rounded-2xl overflow-hidden transition-all duration-200 select-none"
+      className="flex-1 min-w-[240px] max-w-[360px] flex flex-col rounded-2xl overflow-hidden transition-all duration-200 select-none shadow-xl"
       style={{
         backgroundColor: theme.bg,
-        border: isDragOver ? `2.5px solid ${theme.dropBorder}` : theme.border,
+        border: isDragOver ? `3px solid ${theme.dropBorder}` : theme.border,
         boxShadow: theme.boxGlow,
       }}
     >
-      {/* Lane Header - Solid vibrant color */}
+      {/* Lane Header - 100% Solid Bright Colored Header */}
       <div
-        className="p-4"
+        className="px-4 py-3 shrink-0"
         style={{
           backgroundColor: theme.headerBg,
           borderBottom: theme.headerBorder,
         }}
       >
-        <div className="flex items-center justify-between mb-1.5">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between mb-1">
+          <div className="flex items-center gap-2">
             <span
-              className="w-3 h-3 rounded-full"
+              className="w-3 h-3 rounded-full shrink-0"
               style={{
                 backgroundColor: theme.dot,
-                boxShadow: `0 0 10px ${theme.dot}`,
+                boxShadow: `0 0 8px ${theme.dot}`,
               }}
             />
-            <Icon className="w-4.5 h-4.5" style={{ color: theme.iconColor }} strokeWidth={2} />
+            <Icon className="w-4.5 h-4.5 shrink-0" style={{ color: theme.iconColor }} strokeWidth={2.5} />
             <h3
-              className="text-xs font-bold uppercase tracking-wider"
+              className="text-xs font-black uppercase tracking-wider truncate"
               style={{ color: theme.titleColor }}
             >
               {title}
@@ -145,7 +145,7 @@ export const Lane: React.FC<LaneProps> = ({
           </div>
 
           <span
-            className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold"
+            className="px-2 py-0.5 rounded-full text-xs font-mono font-black shrink-0"
             style={{
               backgroundColor: theme.countBg,
               color: theme.countText,
@@ -156,13 +156,13 @@ export const Lane: React.FC<LaneProps> = ({
           </span>
         </div>
 
-        <p className="text-[12px] font-medium pl-5" style={{ color: '#94A3B8' }}>
+        <p className="text-[11px] font-semibold text-white/90 pl-5 truncate">
           {hint}
         </p>
       </div>
 
       {/* Lane Content Container */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-3 relative precision-scrollbar">
+      <div className="flex-1 overflow-y-auto p-3 space-y-3 relative precision-scrollbar">
         {children}
       </div>
     </div>

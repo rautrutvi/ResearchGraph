@@ -35,112 +35,112 @@ const TYPE_CONFIG: Record<
   paper: {
     icon: FileText,
     label: 'Paper',
-    bg: '#172B4D',
-    border: '2px solid #2563EB',
-    borderLeft: '5px solid #60A5FA',
-    badgeBg: '#1E40AF',
-    badgeText: '#DBEAFE',
-    tagBg: '#0F1C33',
-    tagText: '#93C5FD',
+    bg: '#1D4ED8', // Solid vibrant blue
+    border: '2px solid #60A5FA',
+    borderLeft: '6px solid #BFDBFE',
+    badgeBg: '#1E3A8A',
+    badgeText: '#FFFFFF',
+    tagBg: '#172554',
+    tagText: '#DBEAFE',
   },
   webpage: {
     icon: Globe,
     label: 'Webpage',
-    bg: '#113330',
-    border: '2px solid #0D9488',
-    borderLeft: '5px solid #2DD4BF',
-    badgeBg: '#134E48',
-    badgeText: '#CCFBF1',
-    tagBg: '#0A211F',
-    tagText: '#5EEAD4',
+    bg: '#0F766E', // Solid vibrant teal
+    border: '2px solid #2DD4BF',
+    borderLeft: '6px solid #99F6E4',
+    badgeBg: '#115E59',
+    badgeText: '#FFFFFF',
+    tagBg: '#134E48',
+    tagText: '#CCFBF1',
   },
   dataset: {
     icon: Database,
     label: 'Dataset',
-    bg: '#33200A',
-    border: '2px solid #D97706',
-    borderLeft: '5px solid #FBBF24',
-    badgeBg: '#78350F',
-    badgeText: '#FEF3C7',
-    tagBg: '#211406',
-    tagText: '#FDE68A',
+    bg: '#C2410C', // Solid vibrant rust/amber
+    border: '2px solid #FB923C',
+    borderLeft: '6px solid #FED7AA',
+    badgeBg: '#9A3412',
+    badgeText: '#FFFFFF',
+    tagBg: '#7C2D12',
+    tagText: '#FFEDD5',
   },
   code: {
     icon: Code2,
     label: 'Repository',
-    bg: '#1E2542',
-    border: '2px solid #4F46E5',
-    borderLeft: '5px solid #818CF8',
-    badgeBg: '#312E81',
-    badgeText: '#E0E7FF',
-    tagBg: '#13182E',
-    tagText: '#A5B4FC',
+    bg: '#4338CA', // Solid vibrant indigo
+    border: '2px solid #818CF8',
+    borderLeft: '6px solid #C7D2FE',
+    badgeBg: '#3730A3',
+    badgeText: '#FFFFFF',
+    tagBg: '#312E81',
+    tagText: '#E0E7FF',
   },
   note: {
     icon: StickyNote,
     label: 'Note',
-    bg: '#332E0A',
-    border: '2px solid #CA8A04',
-    borderLeft: '5px solid #FACC15',
-    badgeBg: '#713F12',
-    badgeText: '#FEF9C3',
-    tagBg: '#211D06',
-    tagText: '#FDE047',
+    bg: '#A16207', // Solid vibrant gold
+    border: '2px solid #FACC15',
+    borderLeft: '6px solid #FEF08A',
+    badgeBg: '#854D0E',
+    badgeText: '#FFFFFF',
+    tagBg: '#713F12',
+    tagText: '#FEF9C3',
   },
   result: {
     icon: CheckCircle2,
     label: 'Result',
-    bg: '#123320',
-    border: '2px solid #059669',
-    borderLeft: '5px solid #34D399',
-    badgeBg: '#064E3B',
-    badgeText: '#D1FAE5',
-    tagBg: '#0B2114',
-    tagText: '#6EE7B7',
+    bg: '#047857', // Solid vibrant green
+    border: '2px solid #34D399',
+    borderLeft: '6px solid #A7F3D0',
+    badgeBg: '#065F46',
+    badgeText: '#FFFFFF',
+    tagBg: '#064E3B',
+    tagText: '#D1FAE5',
   },
   failure: {
     icon: HelpCircle,
     label: 'Failure',
-    bg: '#3B1414',
-    border: '2px solid #DC2626',
-    borderLeft: '5px solid #F87171',
-    badgeBg: '#7F1D1D',
-    badgeText: '#FEE2E2',
-    tagBg: '#260B0B',
-    tagText: '#FCA5A5',
+    bg: '#B91C1C', // Solid vibrant red
+    border: '2px solid #F87171',
+    borderLeft: '6px solid #FECACA',
+    badgeBg: '#991B1B',
+    badgeText: '#FFFFFF',
+    tagBg: '#7F1D1D',
+    tagText: '#FEE2E2',
   },
   fix: {
     icon: HelpCircle,
     label: 'Fix',
-    bg: '#2C1642',
-    border: '2px solid #7C3AED',
-    borderLeft: '5px solid #C084FC',
-    badgeBg: '#4C1D95',
-    badgeText: '#F3E8FF',
-    tagBg: '#1A0C2B',
-    tagText: '#D8B4FE',
+    bg: '#6D28D9', // Solid vibrant purple
+    border: '2px solid #C084FC',
+    borderLeft: '6px solid #E9D5FF',
+    badgeBg: '#581C87',
+    badgeText: '#FFFFFF',
+    tagBg: '#4C1D95',
+    tagText: '#F3E8FF',
   },
   question: {
     icon: HelpCircle,
     label: 'Question',
-    bg: '#3B1425',
-    border: '2px solid #DB2777',
-    borderLeft: '5px solid #F472B6',
-    badgeBg: '#831843',
-    badgeText: '#FCE7F3',
-    tagBg: '#260A17',
-    tagText: '#F9A8D4',
+    bg: '#BE185D', // Solid vibrant pink
+    border: '2px solid #F472B6',
+    borderLeft: '6px solid #FBCFE8',
+    badgeBg: '#9D174D',
+    badgeText: '#FFFFFF',
+    tagBg: '#831843',
+    tagText: '#FCE7F3',
   },
   group: {
     icon: FileText,
     label: 'Group',
-    bg: '#2B1A0A',
-    border: '2px solid #B45309',
-    borderLeft: '5px solid #F59E0B',
-    badgeBg: '#78350F',
-    badgeText: '#FEF3C7',
-    tagBg: '#1A1005',
-    tagText: '#FCD34D',
+    bg: '#B45309', // Solid vibrant amber
+    border: '2px solid #FCD34D',
+    borderLeft: '6px solid #FEF3C7',
+    badgeBg: '#92400E',
+    badgeText: '#FFFFFF',
+    tagBg: '#78350F',
+    tagText: '#FEF3C7',
   },
 };
 
@@ -156,27 +156,24 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
       onClick={() => setSelectedNodeId(node.id)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative group rounded-xl p-3.5 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-lg"
+      className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-lg"
       style={{
         backgroundColor: config.bg,
-        border: isSelected ? '2.5px solid #F59E0B' : config.border,
+        border: isSelected ? '3px solid #FFFFFF' : config.border,
         borderLeft: config.borderLeft,
-        boxShadow: isSelected ? '0 0 16px rgba(245,158,11,0.5)' : '0 4px 12px rgba(0,0,0,0.3)',
+        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.3)',
       }}
     >
       {/* Top Meta Header */}
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between mb-1.5">
+        <div className="flex items-center gap-1.5">
           <div
-            className="w-6 h-6 rounded-md flex items-center justify-center font-bold"
+            className="w-5 h-5 rounded-md flex items-center justify-center font-bold shadow"
             style={{ backgroundColor: config.badgeBg, color: config.badgeText }}
           >
-            <Icon className="w-3.5 h-3.5" strokeWidth={2.5} />
+            <Icon className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
           </div>
-          <span
-            className="text-[11px] font-bold uppercase tracking-wider"
-            style={{ color: config.badgeText }}
-          >
+          <span className="text-[11px] font-black uppercase tracking-wider text-white">
             {config.label}
           </span>
         </div>
@@ -188,43 +185,43 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="p-1 rounded text-blue-300 hover:text-white transition-colors"
+              className="p-1 rounded text-white hover:text-amber-200 transition-colors"
               title="Open publication"
             >
-              <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} />
+              <ExternalLink className="w-3.5 h-3.5" strokeWidth={2.5} />
             </a>
           )}
           <button
             onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-            className="p-1 rounded text-red-300 hover:text-red-100 transition-colors"
+            className="p-1 rounded text-white/80 hover:text-white transition-colors"
             title="Remove source"
           >
-            <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
+            <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
           </button>
         </div>
       </div>
 
       {/* Title & Description */}
-      <div className="space-y-1">
-        <h4 className="font-bold text-xs text-white line-clamp-2 leading-snug">
+      <div className="space-y-0.5">
+        <h4 className="font-extrabold text-xs text-white line-clamp-2 leading-snug">
           {node.title}
         </h4>
-        <p className="text-[11px] line-clamp-2 leading-relaxed" style={{ color: '#E2E8F0' }}>
+        <p className="text-[11px] line-clamp-2 leading-relaxed text-white/90 font-medium">
           {node.summary}
         </p>
       </div>
 
       {/* Tags & Quick Actions */}
-      <div className="mt-2.5 pt-2 flex items-center justify-between" style={{ borderTop: '1px solid rgba(255,255,255,0.15)' }}>
-        <div className="flex items-center gap-1 overflow-hidden max-w-[170px]">
+      <div className="mt-2 pt-1.5 flex items-center justify-between" style={{ borderTop: '1px solid rgba(255,255,255,0.25)' }}>
+        <div className="flex items-center gap-1 overflow-hidden max-w-[150px]">
           {node.tags.slice(0, 2).map((t) => (
             <span
               key={t}
-              className="px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold truncate"
+              className="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold truncate shadow-sm"
               style={{
                 backgroundColor: config.tagBg,
                 color: config.tagText,
-                border: `1px solid ${config.borderLeft.split(' ')[2]}`,
+                border: '1px solid rgba(255,255,255,0.3)',
               }}
             >
               #{t}
@@ -235,11 +232,11 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
         {(node.type === 'paper' || node.type === 'code') && (
           <button
             onClick={(e) => { e.stopPropagation(); runExperimentSequence(node.id); }}
-            className="flex items-center gap-1 px-3 py-1 rounded-lg text-[11px] font-bold transition-all duration-150 cursor-pointer shadow hover:opacity-90 active:scale-95"
+            className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-black transition-all duration-150 cursor-pointer shadow hover:opacity-90 active:scale-95"
             style={{ backgroundColor: '#F59E0B', color: '#000000' }}
             title="Run reproduction benchmark"
           >
-            <FlaskConical className="w-3.5 h-3.5" strokeWidth={2} />
+            <FlaskConical className="w-3 h-3" strokeWidth={2.5} />
             <span>Reproduce</span>
           </button>
         )}

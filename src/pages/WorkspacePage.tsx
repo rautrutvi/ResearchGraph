@@ -39,22 +39,24 @@ export const WorkspacePage: React.FC = () => {
   const resultNodes = nodes.filter((n) => getNodeLane(n) === 'results');
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden" style={{ backgroundColor: '#0B0E17', color: '#F1F5F9' }}>
+    <div className="flex flex-col h-screen w-screen overflow-hidden" style={{ backgroundColor: '#0B0F19', color: '#FFFFFF' }}>
       <TopBar />
 
       <div className="flex-1 flex overflow-hidden relative">
         <main
           ref={pipelineContainerRef}
-          className="flex-1 overflow-x-auto overflow-y-hidden p-5 relative select-none bg-canvas-dots"
+          className="flex-1 overflow-x-auto overflow-y-hidden p-4 relative select-none"
+          style={{ backgroundColor: '#0D111D' }}
         >
           <ConnectorOverlay containerRef={pipelineContainerRef} />
 
-          <div className="flex items-stretch gap-6 h-full min-w-max relative z-10 pb-2">
+          {/* 4 Lanes Container - Fits across screen! */}
+          <div className="flex items-stretch gap-3.5 h-full w-full justify-between relative z-10 pb-1">
             {/* LANE 1: INPUT (BLUE) */}
             <Lane
               laneType="input"
               title="1. Add Your Sources"
-              hint="Upload papers, repos, links or notes"
+              hint="Upload papers, repos or notes"
               icon={UploadCloud}
               count={inputNodes.length}
               colorScheme="blue"
@@ -71,7 +73,7 @@ export const WorkspacePage: React.FC = () => {
                   colorScheme="blue"
                 />
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {inputNodes.map((node) => (
                     <SourceCard key={node.id} node={node} />
                   ))}
@@ -96,7 +98,7 @@ export const WorkspacePage: React.FC = () => {
                   colorScheme="purple"
                 />
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {summaryNodes.map((node) => (
                     <SummaryCard key={node.id} node={node} />
                   ))}
@@ -135,7 +137,7 @@ export const WorkspacePage: React.FC = () => {
                   colorScheme="orange"
                 />
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {groupNodes.map((node) => (
                     <GroupCard key={node.id} node={node} />
                   ))}
@@ -154,20 +156,20 @@ export const WorkspacePage: React.FC = () => {
             >
               {answerCard && (
                 <div
-                  className="rounded-xl p-3.5 space-y-2 select-none shadow-xl"
+                  className="rounded-xl p-3 space-y-2 select-none shadow-xl"
                   style={{
-                    backgroundColor: '#113320',
+                    backgroundColor: '#064E3B',
                     border: '2px solid #10B981',
-                    borderLeft: '5px solid #34D399',
+                    borderLeft: '6px solid #34D399',
                   }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-emerald-300">
-                      <Award className="w-4 h-4 text-emerald-400" strokeWidth={2.5} />
+                    <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-emerald-200">
+                      <Award className="w-4 h-4 text-emerald-300" strokeWidth={2.5} />
                       <span>Synthesized Answer</span>
                     </span>
                     <span
-                      className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black shadow"
+                      className="px-2 py-0.5 rounded-full text-[10px] font-mono font-black shadow"
                       style={{ backgroundColor: '#10B981', color: '#000000' }}
                     >
                       OPTIMAL
@@ -183,9 +185,9 @@ export const WorkspacePage: React.FC = () => {
                   </p>
 
                   <div
-                    className="p-2.5 rounded-lg text-[11px] font-medium shadow-inner"
+                    className="p-2 rounded-lg text-[11px] font-medium shadow-inner"
                     style={{
-                      backgroundColor: '#091A10',
+                      backgroundColor: '#022C22',
                       border: '1.5px solid #059669',
                       color: '#D1FAE5',
                     }}
@@ -204,7 +206,7 @@ export const WorkspacePage: React.FC = () => {
                   colorScheme="green"
                 />
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {resultNodes.map((node) => (
                     <ResultCard key={node.id} node={node} />
                   ))}

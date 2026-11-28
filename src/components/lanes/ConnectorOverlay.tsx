@@ -32,7 +32,6 @@ export const ConnectorOverlay: React.FC<{ containerRef: React.RefObject<HTMLDivE
         const fromRect = fromEl.getBoundingClientRect();
         const toRect = toEl.getBoundingClientRect();
 
-        // Right side of source card -> Left side of target card
         const fromX = fromRect.right - containerRect.left + scrollLeft;
         const fromY = fromRect.top + fromRect.height / 2 - containerRect.top + scrollTop;
         const toX = toRect.left - containerRect.left + scrollLeft;
@@ -82,8 +81,7 @@ export const ConnectorOverlay: React.FC<{ containerRef: React.RefObject<HTMLDivE
 
   return (
     <svg
-      className="absolute inset-0 pointer-events-none z-10 overflow-visible"
-      style={{ width: '100%', height: '100%', minWidth: '1400px' }}
+      className="absolute inset-0 pointer-events-none z-10 overflow-visible w-full h-full"
     >
       {lines.map((line) => {
         const dx = Math.abs(line.toX - line.fromX) * 0.5;
@@ -93,17 +91,15 @@ export const ConnectorOverlay: React.FC<{ containerRef: React.RefObject<HTMLDivE
 
         return (
           <g key={line.id} className="transition-all duration-120">
-            {/* Edge line */}
             <path
               d={pathData}
               fill="none"
-              stroke={line.suggested ? '#F2A93B' : '#3E465A'}
-              strokeWidth={1.5}
-              strokeDasharray={line.suggested ? '4 4' : undefined}
-              opacity={line.suggested ? 0.9 : 0.75}
+              stroke={line.suggested ? '#F59E0B' : '#94A3B8'}
+              strokeWidth={2.5}
+              strokeDasharray={line.suggested ? '6 4' : undefined}
+              opacity={1}
             />
 
-            {/* If suggested link: render small Accept / Reject interactive badge */}
             {line.suggested && (
               <foreignObject
                 x={midX - 58}
@@ -112,23 +108,23 @@ export const ConnectorOverlay: React.FC<{ containerRef: React.RefObject<HTMLDivE
                 height={28}
                 className="overflow-visible pointer-events-auto"
               >
-                <div className="flex items-center justify-center gap-1 bg-surface-2 border border-accent-amber/80 px-2 py-0.5 rounded-card text-[10px] select-none shadow-sm">
-                  <span className="text-accent-amber font-mono text-[9px] mr-0.5 font-medium">
+                <div className="flex items-center justify-center gap-1 bg-[#1E293B] border-2 border-amber-500 px-2 py-0.5 rounded-lg text-[10px] select-none shadow-xl">
+                  <span className="text-amber-300 font-mono text-[9px] mr-0.5 font-bold">
                     Suggested
                   </span>
                   <button
                     onClick={() => acceptSuggestedEdge(line.id)}
-                    className="p-0.5 rounded bg-accent-teal hover:bg-[#28B0A3] text-bg transition-colors cursor-pointer"
+                    className="p-1 rounded bg-emerald-500 text-black hover:bg-emerald-400 transition-colors cursor-pointer"
                     title="Accept connection"
                   >
-                    <Check className="w-2.5 h-2.5" strokeWidth={2.5} />
+                    <Check className="w-3 h-3" strokeWidth={3} />
                   </button>
                   <button
                     onClick={() => rejectSuggestedEdge(line.id)}
-                    className="p-0.5 rounded text-accent-coral hover:bg-surface-3 transition-colors cursor-pointer"
+                    className="p-1 rounded bg-red-600 text-white hover:bg-red-500 transition-colors cursor-pointer"
                     title="Reject"
                   >
-                    <X className="w-2.5 h-2.5" strokeWidth={2.5} />
+                    <X className="w-3 h-3" strokeWidth={3} />
                   </button>
                 </div>
               </foreignObject>
