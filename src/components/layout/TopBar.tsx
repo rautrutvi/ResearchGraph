@@ -54,36 +54,42 @@ export const TopBar: React.FC = () => {
   };
 
   const screenTabs = [
-    { key: 'workspace', label: 'Lanes', color: '#5AA9FF' },
-    { key: 'experiment', label: 'Reproduce', color: '#F2A93B' },
-    { key: 'memory', label: 'Memory', color: '#B58CFF' },
-    { key: 'comparison', label: 'Compare', color: '#2EC4B6' },
+    { key: 'workspace', label: 'Lanes', color: '#60A5FA', activeBg: '#1E3A8A' },
+    { key: 'experiment', label: 'Reproduce', color: '#FBBF24', activeBg: '#78350F' },
+    { key: 'memory', label: 'Memory', color: '#C084FC', activeBg: '#4C1D95' },
+    { key: 'comparison', label: 'Compare', color: '#34D399', activeBg: '#064E3B' },
   ];
 
   return (
-    <header className="topbar-gradient px-4 py-3 z-20 select-none">
+    <header
+      className="px-5 py-3 z-20 select-none shadow-md"
+      style={{
+        backgroundColor: '#111520',
+        borderBottom: '2px solid #28334E',
+      }}
+    >
       <div className="flex flex-col lg:flex-row items-center justify-between gap-3">
         {/* Left: Logo & Project Name */}
-        <div className="flex items-center gap-2.5 shrink-0 w-full lg:w-auto justify-between lg:justify-start">
+        <div className="flex items-center gap-3 shrink-0 w-full lg:w-auto justify-between lg:justify-start">
           <div
             onClick={() => setActiveScreen('workspace')}
             className="flex items-center gap-2.5 cursor-pointer group"
           >
             <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ backgroundColor: 'var(--amber)' }}
+              className="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg"
+              style={{ backgroundColor: '#F59E0B' }}
             >
-              <Network className="w-4.5 h-4.5" style={{ color: 'var(--bg)' }} strokeWidth={2} />
+              <Network className="w-5 h-5 text-black" strokeWidth={2.5} />
             </div>
             <div>
-              <h1 className="text-sm font-bold tracking-tight flex items-center gap-2" style={{ color: 'var(--text)' }}>
+              <h1 className="text-sm font-extrabold tracking-tight flex items-center gap-2 text-white">
                 <span>ResearchGraph</span>
                 <span
-                  className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-md font-semibold"
+                  className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-md font-bold"
                   style={{
-                    backgroundColor: 'rgba(90,169,255,0.15)',
-                    color: 'var(--sky)',
-                    border: '1px solid rgba(90,169,255,0.3)',
+                    backgroundColor: '#1E3A8A',
+                    color: '#93C5FD',
+                    border: '1.5px solid #3B82F6',
                   }}
                 >
                   Pipeline
@@ -92,17 +98,21 @@ export const TopBar: React.FC = () => {
             </div>
           </div>
 
-          {/* Screen Switcher - colorful tabs */}
-          <nav className="hidden sm:flex items-center p-1 rounded-lg text-xs" style={{ backgroundColor: 'var(--surface-2)', border: '1px solid var(--border)' }}>
+          {/* Screen Switcher - solid colorful tabs */}
+          <nav
+            className="hidden sm:flex items-center p-1 rounded-xl text-xs shadow-inner"
+            style={{ backgroundColor: '#1A2234', border: '1.5px solid #28334E' }}
+          >
             {screenTabs.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveScreen(tab.key as any)}
-                className="px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer"
                 style={{
-                  backgroundColor: activeScreen === tab.key ? 'var(--surface-3)' : 'transparent',
-                  color: activeScreen === tab.key ? tab.color : 'var(--text-muted)',
-                  boxShadow: activeScreen === tab.key ? `inset 0 -2px 0 ${tab.color}` : 'none',
+                  backgroundColor: activeScreen === tab.key ? tab.activeBg : 'transparent',
+                  color: activeScreen === tab.key ? '#FFFFFF' : '#94A3B8',
+                  border: activeScreen === tab.key ? `1.5px solid ${tab.color}` : '1.5px solid transparent',
+                  boxShadow: activeScreen === tab.key ? '0 2px 8px rgba(0,0,0,0.3)' : 'none',
                 }}
               >
                 {tab.label}
@@ -110,38 +120,29 @@ export const TopBar: React.FC = () => {
             ))}
           </nav>
 
-          {/* Quick Side Panel toggle on mobile */}
+          {/* Mobile Side Panel button */}
           <button
             onClick={toggleSidePanel}
-            className="lg:hidden p-1.5 rounded-lg hover:bg-surface-3"
-            style={{ color: 'var(--amber)' }}
+            className="lg:hidden p-2 rounded-xl text-amber-400 bg-amber-950 border border-amber-600"
           >
-            <Bot className="w-4 h-4" strokeWidth={1.75} />
+            <Bot className="w-4 h-4" strokeWidth={2} />
           </button>
         </div>
 
-        {/* Center: Editable Research Question & Constraint Chips */}
+        {/* Center: Research Question Input Box */}
         <div className="flex-1 max-w-2xl w-full flex flex-col items-center gap-2">
           <div className="relative w-full">
-            <Zap className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--amber)' }} strokeWidth={2} />
+            <Zap className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-amber-400" strokeWidth={2.5} />
             <input
               type="text"
               value={researchQuestion}
               onChange={(e) => setResearchQuestion(e.target.value)}
               placeholder="What do you want to find out? (e.g. Which vision model is fastest on mobile?)"
-              className="w-full rounded-lg pl-9 pr-4 py-2 text-xs font-medium focus:outline-none transition-all text-center"
+              className="w-full rounded-xl pl-9 pr-4 py-2 text-xs font-semibold focus:outline-none transition-all text-center placeholder-gray-400 shadow-inner"
               style={{
-                backgroundColor: 'var(--surface-2)',
-                border: '1.5px solid var(--border-strong)',
-                color: 'var(--text)',
-              }}
-              onFocus={(e) => {
-                e.target.style.borderColor = 'var(--amber)';
-                e.target.style.boxShadow = '0 0 0 3px rgba(242,169,59,0.2)';
-              }}
-              onBlur={(e) => {
-                e.target.style.borderColor = 'var(--border-strong)';
-                e.target.style.boxShadow = 'none';
+                backgroundColor: '#172238',
+                border: '2px solid #3B82F6',
+                color: '#FFFFFF',
               }}
             />
           </div>
@@ -151,21 +152,20 @@ export const TopBar: React.FC = () => {
             {constraints.map((c, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold"
+                className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-mono font-bold shadow-sm"
                 style={{
-                  backgroundColor: 'rgba(242,169,59,0.12)',
-                  color: 'var(--amber)',
-                  border: '1px solid rgba(242,169,59,0.3)',
+                  backgroundColor: '#78350F',
+                  color: '#FEF3C7',
+                  border: '1.5px solid #F59E0B',
                 }}
               >
                 <span>{c}</span>
                 <button
                   type="button"
                   onClick={() => removeConstraint(idx)}
-                  style={{ color: 'var(--coral)' }}
-                  className="hover:opacity-80"
+                  className="text-amber-200 hover:text-red-400"
                 >
-                  <X className="w-2.5 h-2.5" />
+                  <X className="w-3 h-3" strokeWidth={2.5} />
                 </button>
               </span>
             ))}
@@ -177,26 +177,24 @@ export const TopBar: React.FC = () => {
                   value={newConstraint}
                   onChange={(e) => setNewConstraint(e.target.value)}
                   placeholder="e.g. Accuracy > 90%"
-                  className="rounded-lg px-2 py-0.5 text-[10px] font-mono focus:outline-none"
+                  className="rounded-lg px-2.5 py-0.5 text-[11px] font-mono text-white focus:outline-none"
                   style={{
-                    backgroundColor: 'var(--surface-2)',
-                    border: '1px solid var(--amber)',
-                    color: 'var(--text)',
+                    backgroundColor: '#1E293B',
+                    border: '1.5px solid #F59E0B',
                   }}
                   autoFocus
                 />
                 <button
                   type="submit"
-                  className="px-2.5 py-0.5 rounded-lg text-[10px] font-bold"
-                  style={{ backgroundColor: 'var(--amber)', color: 'var(--bg)' }}
+                  className="px-2.5 py-0.5 rounded-lg text-[10px] font-bold text-black"
+                  style={{ backgroundColor: '#F59E0B' }}
                 >
                   Add
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowConstraintInput(false)}
-                  style={{ color: 'var(--text-faint)' }}
-                  className="p-0.5 hover:opacity-80"
+                  className="p-0.5 text-gray-400 hover:text-white"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -205,82 +203,77 @@ export const TopBar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowConstraintInput(true)}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold transition-all cursor-pointer text-gray-300 hover:text-white"
                 style={{
-                  backgroundColor: 'transparent',
-                  border: '1px dashed var(--border-strong)',
-                  color: 'var(--text-faint)',
+                  backgroundColor: '#1A2234',
+                  border: '1.5px dashed #475569',
                 }}
               >
-                <Plus className="w-2.5 h-2.5" />
+                <Plus className="w-3 h-3" strokeWidth={2} />
                 <span>Add constraint</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Right: Actions - colorful buttons */}
+        {/* Right: Actions */}
         <div className="flex items-center gap-2 shrink-0">
           {/* Tidy Up */}
           <button
             onClick={tidyUp}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer"
+            className="h-8 flex items-center gap-1.5 px-3 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer shadow hover:opacity-90"
             style={{
-              backgroundColor: 'transparent',
-              border: '1px solid var(--border-strong)',
-              color: 'var(--text-muted)',
+              backgroundColor: '#1E3A8A',
+              color: '#BFDBFE',
+              border: '1.5px solid #3B82F6',
             }}
             title="Auto-align cards"
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--surface-3)'; e.currentTarget.style.color = 'var(--sky)'; e.currentTarget.style.borderColor = 'var(--sky)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.borderColor = 'var(--border-strong)'; }}
           >
-            <LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <LayoutGrid className="w-3.5 h-3.5" strokeWidth={2} />
             <span className="hidden sm:inline">Tidy up</span>
           </button>
 
           {/* Pause All */}
           <button
             onClick={handleTogglePauseAll}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer"
+            className="h-8 flex items-center gap-1.5 px-3 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer shadow hover:opacity-90"
             style={{
-              backgroundColor: allPaused ? 'rgba(242,169,59,0.15)' : 'transparent',
-              border: allPaused ? '1px solid var(--amber)' : '1px solid var(--border-strong)',
-              color: allPaused ? 'var(--amber)' : 'var(--text-muted)',
+              backgroundColor: allPaused ? '#78350F' : '#1E293B',
+              color: allPaused ? '#FDE68A' : '#94A3B8',
+              border: allPaused ? '1.5px solid #F59E0B' : '1.5px solid #334155',
             }}
             title="Pause or resume all agents"
           >
             {allPaused
-              ? <Play className="w-3.5 h-3.5" style={{ color: 'var(--amber)' }} strokeWidth={1.75} />
-              : <Pause className="w-3.5 h-3.5" strokeWidth={1.75} />
+              ? <Play className="w-3.5 h-3.5 text-amber-400" strokeWidth={2} />
+              : <Pause className="w-3.5 h-3.5" strokeWidth={2} />
             }
             <span className="hidden sm:inline">{allPaused ? 'Resume All' : 'Pause All'}</span>
           </button>
 
-          {/* Export - bold amber */}
+          {/* Export Dossier - Bold Amber */}
           <button
             onClick={() => setShowExportModal(true)}
-            className="h-8 flex items-center gap-1.5 px-4 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer hover:opacity-90"
-            style={{ backgroundColor: 'var(--amber)', color: 'var(--bg)' }}
+            className="h-8 flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-extrabold transition-all duration-150 cursor-pointer shadow-md hover:opacity-90 active:scale-95"
+            style={{ backgroundColor: '#F59E0B', color: '#000000' }}
             title="Export research dossier"
           >
-            <Download className="w-3.5 h-3.5" strokeWidth={2} />
+            <Download className="w-4 h-4" strokeWidth={2.5} />
             <span>Export dossier</span>
           </button>
 
-          {/* Load Sample */}
+          {/* Load Sample Project - Bold Emerald Green */}
           <button
             onClick={loadSampleProject}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer"
+            className="h-8 flex items-center gap-1.5 px-3 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer shadow hover:opacity-90"
             style={{
-              backgroundColor: 'transparent',
-              border: '1px solid var(--border-strong)',
-              color: 'var(--text-muted)',
+              backgroundColor: '#064E3B',
+              color: '#A7F3D0',
+              border: '1.5px solid #10B981',
             }}
             title="Load sample project"
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--surface-3)'; e.currentTarget.style.color = 'var(--green)'; e.currentTarget.style.borderColor = 'var(--green)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.borderColor = 'var(--border-strong)'; }}
           >
-            <FolderOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <FolderOpen className="w-3.5 h-3.5" strokeWidth={2} />
             <span className="hidden md:inline">Sample project</span>
           </button>
 
@@ -288,38 +281,35 @@ export const TopBar: React.FC = () => {
           {nodes.length > 0 && (
             <button
               onClick={clearWorkspace}
-              className="h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150"
-              style={{ border: '1px solid var(--border-strong)', color: 'var(--text-faint)' }}
+              className="h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150 shadow"
+              style={{ backgroundColor: '#7F1D1D', color: '#FCA5A5', border: '1.5px solid #EF4444' }}
               title="Clear workspace"
-              onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--coral)'; e.currentTarget.style.borderColor = 'var(--coral)'; e.currentTarget.style.backgroundColor = 'rgba(255,107,91,0.1)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-faint)'; e.currentTarget.style.borderColor = 'var(--border-strong)'; e.currentTarget.style.backgroundColor = 'transparent'; }}
             >
-              <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
             </button>
           )}
 
           {/* Light / Dark */}
           <button
             onClick={toggleDarkMode}
-            className="h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150"
-            style={{ border: '1px solid var(--border-strong)', color: isDarkMode ? 'var(--amber)' : 'var(--text-muted)' }}
+            className="h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150 text-amber-400 bg-slate-800 border border-slate-700 shadow"
             title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
-            {isDarkMode ? <Sun className="w-3.5 h-3.5" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />}
+            {isDarkMode ? <Sun className="w-3.5 h-3.5" strokeWidth={2} /> : <Moon className="w-3.5 h-3.5" strokeWidth={2} />}
           </button>
 
           {/* Agent Panel Toggle */}
           <button
             onClick={toggleSidePanel}
-            className="h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150"
+            className="h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-150 shadow"
             style={{
-              backgroundColor: isSidePanelOpen ? 'rgba(242,169,59,0.15)' : 'transparent',
-              border: isSidePanelOpen ? '1px solid var(--amber)' : '1px solid var(--border-strong)',
-              color: isSidePanelOpen ? 'var(--amber)' : 'var(--text-muted)',
+              backgroundColor: isSidePanelOpen ? '#78350F' : '#1E293B',
+              border: isSidePanelOpen ? '1.5px solid #F59E0B' : '1.5px solid #334155',
+              color: isSidePanelOpen ? '#FDE68A' : '#94A3B8',
             }}
             title="Toggle Agent & Timeline Panel"
           >
-            <Bot className="w-4 h-4" strokeWidth={1.75} />
+            <Bot className="w-4 h-4" strokeWidth={2} />
           </button>
         </div>
       </div>

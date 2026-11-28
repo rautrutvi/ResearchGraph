@@ -14,52 +14,64 @@ interface LaneProps {
 
 const colorTheme = {
   blue: {
-    topBorder: 'border-t-2 border-t-accent-sky',
-    dot: '#5AA9FF',
-    headerClass: 'lane-header-blue',
-    titleColor: '#5AA9FF',
-    countBg: 'rgba(90,169,255,0.15)',
-    countBorder: 'rgba(90,169,255,0.3)',
-    countText: '#5AA9FF',
-    iconColor: '#5AA9FF',
-    dropBorder: '#5AA9FF',
-    dropBg: 'rgba(90,169,255,0.08)',
+    bg: '#0F1829',
+    border: '2px solid #2563EB',
+    headerBg: '#172744',
+    headerBorder: '2px solid #2563EB',
+    dot: '#3B82F6',
+    titleColor: '#93C5FD',
+    iconColor: '#60A5FA',
+    countBg: '#1E3A8A',
+    countBorder: '#3B82F6',
+    countText: '#DBEAFE',
+    dropBorder: '#3B82F6',
+    dropBg: '#172B4D',
+    boxGlow: '0 4px 20px rgba(37,99,235,0.25)',
   },
   purple: {
-    topBorder: 'border-t-2 border-t-accent-teal',
-    dot: '#2EC4B6',
-    headerClass: 'lane-header-purple',
-    titleColor: '#2EC4B6',
-    countBg: 'rgba(46,196,182,0.15)',
-    countBorder: 'rgba(46,196,182,0.3)',
-    countText: '#2EC4B6',
-    iconColor: '#2EC4B6',
-    dropBorder: '#2EC4B6',
-    dropBg: 'rgba(46,196,182,0.08)',
+    bg: '#1A102A',
+    border: '2px solid #7C3AED',
+    headerBg: '#27173F',
+    headerBorder: '2px solid #7C3AED',
+    dot: '#A855F7',
+    titleColor: '#D8B4FE',
+    iconColor: '#C084FC',
+    countBg: '#4C1D95',
+    countBorder: '#8B5CF6',
+    countText: '#F3E8FF',
+    dropBorder: '#A855F7',
+    dropBg: '#2D1B4D',
+    boxGlow: '0 4px 20px rgba(124,58,237,0.25)',
   },
   orange: {
-    topBorder: 'border-t-2 border-t-accent-amber',
-    dot: '#F2A93B',
-    headerClass: 'lane-header-orange',
-    titleColor: '#F2A93B',
-    countBg: 'rgba(242,169,59,0.15)',
-    countBorder: 'rgba(242,169,59,0.3)',
-    countText: '#F2A93B',
-    iconColor: '#F2A93B',
-    dropBorder: '#F2A93B',
-    dropBg: 'rgba(242,169,59,0.08)',
+    bg: '#241405',
+    border: '2px solid #D97706',
+    headerBg: '#361E08',
+    headerBorder: '2px solid #D97706',
+    dot: '#F59E0B',
+    titleColor: '#FDE68A',
+    iconColor: '#FBBF24',
+    countBg: '#78350F',
+    countBorder: '#F59E0B',
+    countText: '#FEF3C7',
+    dropBorder: '#F59E0B',
+    dropBg: '#3D220A',
+    boxGlow: '0 4px 20px rgba(217,119,6,0.25)',
   },
   green: {
-    topBorder: 'border-t-2 border-t-accent-green',
-    dot: '#6FCF6A',
-    headerClass: 'lane-header-green',
-    titleColor: '#6FCF6A',
-    countBg: 'rgba(111,207,106,0.15)',
-    countBorder: 'rgba(111,207,106,0.3)',
-    countText: '#6FCF6A',
-    iconColor: '#6FCF6A',
-    dropBorder: '#6FCF6A',
-    dropBg: 'rgba(111,207,106,0.08)',
+    bg: '#0A1E14',
+    border: '2px solid #059669',
+    headerBg: '#112F1F',
+    headerBorder: '2px solid #059669',
+    dot: '#10B981',
+    titleColor: '#A7F3D0',
+    iconColor: '#34D399',
+    countBg: '#064E3B',
+    countBorder: '#10B981',
+    countText: '#D1FAE5',
+    dropBorder: '#10B981',
+    dropBg: '#163825',
+    boxGlow: '0 4px 20px rgba(5,150,105,0.25)',
   },
 };
 
@@ -99,25 +111,33 @@ export const Lane: React.FC<LaneProps> = ({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`flex-1 min-w-[310px] max-w-[360px] flex flex-col rounded-xl overflow-hidden transition-all duration-200 select-none`}
+      className="flex-1 min-w-[320px] max-w-[370px] flex flex-col rounded-2xl overflow-hidden transition-all duration-200 select-none"
       style={{
-        backgroundColor: 'var(--surface)',
-        border: isDragOver ? `2px solid ${theme.dropBorder}` : '1px solid var(--border)',
-        borderTop: `3px solid ${theme.dot}`,
-        boxShadow: isDragOver ? `0 0 20px ${theme.dropBg}` : 'none',
+        backgroundColor: theme.bg,
+        border: isDragOver ? `2.5px solid ${theme.dropBorder}` : theme.border,
+        boxShadow: theme.boxGlow,
       }}
     >
-      {/* Lane Header - colorful! */}
-      <div className={`p-4 ${theme.headerClass}`}>
+      {/* Lane Header - Solid vibrant color */}
+      <div
+        className="p-4"
+        style={{
+          backgroundColor: theme.headerBg,
+          borderBottom: theme.headerBorder,
+        }}
+      >
         <div className="flex items-center justify-between mb-1.5">
           <div className="flex items-center gap-2.5">
             <span
-              className="w-2.5 h-2.5 rounded-full"
-              style={{ backgroundColor: theme.dot, boxShadow: `0 0 6px ${theme.dot}` }}
+              className="w-3 h-3 rounded-full"
+              style={{
+                backgroundColor: theme.dot,
+                boxShadow: `0 0 10px ${theme.dot}`,
+              }}
             />
-            <Icon className="w-4 h-4" style={{ color: theme.iconColor }} strokeWidth={1.75} />
+            <Icon className="w-4.5 h-4.5" style={{ color: theme.iconColor }} strokeWidth={2} />
             <h3
-              className="text-[11px] font-bold uppercase tracking-widest"
+              className="text-xs font-bold uppercase tracking-wider"
               style={{ color: theme.titleColor }}
             >
               {title}
@@ -125,18 +145,18 @@ export const Lane: React.FC<LaneProps> = ({
           </div>
 
           <span
-            className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold"
+            className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold"
             style={{
               backgroundColor: theme.countBg,
               color: theme.countText,
-              border: `1px solid ${theme.countBorder}`,
+              border: `1.5px solid ${theme.countBorder}`,
             }}
           >
             {count}
           </span>
         </div>
 
-        <p className="text-[12px] font-normal pl-5" style={{ color: 'var(--text-faint)' }}>
+        <p className="text-[12px] font-medium pl-5" style={{ color: '#94A3B8' }}>
           {hint}
         </p>
       </div>

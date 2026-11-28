@@ -17,11 +17,11 @@ import {
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 import { ActionStatus } from '../../types';
 
-const AGENT_BADGE_CONFIG: Record<string, { initial: string; color: string }> = {
-  Reader: { initial: 'R', color: '#5AA9FF' },
-  Summarizer: { initial: 'S', color: '#2EC4B6' },
-  Clusterer: { initial: 'C', color: '#F2A93B' },
-  Debugger: { initial: 'D', color: '#B58CFF' },
+const AGENT_BADGE_CONFIG: Record<string, { initial: string; bg: string; color: string; border: string }> = {
+  Reader: { initial: 'R', bg: '#1E3A8A', color: '#93C5FD', border: '#3B82F6' },
+  Summarizer: { initial: 'S', bg: '#4C1D95', color: '#D8B4FE', border: '#8B5CF6' },
+  Clusterer: { initial: 'C', bg: '#78350F', color: '#FDE68A', border: '#F59E0B' },
+  Debugger: { initial: 'D', bg: '#064E3B', color: '#A7F3D0', border: '#10B981' },
 };
 
 export const SidePanel: React.FC = () => {
@@ -111,19 +111,26 @@ export const SidePanel: React.FC = () => {
   });
 
   const getStatusChip = (status: ActionStatus) => {
-    const configs: Record<string, { label: string; chipClass: string }> = {
-      running: { label: 'running', chipClass: 'chip-running' },
-      awaiting_approval: { label: 'awaiting approval', chipClass: 'chip-awaiting' },
-      approved: { label: 'done', chipClass: 'chip-done' },
-      done: { label: 'done', chipClass: 'chip-done' },
-      paused: { label: 'paused', chipClass: 'chip-paused' },
-      rejected: { label: 'rejected', chipClass: 'chip-failed' },
-      failed: { label: 'failed', chipClass: 'chip-failed' },
+    const configs: Record<string, { label: string; bg: string; text: string; border: string }> = {
+      running: { label: 'running', bg: '#1E3A8A', text: '#93C5FD', border: '#3B82F6' },
+      awaiting_approval: { label: 'awaiting approval', bg: '#78350F', text: '#FEF3C7', border: '#F59E0B' },
+      approved: { label: 'done', bg: '#064E3B', text: '#A7F3D0', border: '#10B981' },
+      done: { label: 'done', bg: '#064E3B', text: '#A7F3D0', border: '#10B981' },
+      paused: { label: 'paused', bg: '#1E293B', text: '#94A3B8', border: '#475569' },
+      rejected: { label: 'rejected', bg: '#7F1D1D', text: '#FCA5A5', border: '#DC2626' },
+      failed: { label: 'failed', bg: '#7F1D1D', text: '#FCA5A5', border: '#DC2626' },
     };
     const cfg = configs[status];
     if (!cfg) return null;
     return (
-      <span className={`inline-flex items-center gap-1 text-[10px] font-mono px-2.5 py-0.5 rounded-full font-bold ${cfg.chipClass}`}>
+      <span
+        className="inline-flex items-center gap-1 text-[10px] font-mono px-2.5 py-0.5 rounded-full font-bold shadow-sm"
+        style={{
+          backgroundColor: cfg.bg,
+          color: cfg.text,
+          border: `1.5px solid ${cfg.border}`,
+        }}
+      >
         {status === 'awaiting_approval' && <ShieldAlert className="w-2.5 h-2.5" />}
         {cfg.label}
       </span>
@@ -131,19 +138,25 @@ export const SidePanel: React.FC = () => {
   };
 
   const tabConfig = [
-    { key: 'agents', label: 'Agents', icon: Bot, color: '#5AA9FF' },
-    { key: 'timeline', label: 'Timeline', icon: History, color: '#F2A93B' },
-    { key: 'details', label: 'Details', icon: Info, color: '#2EC4B6' },
+    { key: 'agents', label: 'Agents', icon: Bot, color: '#60A5FA', activeBg: '#1E3A8A' },
+    { key: 'timeline', label: 'Timeline', icon: History, color: '#FBBF24', activeBg: '#78350F' },
+    { key: 'details', label: 'Details', icon: Info, color: '#34D399', activeBg: '#064E3B' },
   ];
 
   return (
     <aside
-      className="w-88 flex flex-col h-full z-20 select-none"
-      style={{ backgroundColor: 'var(--surface)', borderLeft: '1px solid var(--border)' }}
+      className="w-88 flex flex-col h-full z-20 select-none shadow-2xl"
+      style={{ backgroundColor: '#10141E', borderLeft: '2px solid #28334E' }}
     >
       {/* Header & Tabs */}
-      <div className="p-3 sidepanel-header flex items-center justify-between" style={{ borderBottom: '1px solid var(--border)' }}>
-        <div className="flex items-center gap-1 p-1 rounded-lg text-xs" style={{ backgroundColor: 'var(--surface-2)', border: '1px solid var(--border)' }}>
+      <div
+        className="p-3 flex items-center justify-between"
+        style={{ backgroundColor: '#161D2B', borderBottom: '2px solid #28334E' }}
+      >
+        <div
+          className="flex items-center gap-1 p-1 rounded-xl text-xs"
+          style={{ backgroundColor: '#0D111A', border: '1.5px solid #28334E' }}
+        >
           {tabConfig.map((tab) => {
             const TabIcon = tab.icon;
             const isActive = activeSideTab === tab.key;
@@ -151,14 +164,15 @@ export const SidePanel: React.FC = () => {
               <button
                 key={tab.key}
                 onClick={() => setActiveSideTab(tab.key as any)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer"
                 style={{
-                  backgroundColor: isActive ? 'var(--surface-3)' : 'transparent',
-                  color: isActive ? tab.color : 'var(--text-muted)',
-                  boxShadow: isActive ? `inset 0 -2px 0 ${tab.color}` : 'none',
+                  backgroundColor: isActive ? tab.activeBg : 'transparent',
+                  color: isActive ? '#FFFFFF' : '#94A3B8',
+                  border: isActive ? `1.5px solid ${tab.color}` : '1.5px solid transparent',
+                  boxShadow: isActive ? '0 2px 8px rgba(0,0,0,0.3)' : 'none',
                 }}
               >
-                <TabIcon className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <TabIcon className="w-3.5 h-3.5" strokeWidth={2} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -167,11 +181,10 @@ export const SidePanel: React.FC = () => {
 
         <button
           onClick={() => setSidePanelOpen(false)}
-          className="p-1.5 rounded-lg transition-colors duration-150"
-          style={{ color: 'var(--text-muted)' }}
+          className="p-1.5 rounded-lg text-gray-400 hover:text-white transition-colors"
           title="Close panel"
         >
-          <X className="w-4 h-4" strokeWidth={1.75} />
+          <X className="w-4 h-4" strokeWidth={2} />
         </button>
       </div>
 
@@ -180,28 +193,31 @@ export const SidePanel: React.FC = () => {
         <div className="flex-1 overflow-y-auto p-4 space-y-4 precision-scrollbar">
           {/* Agent Roster */}
           <div>
-            <span className="text-[11px] uppercase font-bold tracking-widest block mb-2.5" style={{ color: '#5AA9FF' }}>
+            <span className="text-[11px] uppercase font-bold tracking-wider block mb-2.5 text-blue-300">
               Active Agent Team
             </span>
             <div className="grid grid-cols-2 gap-2">
               {agents.map((ag) => {
-                const badge = AGENT_BADGE_CONFIG[ag.name] || { initial: ag.name[0], color: '#6B7385' };
+                const badge = AGENT_BADGE_CONFIG[ag.name] || { initial: ag.name[0], bg: '#1E293B', color: '#94A3B8', border: '#475569' };
                 return (
                   <div
                     key={ag.name}
-                    className="p-2.5 rounded-lg space-y-1"
-                    style={{ backgroundColor: 'var(--surface-2)', border: '1px solid var(--border)' }}
+                    className="p-3 rounded-xl space-y-1.5 shadow-md"
+                    style={{
+                      backgroundColor: '#161D2B',
+                      border: `1.5px solid ${badge.border}`,
+                    }}
                   >
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <span
-                        className="w-6 h-6 rounded-md flex items-center justify-center font-mono font-bold text-[10px]"
-                        style={{ backgroundColor: badge.color, color: 'var(--bg)' }}
+                        className="w-6 h-6 rounded-md flex items-center justify-center font-mono font-black text-[11px] shadow"
+                        style={{ backgroundColor: badge.bg, color: badge.color, border: `1px solid ${badge.border}` }}
                       >
                         {badge.initial}
                       </span>
-                      <span className="font-semibold text-xs" style={{ color: 'var(--text)' }}>{ag.name}</span>
+                      <span className="font-bold text-xs text-white">{ag.name}</span>
                     </div>
-                    <p className="text-[11px] line-clamp-1" style={{ color: 'var(--text-muted)' }}>{ag.role}</p>
+                    <p className="text-[11px] line-clamp-1 text-gray-300">{ag.role}</p>
                     <span className="text-[10px] font-mono font-bold block" style={{ color: badge.color }}>
                       Score: {ag.score}%
                     </span>
@@ -213,65 +229,65 @@ export const SidePanel: React.FC = () => {
 
           {/* Action Log */}
           <div>
-            <span className="text-[11px] uppercase font-bold tracking-widest block mb-2.5" style={{ color: '#F2A93B' }}>
+            <span className="text-[11px] uppercase font-bold tracking-wider block mb-2.5 text-amber-300">
               Live Action Log ({agentActions.length})
             </span>
 
             {agentActions.length === 0 ? (
               <div
-                className="p-6 rounded-lg text-center text-xs"
+                className="p-6 rounded-xl text-center text-xs font-medium"
                 style={{
-                  border: '1.5px dashed var(--border-strong)',
-                  color: 'var(--text-faint)',
+                  backgroundColor: '#161D2B',
+                  border: '2px dashed #334155',
+                  color: '#94A3B8',
                 }}
               >
                 No agent actions yet. Add a source paper in Lane 1 to activate the fleet.
               </div>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {agentActions.map((action) => {
-                  const badge = AGENT_BADGE_CONFIG[action.agent] || { initial: action.agent[0], color: '#6B7385' };
+                  const badge = AGENT_BADGE_CONFIG[action.agent] || { initial: action.agent[0], bg: '#1E293B', color: '#94A3B8', border: '#475569' };
                   return (
                     <div
                       key={action.id}
-                      className="p-3 rounded-lg space-y-2 transition-all duration-150"
+                      className="p-3 rounded-xl space-y-2 shadow-md transition-all duration-150"
                       style={{
-                        backgroundColor: 'var(--surface-2)',
-                        border: '1px solid var(--border)',
-                        borderLeft: `3px solid ${badge.color}`,
+                        backgroundColor: '#161D2B',
+                        border: '1.5px solid #28334E',
+                        borderLeft: `4px solid ${badge.border}`,
                       }}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span
-                            className="w-6 h-6 rounded-md flex items-center justify-center font-mono font-bold text-xs"
-                            style={{ backgroundColor: badge.color, color: 'var(--bg)' }}
+                            className="w-6 h-6 rounded-md flex items-center justify-center font-mono font-black text-xs shadow"
+                            style={{ backgroundColor: badge.bg, color: badge.color, border: `1px solid ${badge.border}` }}
                           >
                             {badge.initial}
                           </span>
-                          <span className="font-mono text-xs font-bold" style={{ color: 'var(--text)' }}>
+                          <span className="font-mono text-xs font-bold text-white">
                             {action.agent}
                           </span>
                         </div>
                         {getStatusChip(action.status)}
                       </div>
 
-                      <p className="font-semibold text-xs leading-snug" style={{ color: 'var(--text)' }}>
+                      <p className="font-bold text-xs leading-snug text-white">
                         {action.action}
                       </p>
-                      <p className="text-[11px] leading-relaxed font-normal" style={{ color: 'var(--text-muted)' }}>
+                      <p className="text-[11px] leading-relaxed font-normal text-gray-300">
                         {action.reason}
                       </p>
 
                       {/* Controls */}
-                      <div className="flex items-center gap-1.5 pt-1.5" style={{ borderTop: '1px solid var(--border)' }}>
+                      <div className="flex items-center gap-1.5 pt-2" style={{ borderTop: '1px solid #28334E' }}>
                         {action.status === 'running' && (
                           <button
                             onClick={() => handleStatusChange(action.id, 'paused')}
-                            className="h-6 px-2.5 rounded-md text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer"
-                            style={{ border: '1px solid var(--border-strong)', color: 'var(--text-muted)' }}
+                            className="h-6 px-2.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer text-amber-300 bg-amber-950 border border-amber-600 hover:opacity-90"
                           >
-                            <Pause className="w-2.5 h-2.5" strokeWidth={1.75} />
+                            <Pause className="w-3 h-3" strokeWidth={2} />
                             <span>Pause</span>
                           </button>
                         )}
@@ -279,10 +295,9 @@ export const SidePanel: React.FC = () => {
                         {action.status === 'paused' && (
                           <button
                             onClick={() => handleStatusChange(action.id, 'running')}
-                            className="h-6 px-2.5 rounded-md text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer hover:opacity-90"
-                            style={{ backgroundColor: '#5AA9FF', color: 'var(--bg)' }}
+                            className="h-6 px-2.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer text-white bg-blue-600 hover:opacity-90 shadow"
                           >
-                            <Play className="w-2.5 h-2.5" strokeWidth={1.75} />
+                            <Play className="w-3 h-3" strokeWidth={2} />
                             <span>Resume</span>
                           </button>
                         )}
@@ -291,18 +306,16 @@ export const SidePanel: React.FC = () => {
                           <>
                             <button
                               onClick={() => handleStatusChange(action.id, 'approved')}
-                              className="h-6 px-2.5 rounded-md text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer hover:opacity-90"
-                              style={{ backgroundColor: '#2EC4B6', color: 'var(--bg)' }}
+                              className="h-6 px-2.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer text-black bg-emerald-400 hover:opacity-90 shadow"
                             >
-                              <Check className="w-2.5 h-2.5" strokeWidth={2} />
+                              <Check className="w-3 h-3" strokeWidth={2.5} />
                               <span>Approve</span>
                             </button>
                             <button
                               onClick={() => handleStatusChange(action.id, 'rejected')}
-                              className="h-6 px-2.5 rounded-md text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer hover:opacity-80"
-                              style={{ color: '#FF6B5B', border: '1px solid rgba(255,107,91,0.4)' }}
+                              className="h-6 px-2.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer text-red-300 bg-red-950 border border-red-600 hover:opacity-90"
                             >
-                              <X className="w-2.5 h-2.5" strokeWidth={2} />
+                              <X className="w-3 h-3" strokeWidth={2.5} />
                               <span>Reject</span>
                             </button>
                           </>
@@ -310,15 +323,14 @@ export const SidePanel: React.FC = () => {
 
                         <button
                           onClick={() => setRedirectActionId(redirectActionId === action.id ? null : action.id)}
-                          className="h-6 px-2.5 rounded-md text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer ml-auto"
-                          style={{ border: '1px solid var(--border-strong)', color: 'var(--text-muted)' }}
+                          className="h-6 px-2.5 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer ml-auto text-blue-300 bg-blue-950 border border-blue-600 hover:opacity-90"
                         >
-                          <CornerDownRight className="w-2.5 h-2.5" strokeWidth={1.75} />
+                          <CornerDownRight className="w-3 h-3" strokeWidth={2} />
                           <span>Redirect</span>
                         </button>
                       </div>
 
-                      {/* Redirect input */}
+                      {/* Redirect prompt input */}
                       {redirectActionId === action.id && (
                         <form onSubmit={(e) => handleRedirectSubmit(e, action.id)} className="flex gap-1.5 pt-1">
                           <input
@@ -326,18 +338,17 @@ export const SidePanel: React.FC = () => {
                             value={redirectPrompt}
                             onChange={(e) => setRedirectPrompt(e.target.value)}
                             placeholder="Provide new instructions..."
-                            className="flex-1 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
+                            className="flex-1 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none"
                             style={{
-                              backgroundColor: 'var(--surface)',
-                              border: '1px solid var(--border)',
-                              color: 'var(--text)',
+                              backgroundColor: '#0F1420',
+                              border: '1.5px solid #F59E0B',
                             }}
                             autoFocus
                           />
                           <button
                             type="submit"
-                            className="px-3 py-1 rounded-lg text-xs font-bold"
-                            style={{ backgroundColor: '#F2A93B', color: 'var(--bg)' }}
+                            className="px-3 py-1 rounded-lg text-xs font-bold text-black"
+                            style={{ backgroundColor: '#F59E0B' }}
                           >
                             Send
                           </button>
@@ -355,19 +366,19 @@ export const SidePanel: React.FC = () => {
       {/* TIMELINE TAB */}
       {activeSideTab === 'timeline' && (
         <div className="flex-1 overflow-y-auto p-4 space-y-3 precision-scrollbar">
-          <span className="text-[11px] uppercase font-bold tracking-widest block mb-2" style={{ color: '#F2A93B' }}>
+          <span className="text-[11px] uppercase font-bold tracking-wider block mb-2 text-amber-300">
             Immutable Audit History
           </span>
 
-          <div className="relative ml-3 pl-4 space-y-4" style={{ borderLeft: '2px solid var(--border-strong)' }}>
+          <div className="relative ml-3 pl-4 space-y-4" style={{ borderLeft: '2.5px solid #F59E0B' }}>
             {controllerFeed.map((entry, idx) => (
               <div key={idx} className="relative text-xs space-y-0.5">
                 <div
-                  className="absolute -left-[21px] top-1 w-3 h-3 rounded-full"
-                  style={{ backgroundColor: '#F2A93B', boxShadow: '0 0 6px rgba(242,169,59,0.5)' }}
+                  className="absolute -left-[21px] top-1 w-3.5 h-3.5 rounded-full shadow"
+                  style={{ backgroundColor: '#F59E0B', boxShadow: '0 0 8px #F59E0B' }}
                 />
-                <span className="text-[10px] font-mono font-bold" style={{ color: '#F2A93B' }}>Step {idx + 1}</span>
-                <p className="font-normal leading-relaxed" style={{ color: 'var(--text)' }}>{entry}</p>
+                <span className="text-[10px] font-mono font-bold text-amber-400">Step {idx + 1}</span>
+                <p className="font-medium leading-relaxed text-gray-200">{entry}</p>
               </div>
             ))}
           </div>
@@ -379,10 +390,11 @@ export const SidePanel: React.FC = () => {
         <div className="flex-1 overflow-y-auto p-4 space-y-4 precision-scrollbar">
           {!selectedNode ? (
             <div
-              className="p-8 rounded-lg text-center text-xs"
+              className="p-8 rounded-xl text-center text-xs font-medium"
               style={{
-                border: '1.5px dashed var(--border-strong)',
-                color: 'var(--text-faint)',
+                backgroundColor: '#161D2B',
+                border: '2px dashed #334155',
+                color: '#94A3B8',
               }}
             >
               Select any card in the pipeline lanes to inspect and edit its details.
@@ -392,16 +404,16 @@ export const SidePanel: React.FC = () => {
               {/* Type Chip */}
               <div className="flex items-center justify-between">
                 <span
-                  className="px-2.5 py-0.5 rounded-md text-[10px] uppercase font-mono font-bold tracking-wider"
+                  className="px-3 py-1 rounded-md text-[11px] uppercase font-mono font-bold tracking-wider shadow"
                   style={{
-                    backgroundColor: 'rgba(90,169,255,0.12)',
-                    color: '#5AA9FF',
-                    border: '1px solid rgba(90,169,255,0.25)',
+                    backgroundColor: '#1E3A8A',
+                    color: '#93C5FD',
+                    border: '1.5px solid #3B82F6',
                   }}
                 >
                   {selectedNode.type}
                 </span>
-                <span className="text-[10px] font-mono" style={{ color: 'var(--text-faint)' }}>By {selectedNode.created_by}</span>
+                <span className="text-[11px] font-mono text-gray-400">By {selectedNode.created_by}</span>
               </div>
 
               {/* Title & Edit */}
@@ -412,26 +424,25 @@ export const SidePanel: React.FC = () => {
                       type="text"
                       value={titleInput}
                       onChange={(e) => setTitleInput(e.target.value)}
-                      className="w-full rounded-lg p-2 text-xs font-semibold focus:outline-none"
+                      className="w-full rounded-lg p-2.5 text-xs font-bold text-white focus:outline-none"
                       style={{
-                        backgroundColor: 'var(--surface-2)',
-                        border: '1px solid var(--amber)',
-                        color: 'var(--text)',
+                        backgroundColor: '#161D2B',
+                        border: '2px solid #F59E0B',
                       }}
                       autoFocus
                     />
                     <div className="flex justify-end gap-1.5">
                       <button
                         onClick={() => setIsEditingTitle(false)}
-                        className="h-7 px-2.5 rounded-lg text-xs"
-                        style={{ color: 'var(--text-muted)', border: '1px solid var(--border-strong)' }}
+                        className="h-7 px-2.5 rounded-lg text-xs font-semibold text-gray-300"
+                        style={{ border: '1px solid #475569' }}
                       >
                         Cancel
                       </button>
                       <button
                         onClick={handleSaveTitle}
-                        className="h-7 px-3 rounded-lg text-xs font-bold"
-                        style={{ backgroundColor: '#F2A93B', color: 'var(--bg)' }}
+                        className="h-7 px-3 rounded-lg text-xs font-bold text-black"
+                        style={{ backgroundColor: '#F59E0B' }}
                       >
                         Save
                       </button>
@@ -439,16 +450,15 @@ export const SidePanel: React.FC = () => {
                   </div>
                 ) : (
                   <div className="group flex items-start justify-between gap-2">
-                    <h3 className="font-semibold text-sm leading-snug" style={{ color: 'var(--text)' }}>
+                    <h3 className="font-extrabold text-sm leading-snug text-white">
                       {selectedNode.title}
                     </h3>
                     <button
                       onClick={() => setIsEditingTitle(true)}
-                      className="opacity-0 group-hover:opacity-100 p-1"
-                      style={{ color: 'var(--text-faint)' }}
+                      className="opacity-0 group-hover:opacity-100 p-1 text-gray-400 hover:text-white"
                       title="Edit title"
                     >
-                      <FileEdit className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <FileEdit className="w-4 h-4" strokeWidth={2} />
                     </button>
                   </div>
                 )}
@@ -458,24 +468,23 @@ export const SidePanel: React.FC = () => {
                     href={selectedNode.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 mt-1 text-xs hover:underline break-all"
-                    style={{ color: '#5AA9FF' }}
+                    className="inline-flex items-center gap-1 mt-1 text-xs font-semibold text-blue-400 hover:underline break-all"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
                     <span>Open link</span>
                   </a>
                 )}
               </div>
 
-              {/* Summary */}
+              {/* Summary Box - Solid */}
               <div
-                className="rounded-lg p-3 space-y-1"
-                style={{ backgroundColor: 'var(--surface-2)', border: '1px solid var(--border)' }}
+                className="rounded-xl p-3.5 space-y-1.5 shadow-md"
+                style={{ backgroundColor: '#161D2B', border: '1.5px solid #28334E' }}
               >
-                <span className="text-[10px] font-bold uppercase tracking-widest block" style={{ color: '#2EC4B6' }}>
+                <span className="text-[11px] font-bold uppercase tracking-wider block text-teal-300">
                   Summary
                 </span>
-                <p className="text-xs leading-relaxed font-normal" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-xs leading-relaxed font-normal text-gray-200">
                   {selectedNode.summary}
                 </p>
               </div>
@@ -483,18 +492,18 @@ export const SidePanel: React.FC = () => {
               {/* Metrics */}
               {selectedNode.metrics && (
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-widest block" style={{ color: '#6FCF6A' }}>
+                  <span className="text-[11px] font-bold uppercase tracking-wider block text-emerald-300">
                     Benchmark Metrics
                   </span>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     {Object.entries(selectedNode.metrics).map(([k, v]) => (
                       <div
                         key={k}
-                        className="p-2.5 rounded-lg"
-                        style={{ backgroundColor: 'rgba(111,207,106,0.08)', border: '1px solid rgba(111,207,106,0.2)' }}
+                        className="p-3 rounded-xl shadow-inner text-center"
+                        style={{ backgroundColor: '#091A10', border: '1.5px solid #10B981' }}
                       >
-                        <span className="text-[10px] uppercase font-mono block" style={{ color: 'var(--text-faint)' }}>{k}</span>
-                        <span className="font-mono text-base font-bold" style={{ color: '#6FCF6A' }}>{v}</span>
+                        <span className="text-[10px] uppercase font-mono block text-emerald-300">{k}</span>
+                        <span className="font-mono text-base font-extrabold text-emerald-400">{v}</span>
                       </div>
                     ))}
                   </div>
@@ -503,7 +512,7 @@ export const SidePanel: React.FC = () => {
 
               {/* Notes */}
               <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase tracking-widest block" style={{ color: '#B58CFF' }}>
+                <label className="text-[11px] font-bold uppercase tracking-wider block text-purple-300">
                   Researcher Notes
                 </label>
                 <textarea
@@ -512,36 +521,34 @@ export const SidePanel: React.FC = () => {
                   onBlur={handleNotesBlur}
                   rows={3}
                   placeholder="Add experimental notes..."
-                  className="w-full rounded-lg p-2.5 text-xs leading-relaxed focus:outline-none"
+                  className="w-full rounded-xl p-2.5 text-xs text-white placeholder-gray-500 leading-relaxed focus:outline-none"
                   style={{
-                    backgroundColor: 'var(--surface-2)',
-                    border: '1px solid var(--border)',
-                    color: 'var(--text)',
+                    backgroundColor: '#161D2B',
+                    border: '1.5px solid #28334E',
                   }}
                 />
               </div>
 
               {/* Tags */}
               <div className="space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-widest block" style={{ color: '#F2A93B' }}>
+                <label className="text-[11px] font-bold uppercase tracking-wider block text-amber-300">
                   Tags
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedNode.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-mono"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-mono font-bold"
                       style={{
-                        backgroundColor: 'rgba(242,169,59,0.12)',
-                        color: '#F2A93B',
-                        border: '1px solid rgba(242,169,59,0.25)',
+                        backgroundColor: '#78350F',
+                        color: '#FEF3C7',
+                        border: '1px solid #F59E0B',
                       }}
                     >
                       <span>#{tag}</span>
                       <button
                         onClick={() => handleRemoveTag(tag)}
-                        className="hover:opacity-80"
-                        style={{ color: '#FF6B5B' }}
+                        className="text-amber-200 hover:text-red-400 font-bold"
                       >
                         ×
                       </button>
@@ -555,18 +562,17 @@ export const SidePanel: React.FC = () => {
                     value={newTagInput}
                     onChange={(e) => setNewTagInput(e.target.value)}
                     placeholder="+ New tag"
-                    className="flex-1 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
+                    className="flex-1 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-500 focus:outline-none"
                     style={{
-                      backgroundColor: 'var(--surface-2)',
-                      border: '1px solid var(--border)',
-                      color: 'var(--text)',
+                      backgroundColor: '#161D2B',
+                      border: '1.5px solid #28334E',
                     }}
                   />
                   <button
                     type="submit"
                     disabled={!newTagInput.trim()}
-                    className="h-7 px-3 rounded-lg text-xs font-bold"
-                    style={{ backgroundColor: '#F2A93B', color: 'var(--bg)' }}
+                    className="h-7 px-3 rounded-lg text-xs font-bold text-black"
+                    style={{ backgroundColor: '#F59E0B' }}
                   >
                     Add
                   </button>
@@ -575,32 +581,32 @@ export const SidePanel: React.FC = () => {
 
               {/* Linked Entities */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-bold uppercase tracking-widest block" style={{ color: '#5AA9FF' }}>
+                <label className="text-[11px] font-bold uppercase tracking-wider block text-blue-300">
                   Linked Entities ({linkedNodes.length})
                 </label>
                 {linkedNodes.length === 0 ? (
-                  <p className="text-xs italic" style={{ color: 'var(--text-faint)' }}>No connections yet.</p>
+                  <p className="text-xs italic text-gray-400">No connections yet.</p>
                 ) : (
                   <div className="space-y-1.5">
                     {linkedNodes.map(({ edge, otherNode, direction }) => (
                       <div
                         key={edge.id}
                         onClick={() => otherNode && setSelectedNodeId(otherNode.id)}
-                        className="flex items-center justify-between p-2 rounded-lg cursor-pointer text-xs transition-all duration-150"
+                        className="flex items-center justify-between p-2.5 rounded-xl cursor-pointer text-xs transition-all duration-150 shadow"
                         style={{
-                          backgroundColor: 'var(--surface-2)',
-                          border: '1px solid var(--border)',
+                          backgroundColor: '#161D2B',
+                          border: '1.5px solid #28334E',
                         }}
                       >
                         <div className="overflow-hidden">
-                          <span className="text-[10px] font-mono" style={{ color: 'var(--text-faint)' }}>
+                          <span className="text-[10px] font-mono text-gray-400">
                             {direction === 'outgoing' ? '➜' : '⬅'} {edge.label || 'connected to'}
                           </span>
-                          <p className="font-semibold truncate max-w-[200px]" style={{ color: 'var(--text)' }}>
+                          <p className="font-bold truncate max-w-[200px] text-white">
                             {otherNode ? otherNode.title : edge.to}
                           </p>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5" style={{ color: 'var(--text-muted)' }} strokeWidth={1.75} />
+                        <ArrowRight className="w-3.5 h-3.5 text-blue-400" strokeWidth={2} />
                       </div>
                     ))}
                   </div>
@@ -608,13 +614,12 @@ export const SidePanel: React.FC = () => {
               </div>
 
               {/* Delete */}
-              <div className="pt-3 flex justify-end" style={{ borderTop: '1px solid var(--border)' }}>
+              <div className="pt-3 flex justify-end" style={{ borderTop: '1px solid #28334E' }}>
                 <button
                   onClick={() => { deleteNode(selectedNode.id); setSelectedNodeId(null); }}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 hover:opacity-90"
-                  style={{ color: '#FF6B5B', border: '1px solid rgba(255,107,91,0.4)' }}
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-red-200 bg-red-950 border border-red-600 transition-all duration-150 hover:bg-red-900"
                 >
-                  <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
                   <span>Delete Card</span>
                 </button>
               </div>

@@ -39,7 +39,7 @@ export const WorkspacePage: React.FC = () => {
   const resultNodes = nodes.filter((n) => getNodeLane(n) === 'results');
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
+    <div className="flex flex-col h-screen w-screen overflow-hidden" style={{ backgroundColor: '#0B0E17', color: '#F1F5F9' }}>
       <TopBar />
 
       <div className="flex-1 flex overflow-hidden relative">
@@ -49,8 +49,8 @@ export const WorkspacePage: React.FC = () => {
         >
           <ConnectorOverlay containerRef={pipelineContainerRef} />
 
-          <div className="flex items-stretch gap-5 h-full min-w-max relative z-10 pb-2">
-            {/* LANE 1: INPUT */}
+          <div className="flex items-stretch gap-6 h-full min-w-max relative z-10 pb-2">
+            {/* LANE 1: INPUT (BLUE) */}
             <Lane
               laneType="input"
               title="1. Add Your Sources"
@@ -79,7 +79,7 @@ export const WorkspacePage: React.FC = () => {
               )}
             </Lane>
 
-            {/* LANE 2: SUMMARIES */}
+            {/* LANE 2: SUMMARIES (PURPLE) */}
             <Lane
               laneType="summaries"
               title="2. AI Summaries"
@@ -104,7 +104,7 @@ export const WorkspacePage: React.FC = () => {
               )}
             </Lane>
 
-            {/* LANE 3: GROUPS */}
+            {/* LANE 3: GROUPS (ORANGE) */}
             <Lane
               laneType="groups"
               title="3. Groups and Links"
@@ -117,10 +117,10 @@ export const WorkspacePage: React.FC = () => {
                 <button
                   onClick={startOrganizeSequence}
                   disabled={isOrganizing}
-                  className="w-full h-9 flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs font-bold transition-all duration-150 cursor-pointer hover:opacity-90 disabled:opacity-50"
-                  style={{ backgroundColor: '#F2A93B', color: 'var(--bg)' }}
+                  className="w-full h-9 flex items-center justify-center gap-1.5 px-3 rounded-xl text-xs font-black transition-all duration-150 cursor-pointer shadow-lg hover:opacity-90 active:scale-95 disabled:opacity-50"
+                  style={{ backgroundColor: '#F59E0B', color: '#000000' }}
                 >
-                  <Link2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <Link2 className="w-4 h-4" strokeWidth={2.5} />
                   <span>{isOrganizing ? 'Clusterer mapping...' : 'Cluster and link'}</span>
                 </button>
               )}
@@ -143,7 +143,7 @@ export const WorkspacePage: React.FC = () => {
               )}
             </Lane>
 
-            {/* LANE 4: RESULTS */}
+            {/* LANE 4: RESULTS (GREEN) */}
             <Lane
               laneType="results"
               title="4. Results and Answer"
@@ -154,42 +154,43 @@ export const WorkspacePage: React.FC = () => {
             >
               {answerCard && (
                 <div
-                  className="rounded-lg p-3 space-y-2 select-none"
+                  className="rounded-xl p-3.5 space-y-2 select-none shadow-xl"
                   style={{
-                    backgroundColor: 'rgba(111,207,106,0.08)',
-                    border: '1.5px solid rgba(111,207,106,0.4)',
+                    backgroundColor: '#113320',
+                    border: '2px solid #10B981',
+                    borderLeft: '5px solid #34D399',
                   }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest" style={{ color: '#6FCF6A' }}>
-                      <Award className="w-4 h-4" strokeWidth={1.75} />
+                    <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-emerald-300">
+                      <Award className="w-4 h-4 text-emerald-400" strokeWidth={2.5} />
                       <span>Synthesized Answer</span>
                     </span>
                     <span
-                      className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold"
-                      style={{ backgroundColor: '#6FCF6A', color: 'var(--bg)' }}
+                      className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black shadow"
+                      style={{ backgroundColor: '#10B981', color: '#000000' }}
                     >
-                      optimal
+                      OPTIMAL
                     </span>
                   </div>
 
-                  <h4 className="font-semibold text-xs leading-snug" style={{ color: 'var(--text)' }}>
+                  <h4 className="font-extrabold text-xs text-white leading-snug">
                     {answerCard.title}
                   </h4>
 
-                  <p className="text-[11px] leading-relaxed font-normal" style={{ color: 'var(--text-muted)' }}>
+                  <p className="text-[11px] leading-relaxed font-normal text-emerald-100">
                     {answerCard.summary}
                   </p>
 
                   <div
-                    className="p-2.5 rounded-lg text-[11px]"
+                    className="p-2.5 rounded-lg text-[11px] font-medium shadow-inner"
                     style={{
-                      backgroundColor: 'rgba(111,207,106,0.06)',
-                      border: '1px solid rgba(111,207,106,0.25)',
-                      color: 'var(--text-muted)',
+                      backgroundColor: '#091A10',
+                      border: '1.5px solid #059669',
+                      color: '#D1FAE5',
                     }}
                   >
-                    <span className="font-bold" style={{ color: '#6FCF6A' }}>Recommendation: </span>
+                    <span className="font-bold text-emerald-300">Recommendation: </span>
                     {answerCard.recommendation}
                   </div>
                 </div>
