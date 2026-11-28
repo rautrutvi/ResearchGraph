@@ -26,7 +26,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
       className="relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
-        backgroundColor: isHovered ? '#A855F7' : isSelected ? '#A855F7' : '#8B5CF6',
+        backgroundColor: isHovered ? '#DDD6FE' : isSelected ? '#DDD6FE' : '#EDE9FE',
       }}
     >
       {/* Top Badge */}
@@ -34,18 +34,18 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-[4px] flex items-center justify-center font-bold"
-            style={{ backgroundColor: '#6D28D9' }}
+            style={{ backgroundColor: '#7C3AED' }}
           >
             <Bot className="w-3.5 h-3.5 text-white" strokeWidth={2} />
           </div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-white">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#4C1D95]">
             AI Summary
           </span>
         </div>
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded-[4px] text-white hover:bg-[#A855F7] transition-colors"
+          className="p-1 rounded-[4px] text-[#4C1D95] hover:bg-[#DDD6FE] transition-colors"
           title="Remove summary"
         >
           <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -53,36 +53,36 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
       </div>
 
       {/* Title */}
-      <h4 className="font-bold text-xs text-white line-clamp-1 leading-snug mb-1.5">
+      <h4 className="font-bold text-xs text-[#4C1D95] line-clamp-1 leading-snug mb-1.5">
         {node.title.replace('AI Summary: ', '')}
       </h4>
 
-      {/* 3-line structured summary - Inner Box (--purple-inner #E9D5FF, dark text #2E1065, radius 10px) */}
+      {/* 3-line structured summary - Inner Box (--purple-inner #F5F3FF, dark text #4C1D95, radius 10px) */}
       <p
         className="text-[11px] line-clamp-3 leading-relaxed rounded-[10px] p-2.5 mb-2 font-medium"
         style={{
-          backgroundColor: '#E9D5FF',
-          color: '#2E1065',
+          backgroundColor: '#F5F3FF',
+          color: '#4C1D95',
         }}
       >
         {node.summary}
       </p>
 
-      {/* Key Trade-Offs - Inner Box (--purple-inner #E9D5FF, dark text #2E1065, radius 10px) */}
+      {/* Key Trade-Offs - Inner Box (--purple-inner #F5F3FF, dark text #4C1D95, radius 10px) */}
       {node.notes && (
         <div
           className="flex items-start gap-1.5 p-2.5 rounded-[10px] text-[11px] mb-2 font-medium"
           style={{
-            backgroundColor: '#E9D5FF',
-            color: '#2E1065',
+            backgroundColor: '#F5F3FF',
+            color: '#4C1D95',
           }}
         >
-          <Sliders className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#2E1065]" strokeWidth={2} />
+          <Sliders className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#4C1D95]" strokeWidth={2} />
           <span className="line-clamp-2">{node.notes}</span>
         </div>
       )}
 
-      {/* Footer Tags: background = --purple-lane #6D28D9, white text, radius 6px */}
+      {/* Footer Tags: background = --purple-lane #7C3AED, white text, radius 6px */}
       <div className="pt-1.5 flex items-center justify-between">
         <div className="flex items-center gap-1 overflow-hidden">
           {node.tags.slice(0, 2).map((t) => (
@@ -90,7 +90,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
               key={t}
               className="px-1.5 py-0.5 rounded-[6px] font-mono text-[9px] font-bold text-white"
               style={{
-                backgroundColor: '#6D28D9',
+                backgroundColor: '#7C3AED',
               }}
             >
               #{t}
@@ -100,7 +100,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
         <span
           className="px-2 py-0.5 rounded-[6px] font-mono text-[9px] font-bold text-white"
           style={{
-            backgroundColor: '#6D28D9',
+            backgroundColor: '#7C3AED',
           }}
         >
           By Summarizer

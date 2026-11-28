@@ -160,12 +160,12 @@ export const WorkspacePage: React.FC = () => {
                 <div
                   className="relative z-10 rounded-[12px] p-3 space-y-2 select-none"
                   style={{
-                    backgroundColor: '#10B981',
+                    backgroundColor: '#D1FAE5',
                   }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white">
-                      <Award className="w-4 h-4 text-white" strokeWidth={2} />
+                    <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#064E3B]">
+                      <Award className="w-4 h-4 text-[#064E3B]" strokeWidth={2} />
                       <span>Synthesized Answer</span>
                     </span>
                     <span
@@ -176,18 +176,18 @@ export const WorkspacePage: React.FC = () => {
                     </span>
                   </div>
 
-                  <h4 className="font-bold text-xs text-white leading-snug">
+                  <h4 className="font-bold text-xs text-[#064E3B] leading-snug">
                     {answerCard.title}
                   </h4>
 
-                  <p className="text-[11px] leading-relaxed font-normal" style={{ color: '#D1FAE5' }}>
+                  <p className="text-[11px] leading-relaxed font-normal text-[#047857]">
                     {answerCard.summary}
                   </p>
 
                   <div
                     className="p-2.5 rounded-[10px] text-[11px] font-normal"
                     style={{
-                      backgroundColor: '#A7F3D0',
+                      backgroundColor: '#ECFDF5',
                       color: '#064E3B',
                     }}
                   >

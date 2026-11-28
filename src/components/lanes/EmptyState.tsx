@@ -12,20 +12,28 @@ interface EmptyStateProps {
 
 const schemeColors = {
   blue: {
-    bg: '#3B82F6',
-    mutedText: '#E0E7FF',
+    bg: '#DBEAFE',
+    iconColor: '#2563EB',
+    titleColor: '#1E3A8A',
+    mutedText: '#1E40AF',
   },
   purple: {
-    bg: '#8B5CF6',
-    mutedText: '#EDE9FE',
+    bg: '#EDE9FE',
+    iconColor: '#7C3AED',
+    titleColor: '#4C1D95',
+    mutedText: '#6D28D9',
   },
   orange: {
-    bg: '#F97316',
-    mutedText: '#FFEDD5',
+    bg: '#FFEDD5',
+    iconColor: '#EA580C',
+    titleColor: '#7C2D12',
+    mutedText: '#9A3412',
   },
   green: {
-    bg: '#10B981',
-    mutedText: '#D1FAE5',
+    bg: '#D1FAE5',
+    iconColor: '#059669',
+    titleColor: '#064E3B',
+    mutedText: '#047857',
   },
 };
 
@@ -47,8 +55,8 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       }}
     >
       <div className="flex items-center gap-2">
-        <Icon className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
-        <h4 className="text-xs font-bold text-white">
+        <Icon className="w-4 h-4 shrink-0" style={{ color: colors.iconColor }} strokeWidth={2} />
+        <h4 className="text-xs font-bold" style={{ color: colors.titleColor }}>
           {title}
         </h4>
       </div>

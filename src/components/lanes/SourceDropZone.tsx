@@ -92,14 +92,14 @@ export const SourceDropZone: React.FC = () => {
 
   return (
     <div className="space-y-2.5">
-      {/* Drop Zone: Solid fill #3B82F6, switches to #BFDBFE on drag. No borders. */}
+      {/* Drop Zone: Solid fill #DBEAFE, switches to #BFDBFE on drag. No borders. */}
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className="relative rounded-[12px] p-3 text-center cursor-pointer select-none"
         style={{
-          backgroundColor: isDragging ? '#BFDBFE' : '#3B82F6',
+          backgroundColor: isDragging ? '#BFDBFE' : '#DBEAFE',
         }}
         onClick={() => {
           const input = document.getElementById('source-file-upload') as HTMLInputElement;
@@ -125,28 +125,27 @@ export const SourceDropZone: React.FC = () => {
         />
 
         <div className="flex flex-col items-center justify-center space-y-1">
-          <UploadCloud className="w-5 h-5 text-white" strokeWidth={2} />
-          <span className="text-xs font-bold text-white">
+          <UploadCloud className="w-5 h-5 text-[#2563EB]" strokeWidth={2} />
+          <span className="text-xs font-bold text-[#1E3A8A]">
             Drag papers here or click to upload
           </span>
-          <span className="text-[10px] font-medium" style={{ color: '#E0E7FF' }}>
+          <span className="text-[10px] font-medium text-[#1E40AF]">
             PDF, arXiv links, GitHub URLs, notes
           </span>
         </div>
       </div>
 
-      {/* Paste-URL Row: Inner Box (--blue-inner #BFDBFE, dark text #0B1B3F, radius 10px) */}
+      {/* Paste-URL Row: Inner Box (--blue-inner #EFF6FF, dark text #1E3A8A, radius 10px) */}
       <form
         onSubmit={handleLinkSubmit}
         className="space-y-2 p-2.5 rounded-[10px]"
         style={{
-          backgroundColor: '#BFDBFE',
+          backgroundColor: '#EFF6FF',
         }}
       >
         <div className="relative">
           <Link2
-            className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2"
-            style={{ color: '#0B1B3F' }}
+            className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#1E3A8A]"
             strokeWidth={2}
           />
           <input
@@ -155,16 +154,15 @@ export const SourceDropZone: React.FC = () => {
             onChange={(e) => setLinkInput(e.target.value)}
             placeholder="Paste URL, arXiv link or title..."
             disabled={isSubmitting}
-            className="w-full rounded-[6px] pl-8 pr-2.5 py-1.5 text-xs text-white focus:outline-none placeholder-[#E0E7FF]"
+            className="w-full rounded-[6px] pl-8 pr-2.5 py-1.5 text-xs text-[#1E3A8A] focus:outline-none placeholder-[#3B82F6]"
             style={{
-              backgroundColor: '#3B82F6',
-              color: '#FFFFFF',
+              backgroundColor: '#DBEAFE',
             }}
             onFocus={(e) => {
-              e.target.style.backgroundColor = '#60A5FA';
+              e.target.style.backgroundColor = '#BFDBFE';
             }}
             onBlur={(e) => {
-              e.target.style.backgroundColor = '#3B82F6';
+              e.target.style.backgroundColor = '#DBEAFE';
             }}
           />
         </div>
@@ -173,7 +171,7 @@ export const SourceDropZone: React.FC = () => {
           {/* Type Selector */}
           <div
             className="flex items-center p-0.5 rounded-[6px]"
-            style={{ backgroundColor: '#3B82F6' }}
+            style={{ backgroundColor: '#DBEAFE' }}
           >
             {typeButtons.map((btn) => (
               <button
@@ -182,8 +180,8 @@ export const SourceDropZone: React.FC = () => {
                 onClick={() => setSelectedType(btn.type)}
                 className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold"
                 style={{
-                  backgroundColor: selectedType === btn.type ? '#1D4ED8' : 'transparent',
-                  color: selectedType === btn.type ? '#FFFFFF' : '#E0E7FF',
+                  backgroundColor: selectedType === btn.type ? '#2563EB' : 'transparent',
+                  color: selectedType === btn.type ? '#FFFFFF' : '#1E40AF',
                 }}
               >
                 {btn.label}
@@ -213,13 +211,13 @@ export const SourceDropZone: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowNoteModal(true)}
-            className="h-7 w-7 rounded-[6px] flex items-center justify-center text-white cursor-pointer hover:bg-[#60A5FA] transition-colors"
+            className="h-7 w-7 rounded-[6px] flex items-center justify-center text-[#1E3A8A] cursor-pointer hover:bg-[#BFDBFE] transition-colors"
             style={{
-              backgroundColor: '#3B82F6',
+              backgroundColor: '#DBEAFE',
             }}
             title="Write a note"
           >
-            <StickyNote className="w-3.5 h-3.5 text-white" strokeWidth={2} />
+            <StickyNote className="w-3.5 h-3.5 text-[#1E3A8A]" strokeWidth={2} />
           </button>
         </div>
       </form>

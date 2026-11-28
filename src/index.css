@@ -5,37 +5,37 @@
 :root {
   --bg: #14161B;
 
-  /* INPUT lane (blue) - Bright Solid */
+  /* INPUT lane (blue) - Bright Solid Lane with Light Solid Cards */
   --blue-lane: #2563EB;
-  --blue-card: #3B82F6;
-  --blue-card-hover: #60A5FA;
-  --blue-inner: #BFDBFE;
-  --blue-inner-text: #0B1B3F;
-  --blue-muted: #E0E7FF;
+  --blue-card: #DBEAFE;
+  --blue-card-hover: #BFDBFE;
+  --blue-inner: #EFF6FF;
+  --blue-inner-text: #1E3A8A;
+  --blue-muted: #3B82F6;
 
-  /* SUMMARIES lane (purple) - Bright Solid */
+  /* SUMMARIES lane (purple) - Bright Solid Lane with Light Solid Cards */
   --purple-lane: #7C3AED;
-  --purple-card: #8B5CF6;
-  --purple-card-hover: #A855F7;
-  --purple-inner: #E9D5FF;
-  --purple-inner-text: #2E1065;
-  --purple-muted: #EDE9FE;
+  --purple-card: #EDE9FE;
+  --purple-card-hover: #DDD6FE;
+  --purple-inner: #F5F3FF;
+  --purple-inner-text: #4C1D95;
+  --purple-muted: #8B5CF6;
 
-  /* GROUPS AND LINKS lane (orange) - Bright Solid */
+  /* GROUPS AND LINKS lane (orange) - Bright Solid Lane with Light Solid Cards */
   --orange-lane: #EA580C;
-  --orange-card: #F97316;
-  --orange-card-hover: #FB923C;
-  --orange-inner: #FED7AA;
+  --orange-card: #FFEDD5;
+  --orange-card-hover: #FED7AA;
+  --orange-inner: #FFF7ED;
   --orange-inner-text: #7C2D12;
-  --orange-muted: #FFEDD5;
+  --orange-muted: #F97316;
 
-  /* RESULTS lane (green) - Bright Solid */
+  /* RESULTS lane (green) - Bright Solid Lane with Light Solid Cards */
   --green-lane: #059669;
-  --green-card: #10B981;
-  --green-card-hover: #34D399;
-  --green-inner: #A7F3D0;
+  --green-card: #D1FAE5;
+  --green-card-hover: #A7F3D0;
+  --green-inner: #ECFDF5;
   --green-inner-text: #064E3B;
-  --green-muted: #D1FAE5;
+  --green-muted: #10B981;
 
   /* Action & Status colors */
   --amber: #F2A93B;

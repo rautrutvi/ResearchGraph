@@ -15,23 +15,23 @@ interface LaneProps {
 const colorTheme = {
   blue: {
     laneBg: '#2563EB',
-    cardBg: '#3B82F6',
+    cardBg: '#DBEAFE',
     innerBg: '#BFDBFE',
-    innerText: '#0B1B3F',
+    innerText: '#1E3A8A',
     mutedText: '#E0E7FF',
     dragOverBg: '#1D4ED8',
   },
   purple: {
     laneBg: '#7C3AED',
-    cardBg: '#8B5CF6',
-    innerBg: '#E9D5FF',
-    innerText: '#2E1065',
+    cardBg: '#EDE9FE',
+    innerBg: '#DDD6FE',
+    innerText: '#4C1D95',
     mutedText: '#EDE9FE',
     dragOverBg: '#6D28D9',
   },
   orange: {
     laneBg: '#EA580C',
-    cardBg: '#F97316',
+    cardBg: '#FFEDD5',
     innerBg: '#FED7AA',
     innerText: '#7C2D12',
     mutedText: '#FFEDD5',
@@ -39,7 +39,7 @@ const colorTheme = {
   },
   green: {
     laneBg: '#059669',
-    cardBg: '#10B981',
+    cardBg: '#D1FAE5',
     innerBg: '#A7F3D0',
     innerText: '#064E3B',
     mutedText: '#D1FAE5',

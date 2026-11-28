@@ -54,7 +54,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
       className="relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
-        backgroundColor: isHovered ? '#60A5FA' : isSelected ? '#60A5FA' : '#3B82F6',
+        backgroundColor: isHovered ? '#BFDBFE' : isSelected ? '#BFDBFE' : '#DBEAFE',
       }}
     >
       {/* Top Meta Header */}
@@ -62,11 +62,11 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-[4px] flex items-center justify-center font-bold"
-            style={{ backgroundColor: '#1D4ED8' }}
+            style={{ backgroundColor: '#2563EB' }}
           >
             <Icon className="w-3.5 h-3.5 text-white" strokeWidth={2} />
           </div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-white">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#1E3A8A]">
             {config.label}
           </span>
         </div>
@@ -78,7 +78,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="p-1 rounded-[4px] text-white hover:bg-[#60A5FA] transition-colors"
+              className="p-1 rounded-[4px] text-[#1E3A8A] hover:bg-[#BFDBFE] transition-colors"
               title="Open publication"
             >
               <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} />
@@ -86,7 +86,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
           )}
           <button
             onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-            className="p-1 rounded-[4px] text-white hover:bg-[#60A5FA] transition-colors"
+            className="p-1 rounded-[4px] text-[#1E3A8A] hover:bg-[#BFDBFE] transition-colors"
             title="Remove source"
           >
             <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -96,10 +96,10 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
 
       {/* Title & Description */}
       <div className="space-y-1">
-        <h4 className="font-bold text-xs text-white line-clamp-2 leading-snug">
+        <h4 className="font-bold text-xs text-[#1E3A8A] line-clamp-2 leading-snug">
           {node.title}
         </h4>
-        <p className="text-[11px] line-clamp-2 leading-relaxed" style={{ color: '#E0E7FF' }}>
+        <p className="text-[11px] line-clamp-2 leading-relaxed text-[#1E40AF]">
           {node.summary}
         </p>
       </div>
@@ -112,7 +112,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
               key={t}
               className="px-1.5 py-0.5 rounded-[6px] font-mono text-[9px] font-bold truncate text-white"
               style={{
-                backgroundColor: '#1D4ED8',
+                backgroundColor: '#2563EB',
               }}
             >
               #{t}

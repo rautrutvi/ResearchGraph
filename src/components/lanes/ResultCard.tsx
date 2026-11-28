@@ -51,7 +51,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
       className="relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
-        backgroundColor: isHovered ? '#34D399' : isSelected ? '#34D399' : '#10B981',
+        backgroundColor: isHovered ? '#A7F3D0' : isSelected ? '#A7F3D0' : '#D1FAE5',
       }}
     >
       {/* Top Header */}
@@ -59,18 +59,18 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-[4px] flex items-center justify-center font-bold"
-            style={{ backgroundColor: '#047857' }}
+            style={{ backgroundColor: '#059669' }}
           >
             <Icon className="w-3.5 h-3.5 text-white" strokeWidth={2} />
           </div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-white">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#064E3B]">
             {typeLabel}
           </span>
         </div>
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded-[4px] text-white hover:bg-[#34D399] transition-colors"
+          className="p-1 rounded-[4px] text-[#064E3B] hover:bg-[#A7F3D0] transition-colors"
           title="Remove result"
         >
           <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -78,12 +78,12 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       </div>
 
       {/* Title */}
-      <h4 className="font-bold text-xs text-white line-clamp-2 leading-snug mb-1">
+      <h4 className="font-bold text-xs text-[#064E3B] line-clamp-2 leading-snug mb-1">
         {node.title}
       </h4>
 
       {/* Description */}
-      <p className="text-[11px] line-clamp-3 leading-relaxed mb-2 font-normal" style={{ color: '#D1FAE5' }}>
+      <p className="text-[11px] line-clamp-3 leading-relaxed mb-2 font-normal text-[#047857]">
         {node.summary}
       </p>
 
@@ -107,25 +107,25 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div
           className="p-2.5 rounded-[10px] text-[10px] font-mono mb-2 font-bold"
           style={{
-            backgroundColor: '#E9D5FF',
-            color: '#2E1065',
+            backgroundColor: '#F5F3FF',
+            color: '#4C1D95',
           }}
         >
-          <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-[#2E1065]">
+          <span className="block text-[9px] uppercase tracking-wider mb-0.5 text-[#4C1D95]">
             Remediation:
           </span>
           {node.experimentData.fixLog}
         </div>
       )}
 
-      {/* Metric Number Tiles - Inner Box (--green-inner #A7F3D0, dark mono text #064E3B) */}
+      {/* Metric Number Tiles - Inner Box (--green-inner #ECFDF5, dark mono text #064E3B) */}
       {node.metrics && (
         <div className="grid grid-cols-2 gap-2 my-2">
           {node.metrics.accuracy && (
             <div
               className="rounded-[10px] p-2.5 text-center"
               style={{
-                backgroundColor: '#A7F3D0',
+                backgroundColor: '#ECFDF5',
               }}
             >
               <span className="text-[9px] uppercase font-mono font-bold block mb-0.5 text-[#064E3B]">
@@ -140,7 +140,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
             <div
               className="rounded-[10px] p-2.5 text-center"
               style={{
-                backgroundColor: '#A7F3D0',
+                backgroundColor: '#ECFDF5',
               }}
             >
               <span className="text-[9px] uppercase font-mono font-bold block mb-0.5 text-[#064E3B]">
@@ -173,7 +173,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
             <div
               className="rounded-[10px] p-2.5 space-y-2"
               style={{
-                backgroundColor: '#A7F3D0',
+                backgroundColor: '#ECFDF5',
               }}
             >
               <div className="flex items-center justify-between text-xs font-bold text-[#064E3B]">
@@ -203,9 +203,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); setShowWhatIfControls(false); }}
-                  className="h-7 px-2 text-[10px] font-bold rounded-[6px] text-white cursor-pointer hover:bg-[#064E3B]"
+                  className="h-7 px-2 text-[10px] font-bold rounded-[6px] text-white cursor-pointer hover:bg-[#047857]"
                   style={{
-                    backgroundColor: '#047857',
+                    backgroundColor: '#059669',
                   }}
                 >
                   Close
@@ -216,12 +216,12 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         </div>
       )}
 
-      {/* Answer Box - Inner Box (--green-inner #A7F3D0, dark text #064E3B, radius 10px) */}
+      {/* Answer Box - Inner Box (--green-inner #ECFDF5, dark text #064E3B, radius 10px) */}
       {isAnswer && (
         <div
           className="p-2.5 rounded-[10px] text-xs my-1"
           style={{
-            backgroundColor: '#A7F3D0',
+            backgroundColor: '#ECFDF5',
             color: '#064E3B',
           }}
         >
