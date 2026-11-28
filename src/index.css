@@ -3,23 +3,55 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0D111A;
-  --surface: #141B29;
-  --surface-2: #1C263B;
-  --surface-3: #263552;
-  --border: #2D3D5E;
-  --border-strong: #3F5582;
-  --text: #FFFFFF;
-  --text-muted: #CBD5E1;
-  --text-faint: #94A3B8;
+  --bg: #14161B;
 
-  --amber: #F59E0B;
-  --sky: #3B82F6;
-  --teal: #14B8A6;
-  --green: #10B981;
-  --coral: #EF4444;
-  --orchid: #A855F7;
-  --rose: #EC4899;
+  /* INPUT lane (blue) */
+  --blue-lane: #1D3F8F;
+  --blue-card: #2B54B5;
+  --blue-card-hover: #335FC3;
+  --blue-inner: #3B6BD0;
+  --blue-muted-text: #D3E0FF;
+  --blue-border: #4A7BE0;
+
+  /* SUMMARIES lane (purple) */
+  --purple-lane: #43207F;
+  --purple-card: #5B2DA8;
+  --purple-card-hover: #6737B8;
+  --purple-inner: #7340C8;
+  --purple-muted-text: #E4D9FF;
+  --purple-border: #8554DB;
+
+  /* GROUPS AND LINKS lane (orange) */
+  --orange-lane: #6E2E08;
+  --orange-card: #8F4210;
+  --orange-card-hover: #A44E12;
+  --orange-inner: #B85A14;
+  --orange-muted-text: #FFE3CC;
+  --orange-border: #D06E22;
+
+  /* RESULTS lane (green) */
+  --green-lane: #0B4F3A;
+  --green-card: #11694D;
+  --green-card-hover: #187A5A;
+  --green-inner: #1F8A66;
+  --green-muted-text: #D2F5E6;
+  --green-border: #2FA27B;
+
+  /* Action & Status colors */
+  --amber: #F2A93B;
+  --amber-dark: #14161B;
+  --success: #2FBF71;
+  --danger: #E5484D;
+
+  /* Neutrals for TopBar & SidePanel */
+  --surface: #1B1E25;
+  --surface-2: #232733;
+  --surface-3: #2B3040;
+  --border: #2F3544;
+  --border-strong: #3E465A;
+  --text: #E8EAEE;
+  --text-muted: #9AA3B2;
+  --text-faint: #6B7385;
 }
 
 @layer base {
@@ -31,10 +63,10 @@
   }
 }
 
-/* Canvas background - 100% Solid Opaque Dark Slate */
+/* Page canvas background */
 .bg-canvas-dots {
-  background-color: #0B0E17;
-  background-image: radial-gradient(#1E293B 1.5px, transparent 1.5px);
+  background-color: #14161B;
+  background-image: radial-gradient(#2F3544 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -44,82 +76,68 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0E17;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #3E465A;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #6B7385;
 }
 
-/* Card appearance animation */
+/* Precision scrollbar for containers */
+.precision-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.precision-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.precision-scrollbar::-webkit-scrollbar-thumb {
+  background: #3E465A;
+  border-radius: 4px;
+}
+
+/* Card appearance animation without opacity fading */
 @keyframes cardSlideUp {
   from {
-    opacity: 0;
     transform: translateY(4px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
 
 .card-enter, .animate-card-enter {
-  animation: cardSlideUp 160ms ease-out forwards;
+  animation: cardSlideUp 120ms ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card-enter, .animate-card-enter {
     animation: none;
-    opacity: 1;
     transform: none;
   }
 }
 
-/* ── 100% SOLID OPAQUE LANE HEADERS ── */
-.lane-header-blue {
-  background-color: #1D4ED8 !important;
-  border-bottom: 2px solid #60A5FA !important;
-}
-.lane-header-purple {
-  background-color: #7E22CE !important;
-  border-bottom: 2px solid #C084FC !important;
-}
-.lane-header-orange {
-  background-color: #C2410C !important;
-  border-bottom: 2px solid #FDBA74 !important;
-}
-.lane-header-green {
-  background-color: #047857 !important;
-  border-bottom: 2px solid #6EE7B7 !important;
-}
-
-/* ── 100% SOLID STATUS CHIPS ── */
+/* Solid status chips */
 .chip-running {
-  background-color: #2563EB;
+  background-color: #3B6BD0;
   color: #FFFFFF;
 }
 .chip-awaiting {
-  background-color: #D97706;
-  color: #FFFFFF;
+  background-color: #F2A93B;
+  color: #14161B;
 }
 .chip-done {
-  background-color: #059669;
-  color: #FFFFFF;
+  background-color: #2FBF71;
+  color: #14161B;
 }
 .chip-failed {
-  background-color: #DC2626;
+  background-color: #E5484D;
   color: #FFFFFF;
 }
 .chip-paused {
-  background-color: #334155;
-  color: #E2E8F0;
-  border: 1px solid #64748B;
+  background-color: #3E465A;
+  color: #E8EAEE;
+  border: 1px solid #4A7BE0;
 }
-
-/* Precision scrollbar */
-.precision-scrollbar::-webkit-scrollbar { width: 5px; }
-.precision-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.precision-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }

@@ -85,23 +85,23 @@ export const SourceDropZone: React.FC = () => {
   };
 
   const typeButtons = [
-    { type: 'paper' as NodeType, label: 'Paper', bg: '#1D4ED8', color: '#FFFFFF' },
-    { type: 'code' as NodeType, label: 'Code', bg: '#4338CA', color: '#FFFFFF' },
-    { type: 'dataset' as NodeType, label: 'Data', bg: '#B45309', color: '#FFFFFF' },
+    { type: 'paper' as NodeType, label: 'Paper' },
+    { type: 'code' as NodeType, label: 'Code' },
+    { type: 'dataset' as NodeType, label: 'Data' },
   ];
 
   return (
-    <div className="space-y-2.5" style={{ opacity: 1 }}>
-      {/* Drop Zone - 100% Solid Opaque Lighter Blue Box (Pops against dark navy lane) */}
+    <div className="space-y-2.5">
+      {/* Drop Zone: --blue-card with 1.5px dashed --blue-border; switches to --blue-inner on drag */}
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className="relative rounded-xl p-3.5 text-center transition-all duration-200 cursor-pointer select-none shadow-xl"
+        className="relative rounded-[10px] p-3 text-center cursor-pointer select-none"
         style={{
-          border: isDragging ? '3px solid #FFFFFF' : '2px solid #60A5FA',
-          backgroundColor: '#2563EB', // Lighter Solid Blue
-          opacity: 1,
+          backgroundColor: isDragging ? '#3B6BD0' : '#2B54B5',
+          border: '1.5px dashed #4A7BE0',
+          boxShadow: '0 1px 2px #00000066',
         }}
         onClick={() => {
           const input = document.getElementById('source-file-upload') as HTMLInputElement;
@@ -127,31 +127,31 @@ export const SourceDropZone: React.FC = () => {
         />
 
         <div className="flex flex-col items-center justify-center space-y-1">
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center shadow-md"
-            style={{ backgroundColor: '#1E40AF' }}
-          >
-            <UploadCloud className="w-5 h-5 text-white" strokeWidth={2.5} />
-          </div>
-          <span className="text-xs font-black text-white tracking-wide">
+          <UploadCloud className="w-5 h-5 text-white" strokeWidth={2} />
+          <span className="text-xs font-bold text-white">
             Drag papers here or click to upload
           </span>
-          <span className="text-[10px] font-bold text-blue-100">
+          <span className="text-[10px] font-medium" style={{ color: '#D3E0FF' }}>
             PDF, arXiv links, GitHub URLs, notes
           </span>
         </div>
       </div>
 
-      {/* Quick Paste & Add Form - Solid Blue Box */}
+      {/* Paste-URL Row: Inner Box (--blue-inner, 1px --blue-border, radius 8px) */}
       <form
         onSubmit={handleLinkSubmit}
-        className="space-y-2 p-2.5 rounded-xl shadow-xl"
-        style={{ backgroundColor: '#1D4ED8', border: '2px solid #60A5FA', opacity: 1 }}
+        className="space-y-2 p-2.5 rounded-[8px]"
+        style={{
+          backgroundColor: '#3B6BD0',
+          border: '1px solid #4A7BE0',
+          boxShadow: '0 1px 2px #00000066',
+        }}
       >
         <div className="relative">
           <Link2
-            className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-white"
-            strokeWidth={2.5}
+            className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2"
+            style={{ color: '#D3E0FF' }}
+            strokeWidth={2}
           />
           <input
             type="text"
@@ -159,12 +159,17 @@ export const SourceDropZone: React.FC = () => {
             onChange={(e) => setLinkInput(e.target.value)}
             placeholder="Paste URL, arXiv link or title..."
             disabled={isSubmitting}
-            className="w-full rounded-lg pl-8 pr-2.5 py-1.5 text-xs font-bold focus:outline-none transition-all placeholder-blue-200 text-white"
+            className="w-full rounded-[6px] pl-8 pr-2.5 py-1.5 text-xs text-white focus:outline-none"
             style={{
-              backgroundColor: '#1E40AF',
-              border: '1.5px solid #93C5FD',
+              backgroundColor: '#2B54B5',
+              border: '1px solid #4A7BE0',
               color: '#FFFFFF',
-              opacity: 1,
+            }}
+            onFocus={(e) => {
+              e.target.style.border = '2px solid #F2A93B';
+            }}
+            onBlur={(e) => {
+              e.target.style.border = '1px solid #4A7BE0';
             }}
           />
         </div>
@@ -172,20 +177,19 @@ export const SourceDropZone: React.FC = () => {
         <div className="flex items-center gap-1.5">
           {/* Type Selector */}
           <div
-            className="flex items-center p-0.5 rounded-lg text-[10px]"
-            style={{ backgroundColor: '#1E40AF', border: '1px solid #60A5FA' }}
+            className="flex items-center p-0.5 rounded-[6px]"
+            style={{ backgroundColor: '#2B54B5', border: '1px solid #4A7BE0' }}
           >
             {typeButtons.map((btn) => (
               <button
                 key={btn.type}
                 type="button"
                 onClick={() => setSelectedType(btn.type)}
-                className="px-2 py-0.5 rounded-md font-bold transition-all"
+                className="px-2 py-0.5 rounded-[4px] text-[10px] font-bold"
                 style={{
-                  backgroundColor: selectedType === btn.type ? btn.bg : 'transparent',
-                  color: '#FFFFFF',
+                  backgroundColor: selectedType === btn.type ? '#3B6BD0' : 'transparent',
+                  color: selectedType === btn.type ? '#FFFFFF' : '#D3E0FF',
                 }}
-                title={btn.label}
               >
                 {btn.label}
               </button>
@@ -195,14 +199,18 @@ export const SourceDropZone: React.FC = () => {
           <button
             type="submit"
             disabled={!linkInput.trim() || isSubmitting}
-            className="flex-1 h-7 flex items-center justify-center gap-1 px-2.5 rounded-lg text-xs font-black transition-all duration-150 cursor-pointer hover:opacity-95 active:scale-95 disabled:opacity-40 shadow-md"
-            style={{ backgroundColor: '#F59E0B', color: '#000000' }}
+            className="flex-1 h-7 flex items-center justify-center gap-1 px-2.5 rounded-[6px] text-xs font-bold cursor-pointer disabled:opacity-40"
+            style={{
+              backgroundColor: '#F2A93B',
+              color: '#14161B',
+              boxShadow: '0 1px 2px #00000066',
+            }}
           >
             {isSubmitting ? (
               <Loader2 className="w-3 h-3 animate-spin" />
             ) : (
               <>
-                <Plus className="w-3.5 h-3.5" strokeWidth={3} />
+                <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
                 <span>Add</span>
               </>
             )}
@@ -211,41 +219,45 @@ export const SourceDropZone: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowNoteModal(true)}
-            className="h-7 w-7 rounded-lg flex items-center justify-center transition-all duration-150 shadow-md"
+            className="h-7 w-7 rounded-[6px] flex items-center justify-center text-white cursor-pointer"
             style={{
-              backgroundColor: '#F59E0B',
-              color: '#000000',
+              backgroundColor: '#2B54B5',
+              border: '1px solid #4A7BE0',
             }}
             title="Write a note"
           >
-            <StickyNote className="w-3.5 h-3.5" strokeWidth={2.5} />
+            <StickyNote className="w-3.5 h-3.5 text-white" strokeWidth={2} />
           </button>
         </div>
       </form>
 
       {/* Note Modal */}
       {showNoteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: '#000000' }}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: '#000000B3' }}>
           <div
-            className="w-full max-w-md p-5 space-y-4 rounded-2xl shadow-2xl"
-            style={{ backgroundColor: '#1E40AF', border: '2.5px solid #93C5FD', opacity: 1 }}
+            className="w-full max-w-md p-5 space-y-4 rounded-[12px]"
+            style={{
+              backgroundColor: '#1D3F8F',
+              border: '1px solid #4A7BE0',
+              boxShadow: '0 1px 2px #00000066',
+            }}
           >
-            <div className="flex items-center justify-between pb-2" style={{ borderBottom: '1.5px solid #60A5FA' }}>
+            <div className="flex items-center justify-between pb-2" style={{ borderBottom: '1px solid #4A7BE0' }}>
               <div className="flex items-center gap-2">
-                <StickyNote className="w-5 h-5 text-amber-300" strokeWidth={2.5} />
-                <h3 className="text-sm font-black text-white">Write Research Note</h3>
+                <StickyNote className="w-4 h-4 text-white" strokeWidth={2} />
+                <h3 className="text-sm font-bold text-white">Write Research Note</h3>
               </div>
               <button
                 onClick={() => setShowNoteModal(false)}
-                className="text-white hover:text-amber-300"
+                className="text-white hover:opacity-80"
               >
-                <X className="w-5 h-5" strokeWidth={2.5} />
+                <X className="w-4 h-4" strokeWidth={2} />
               </button>
             </div>
 
             <form onSubmit={handleNoteSubmit} className="space-y-3">
               <div>
-                <label className="text-[11px] font-black uppercase tracking-wider block mb-1 text-amber-300">
+                <label className="text-[11px] font-bold uppercase tracking-wider block mb-1" style={{ color: '#D3E0FF' }}>
                   Note Title / Hypothesis
                 </label>
                 <input
@@ -253,18 +265,19 @@ export const SourceDropZone: React.FC = () => {
                   value={noteTitle}
                   onChange={(e) => setNoteTitle(e.target.value)}
                   placeholder="e.g. Constraint: Latency must stay under 25ms"
-                  className="w-full rounded-lg p-2.5 text-xs text-white placeholder-blue-200 focus:outline-none font-bold"
+                  className="w-full rounded-[8px] p-2.5 text-xs text-white focus:outline-none"
                   style={{
-                    backgroundColor: '#1E3A8A',
-                    border: '1.5px solid #93C5FD',
-                    opacity: 1,
+                    backgroundColor: '#2B54B5',
+                    border: '1px solid #4A7BE0',
                   }}
+                  onFocus={(e) => { e.target.style.border = '2px solid #F2A93B'; }}
+                  onBlur={(e) => { e.target.style.border = '1px solid #4A7BE0'; }}
                   autoFocus
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-black uppercase tracking-wider block mb-1 text-purple-200">
+                <label className="text-[11px] font-bold uppercase tracking-wider block mb-1" style={{ color: '#D3E0FF' }}>
                   Observations / Details
                 </label>
                 <textarea
@@ -272,12 +285,13 @@ export const SourceDropZone: React.FC = () => {
                   onChange={(e) => setNoteContent(e.target.value)}
                   placeholder="Add experimental criteria, target hardware specifications, or literature notes..."
                   rows={4}
-                  className="w-full rounded-lg p-2.5 text-xs text-white placeholder-blue-200 focus:outline-none font-medium"
+                  className="w-full rounded-[8px] p-2.5 text-xs text-white focus:outline-none"
                   style={{
-                    backgroundColor: '#1E3A8A',
-                    border: '1.5px solid #93C5FD',
-                    opacity: 1,
+                    backgroundColor: '#2B54B5',
+                    border: '1px solid #4A7BE0',
                   }}
+                  onFocus={(e) => { e.target.style.border = '2px solid #F2A93B'; }}
+                  onBlur={(e) => { e.target.style.border = '1px solid #4A7BE0'; }}
                 />
               </div>
 
@@ -285,16 +299,16 @@ export const SourceDropZone: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowNoteModal(false)}
-                  className="h-8 px-3 rounded-lg text-xs font-bold text-white hover:bg-blue-900"
-                  style={{ border: '1.5px solid #60A5FA' }}
+                  className="h-8 px-3 rounded-[8px] text-xs font-bold text-white cursor-pointer"
+                  style={{ border: '1px solid #4A7BE0' }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!noteTitle.trim() || isSubmitting}
-                  className="h-8 px-4 rounded-lg text-xs font-black text-black shadow-lg hover:opacity-90"
-                  style={{ backgroundColor: '#F59E0B' }}
+                  className="h-8 px-4 rounded-[8px] text-xs font-bold cursor-pointer"
+                  style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
                 >
                   Save to Lane 1
                 </button>

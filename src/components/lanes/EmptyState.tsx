@@ -12,40 +12,24 @@ interface EmptyStateProps {
 
 const schemeColors = {
   blue: {
-    accent: '#BFDBFE',
-    bg: '#1D4ED8', // Solid Blue 700
-    border: '2px solid #93C5FD',
-    titleColor: '#FFFFFF',
-    descColor: '#DBEAFE',
-    btnBg: '#F59E0B',
-    btnText: '#000000',
+    bg: '#2B54B5',
+    border: '1.5px dashed #4A7BE0',
+    mutedText: '#D3E0FF',
   },
   purple: {
-    accent: '#E9D5FF',
-    bg: '#6D28D9', // Solid Purple 700
-    border: '2px solid #C084FC',
-    titleColor: '#FFFFFF',
-    descColor: '#F3E8FF',
-    btnBg: '#F59E0B',
-    btnText: '#000000',
+    bg: '#5B2DA8',
+    border: '1.5px dashed #8554DB',
+    mutedText: '#E4D9FF',
   },
   orange: {
-    accent: '#FEF3C7',
-    bg: '#B45309', // Solid Amber 700
-    border: '2px solid #FCD34D',
-    titleColor: '#FFFFFF',
-    descColor: '#FEF3C7',
-    btnBg: '#10B981',
-    btnText: '#000000',
+    bg: '#8F4210',
+    border: '1.5px dashed #D06E22',
+    mutedText: '#FFE3CC',
   },
   green: {
-    accent: '#D1FAE5',
-    bg: '#047857', // Solid Green 700
-    border: '2px solid #6EE7B7',
-    titleColor: '#FFFFFF',
-    descColor: '#D1FAE5',
-    btnBg: '#F59E0B',
-    btnText: '#000000',
+    bg: '#11694D',
+    border: '1.5px dashed #2FA27B',
+    mutedText: '#D2F5E6',
   },
 };
 
@@ -61,29 +45,33 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 
   return (
     <div
-      className="p-4 rounded-xl text-left space-y-2.5 select-none my-1 shadow-xl"
+      className="p-3.5 rounded-[10px] text-left space-y-2.5 select-none my-1"
       style={{
         backgroundColor: colors.bg,
         border: colors.border,
-        opacity: 1,
+        boxShadow: '0 1px 2px #00000066',
       }}
     >
       <div className="flex items-center gap-2">
-        <Icon className="w-5 h-5 shrink-0" style={{ color: colors.accent }} strokeWidth={2.5} />
-        <h4 className="text-xs font-black uppercase tracking-wider text-white">
+        <Icon className="w-4 h-4 shrink-0 text-white" strokeWidth={2} />
+        <h4 className="text-xs font-bold text-white">
           {title}
         </h4>
       </div>
 
-      <p className="text-[11px] leading-relaxed font-bold" style={{ color: colors.descColor }}>
+      <p className="text-[11px] leading-relaxed font-normal" style={{ color: colors.mutedText }}>
         {description}
       </p>
 
       {actionText && onAction && (
         <button
           onClick={onAction}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-black transition-all duration-150 cursor-pointer shadow-lg hover:opacity-95 active:scale-95 mt-1"
-          style={{ backgroundColor: colors.btnBg, color: colors.btnText }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-bold cursor-pointer"
+          style={{
+            backgroundColor: '#F2A93B',
+            color: '#14161B',
+            boxShadow: '0 1px 2px #00000066',
+          }}
         >
           <span>{actionText}</span>
         </button>

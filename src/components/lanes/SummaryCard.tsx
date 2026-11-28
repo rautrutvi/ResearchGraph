@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Bot,
   Sliders,
@@ -13,95 +13,105 @@ interface SummaryCardProps {
 
 export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
   const { selectedNodeId, setSelectedNodeId, deleteNode } = useWorkspaceStore();
+  const [isHovered, setIsHovered] = useState(false);
   const isSelected = selectedNodeId === node.id;
 
   return (
     <div
       id={`card-${node.id}`}
       onClick={() => setSelectedNodeId(node.id)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-xl"
+      className="relative z-10 rounded-[10px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
-        backgroundColor: '#7E22CE', // Lighter Solid Royal Purple (Pops against dark purple #250B3F lane)
-        border: isSelected ? '3px solid #FFFFFF' : '2px solid #D8B4FE',
-        borderLeft: '6px solid #FFFFFF',
-        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.9)' : '0 4px 10px rgba(0,0,0,0.4)',
-        opacity: 1,
+        backgroundColor: isHovered ? '#6737B8' : '#5B2DA8',
+        border: isSelected ? '2px solid #F2A93B' : '1px solid #8554DB',
+        boxShadow: '0 1px 2px #00000066',
       }}
     >
       {/* Top Badge */}
       <div className="flex items-center justify-between mb-1.5">
         <div className="flex items-center gap-1.5">
           <div
-            className="w-5 h-5 rounded-md flex items-center justify-center font-bold shadow"
-            style={{ backgroundColor: '#581C87' }}
+            className="w-5 h-5 rounded-[4px] flex items-center justify-center font-bold"
+            style={{ backgroundColor: '#43207F', border: '1px solid #8554DB' }}
           >
-            <Bot className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
+            <Bot className="w-3.5 h-3.5 text-white" strokeWidth={2} />
           </div>
-          <span className="text-[11px] font-black uppercase tracking-wider text-white">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-white">
             AI Summary
           </span>
         </div>
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded text-white/80 hover:text-white transition-colors"
+          className="p-1 rounded-[4px] text-white hover:bg-[#7340C8] transition-colors"
           title="Remove summary"
         >
-          <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
+          <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
         </button>
       </div>
 
       {/* Title */}
-      <h4 className="font-extrabold text-xs text-white line-clamp-1 leading-snug mb-1.5">
+      <h4 className="font-bold text-xs text-white line-clamp-1 leading-snug mb-1.5">
         {node.title.replace('AI Summary: ', '')}
       </h4>
 
-      {/* Summary box */}
+      {/* 3-line structured summary - Inner Box (--purple-inner, 1px --purple-border, radius 8px) */}
       <p
-        className="text-[11px] line-clamp-3 leading-relaxed rounded-lg p-2 mb-1.5 font-medium text-white shadow-inner"
+        className="text-[11px] line-clamp-3 leading-relaxed rounded-[8px] p-2 mb-2 font-normal text-white"
         style={{
-          backgroundColor: '#581C87',
-          border: '1.5px solid #C084FC',
-          opacity: 1,
+          backgroundColor: '#7340C8',
+          border: '1px solid #8554DB',
         }}
       >
         {node.summary}
       </p>
 
-      {/* Key Trade-Offs */}
+      {/* Key Trade-Offs - Inner Box (--purple-inner, 1px --purple-border, radius 8px) */}
       {node.notes && (
         <div
-          className="flex items-start gap-1.5 p-1.5 rounded-lg text-[10px] mb-1.5 font-bold text-white shadow-inner"
+          className="flex items-start gap-1.5 p-2 rounded-[8px] text-[11px] mb-2 font-normal text-white"
           style={{
-            backgroundColor: '#581C87',
-            border: '1.5px solid #C084FC',
-            opacity: 1,
+            backgroundColor: '#7340C8',
+            border: '1px solid #8554DB',
           }}
         >
-          <Sliders className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-300" strokeWidth={2.5} />
+          <Sliders className="w-3.5 h-3.5 shrink-0 mt-0.5 text-white" strokeWidth={2} />
           <span className="line-clamp-2">{node.notes}</span>
         </div>
       )}
 
-      {/* Footer Tags */}
-      <div className="pt-1.5 flex items-center justify-between" style={{ borderTop: '1px solid rgba(255,255,255,0.3)' }}>
+      {/* Footer Tags: background = --purple-lane, 1px --purple-border, white text, radius 6px */}
+      <div
+        className="pt-2 flex items-center justify-between"
+        style={{ borderTop: '1px solid #8554DB' }}
+      >
         <div className="flex items-center gap-1 overflow-hidden">
           {node.tags.slice(0, 2).map((t) => (
             <span
               key={t}
-              className="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold shadow-sm text-white"
+              className="px-1.5 py-0.5 rounded-[6px] font-mono text-[9px] font-bold text-white"
               style={{
-                backgroundColor: '#581C87',
-                border: '1px solid #D8B4FE',
+                backgroundColor: '#43207F',
+                border: '1px solid #8554DB',
               }}
             >
               #{t}
             </span>
           ))}
         </div>
-        <span className="text-[10px] font-mono font-black text-amber-300">By Summarizer</span>
+        <span
+          className="px-2 py-0.5 rounded-[6px] font-mono text-[9px] font-bold text-white"
+          style={{
+            backgroundColor: '#43207F',
+            border: '1px solid #8554DB',
+          }}
+        >
+          By Summarizer
+        </span>
       </div>
     </div>
   );
