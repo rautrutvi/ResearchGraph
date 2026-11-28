@@ -18,6 +18,7 @@ interface SourceCardProps {
   node: ResearchNode;
 }
 
+// 100% Solid Opaque Lighter Colors for things added into Lane 1 (contrasts against deep navy #0F1D36)
 const TYPE_CONFIG: Record<
   NodeType,
   {
@@ -27,120 +28,98 @@ const TYPE_CONFIG: Record<
     border: string;
     borderLeft: string;
     badgeBg: string;
-    badgeText: string;
     tagBg: string;
-    tagText: string;
   }
 > = {
   paper: {
     icon: FileText,
     label: 'Paper',
-    bg: '#1D4ED8', // Solid vibrant blue
-    border: '2px solid #60A5FA',
-    borderLeft: '6px solid #BFDBFE',
-    badgeBg: '#1E3A8A',
-    badgeText: '#FFFFFF',
-    tagBg: '#172554',
-    tagText: '#DBEAFE',
+    bg: '#2563EB', // Solid Lighter Blue
+    border: '2px solid #93C5FD',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#1D4ED8',
+    tagBg: '#1E40AF',
   },
   webpage: {
     icon: Globe,
     label: 'Webpage',
-    bg: '#0F766E', // Solid vibrant teal
-    border: '2px solid #2DD4BF',
-    borderLeft: '6px solid #99F6E4',
-    badgeBg: '#115E59',
-    badgeText: '#FFFFFF',
-    tagBg: '#134E48',
-    tagText: '#CCFBF1',
+    bg: '#0D9488', // Solid Lighter Teal
+    border: '2px solid #5EEAD4',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#0F766E',
+    tagBg: '#115E59',
   },
   dataset: {
     icon: Database,
     label: 'Dataset',
-    bg: '#C2410C', // Solid vibrant rust/amber
-    border: '2px solid #FB923C',
-    borderLeft: '6px solid #FED7AA',
-    badgeBg: '#9A3412',
-    badgeText: '#FFFFFF',
-    tagBg: '#7C2D12',
-    tagText: '#FFEDD5',
+    bg: '#EA580C', // Solid Lighter Rust/Orange
+    border: '2px solid #FED7AA',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#C2410C',
+    tagBg: '#9A3412',
   },
   code: {
     icon: Code2,
     label: 'Repository',
-    bg: '#4338CA', // Solid vibrant indigo
-    border: '2px solid #818CF8',
-    borderLeft: '6px solid #C7D2FE',
-    badgeBg: '#3730A3',
-    badgeText: '#FFFFFF',
-    tagBg: '#312E81',
-    tagText: '#E0E7FF',
+    bg: '#4F46E5', // Solid Lighter Indigo
+    border: '2px solid #C7D2FE',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#4338CA',
+    tagBg: '#3730A3',
   },
   note: {
     icon: StickyNote,
     label: 'Note',
-    bg: '#A16207', // Solid vibrant gold
-    border: '2px solid #FACC15',
-    borderLeft: '6px solid #FEF08A',
-    badgeBg: '#854D0E',
-    badgeText: '#FFFFFF',
-    tagBg: '#713F12',
-    tagText: '#FEF9C3',
+    bg: '#CA8A04', // Solid Lighter Yellow/Gold
+    border: '2px solid #FEF08A',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#A16207',
+    tagBg: '#854D0E',
   },
   result: {
     icon: CheckCircle2,
     label: 'Result',
-    bg: '#047857', // Solid vibrant green
-    border: '2px solid #34D399',
-    borderLeft: '6px solid #A7F3D0',
-    badgeBg: '#065F46',
-    badgeText: '#FFFFFF',
-    tagBg: '#064E3B',
-    tagText: '#D1FAE5',
+    bg: '#059669', // Solid Lighter Green
+    border: '2px solid #A7F3D0',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#047857',
+    tagBg: '#065F46',
   },
   failure: {
     icon: HelpCircle,
     label: 'Failure',
-    bg: '#B91C1C', // Solid vibrant red
-    border: '2px solid #F87171',
-    borderLeft: '6px solid #FECACA',
-    badgeBg: '#991B1B',
-    badgeText: '#FFFFFF',
-    tagBg: '#7F1D1D',
-    tagText: '#FEE2E2',
+    bg: '#DC2626', // Solid Lighter Red
+    border: '2px solid #FECACA',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#B91C1C',
+    tagBg: '#991B1B',
   },
   fix: {
     icon: HelpCircle,
     label: 'Fix',
-    bg: '#6D28D9', // Solid vibrant purple
-    border: '2px solid #C084FC',
-    borderLeft: '6px solid #E9D5FF',
-    badgeBg: '#581C87',
-    badgeText: '#FFFFFF',
-    tagBg: '#4C1D95',
-    tagText: '#F3E8FF',
+    bg: '#7C3AED', // Solid Lighter Purple
+    border: '2px solid #E9D5FF',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#6D28D9',
+    tagBg: '#581C87',
   },
   question: {
     icon: HelpCircle,
     label: 'Question',
-    bg: '#BE185D', // Solid vibrant pink
-    border: '2px solid #F472B6',
-    borderLeft: '6px solid #FBCFE8',
-    badgeBg: '#9D174D',
-    badgeText: '#FFFFFF',
-    tagBg: '#831843',
-    tagText: '#FCE7F3',
+    bg: '#DB2777', // Solid Lighter Pink
+    border: '2px solid #FBCFE8',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#BE185D',
+    tagBg: '#9D174D',
   },
   group: {
     icon: FileText,
     label: 'Group',
-    bg: '#B45309', // Solid vibrant amber
-    border: '2px solid #FCD34D',
-    borderLeft: '6px solid #FEF3C7',
-    badgeBg: '#92400E',
-    badgeText: '#FFFFFF',
+    bg: '#D97706', // Solid Lighter Amber
+    border: '2px solid #FEF3C7',
+    borderLeft: '6px solid #FFFFFF',
+    badgeBg: '#B45309',
     tagBg: '#78350F',
-    tagText: '#FEF3C7',
   },
 };
 
@@ -161,7 +140,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
         backgroundColor: config.bg,
         border: isSelected ? '3px solid #FFFFFF' : config.border,
         borderLeft: config.borderLeft,
-        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.4)',
+        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.9)' : '0 4px 10px rgba(0,0,0,0.4)',
         opacity: 1,
       }}
     >
@@ -170,7 +149,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-md flex items-center justify-center font-bold shadow"
-            style={{ backgroundColor: config.badgeBg, color: config.badgeText }}
+            style={{ backgroundColor: config.badgeBg }}
           >
             <Icon className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
           </div>
@@ -213,16 +192,15 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
       </div>
 
       {/* Tags & Quick Actions */}
-      <div className="mt-2 pt-1.5 flex items-center justify-between" style={{ borderTop: '1px solid rgba(255,255,255,0.25)' }}>
+      <div className="mt-2 pt-1.5 flex items-center justify-between" style={{ borderTop: '1px solid rgba(255,255,255,0.3)' }}>
         <div className="flex items-center gap-1 overflow-hidden max-w-[150px]">
           {node.tags.slice(0, 2).map((t) => (
             <span
               key={t}
-              className="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold truncate shadow-sm"
+              className="px-1.5 py-0.5 rounded font-mono text-[9px] font-extrabold truncate text-white shadow-sm"
               style={{
                 backgroundColor: config.tagBg,
-                color: config.tagText,
-                border: '1px solid rgba(255,255,255,0.3)',
+                border: '1px solid rgba(255,255,255,0.4)',
               }}
             >
               #{t}
@@ -233,7 +211,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
         {(node.type === 'paper' || node.type === 'code') && (
           <button
             onClick={(e) => { e.stopPropagation(); runExperimentSequence(node.id); }}
-            className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-black transition-all duration-150 cursor-pointer shadow hover:opacity-90 active:scale-95"
+            className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-black transition-all duration-150 cursor-pointer shadow hover:opacity-95 active:scale-95"
             style={{ backgroundColor: '#F59E0B', color: '#000000' }}
             title="Run reproduction benchmark"
           >

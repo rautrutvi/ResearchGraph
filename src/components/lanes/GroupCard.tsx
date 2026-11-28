@@ -34,10 +34,10 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
       className="relative group rounded-xl p-3 transition-all duration-150 cursor-grab active:cursor-grabbing select-none card-enter shadow-xl"
       style={{
-        backgroundColor: '#C2410C', // 100% Solid Vibrant Orange/Rust
-        border: isSelected ? '3px solid #FFFFFF' : '2px solid #FB923C',
-        borderLeft: '6px solid #FED7AA',
-        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.8)' : '0 4px 10px rgba(0,0,0,0.4)',
+        backgroundColor: '#EA580C', // Lighter Solid Orange (Pops against dark amber #331503 lane)
+        border: isSelected ? '3px solid #FFFFFF' : '2px solid #FED7AA',
+        borderLeft: '6px solid #FFFFFF',
+        boxShadow: isSelected ? '0 0 16px rgba(255,255,255,0.9)' : '0 4px 10px rgba(0,0,0,0.4)',
         opacity: 1,
       }}
     >
@@ -46,9 +46,9 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
         <div className="flex items-center gap-1.5">
           <div
             className="w-5 h-5 rounded-md flex items-center justify-center font-bold shadow"
-            style={{ backgroundColor: '#9A3412' }}
+            style={{ backgroundColor: '#C2410C' }}
           >
-            <Layers className="w-3.5 h-3.5 text-amber-100" strokeWidth={2.5} />
+            <Layers className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
           </div>
           <span className="text-[11px] font-black uppercase tracking-wider text-white">
             Topic Cluster
@@ -77,13 +77,13 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
         <div
           className="rounded-lg p-2 space-y-1.5 mb-2 shadow-inner"
           style={{
-            backgroundColor: '#7C2D12',
-            border: '1.5px solid #FDBA74',
+            backgroundColor: '#C2410C',
+            border: '1.5px solid #FED7AA',
             opacity: 1,
           }}
         >
           <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-200">
-            <Link2 className="w-3.5 h-3.5 text-amber-300" strokeWidth={2.5} />
+            <Link2 className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
             <span>Suggested Link</span>
           </div>
 
@@ -128,14 +128,13 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
       )}
 
       {/* Footer */}
-      <div className="pt-1.5 flex items-center justify-between text-[10px]" style={{ borderTop: '1px solid rgba(255,255,255,0.25)' }}>
+      <div className="pt-1.5 flex items-center justify-between text-[10px]" style={{ borderTop: '1px solid rgba(255,255,255,0.3)' }}>
         <span className="font-mono font-black text-amber-200">By Clusterer</span>
         <span
-          className="px-2 py-0.5 rounded font-mono font-black shadow-sm"
+          className="px-2 py-0.5 rounded font-mono font-black shadow-sm text-white"
           style={{
-            backgroundColor: '#7C2D12',
-            color: '#FED7AA',
-            border: '1px solid #FDBA74',
+            backgroundColor: '#C2410C',
+            border: '1px solid #FED7AA',
           }}
         >
           Mapped

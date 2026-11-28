@@ -14,57 +14,57 @@ interface LaneProps {
 
 const colorTheme = {
   blue: {
-    bg: '#111C30', // 100% Solid Opaque Blue Panel
-    border: '2px solid #2563EB',
-    headerBg: '#1D4ED8', // Solid Vivid Royal Blue
+    bg: '#0F1D36', // Opaque Deep Navy Lane Box
+    border: '2.5px solid #2563EB',
+    headerBg: '#1D4ED8', // Solid Royal Blue Header
     headerBorder: '2px solid #60A5FA',
     dot: '#93C5FD',
     titleColor: '#FFFFFF',
     iconColor: '#FFFFFF',
-    countBg: '#1E3A8A',
-    countBorder: '#93C5FD',
+    countBg: '#172554',
+    countBorder: '#60A5FA',
     countText: '#FFFFFF',
     dropBorder: '#60A5FA',
     boxGlow: '0 4px 16px rgba(0,0,0,0.5)',
   },
   purple: {
-    bg: '#201035', // 100% Solid Opaque Purple Panel
-    border: '2px solid #7C3AED',
-    headerBg: '#7E22CE', // Solid Vivid Royal Purple
+    bg: '#250B3F', // Opaque Deep Purple Lane Box
+    border: '2.5px solid #7C3AED',
+    headerBg: '#6B21A8', // Solid Royal Purple Header
     headerBorder: '2px solid #C084FC',
     dot: '#E9D5FF',
     titleColor: '#FFFFFF',
     iconColor: '#FFFFFF',
-    countBg: '#581C87',
-    countBorder: '#D8B4FE',
+    countBg: '#3B0764',
+    countBorder: '#C084FC',
     countText: '#FFFFFF',
     dropBorder: '#C084FC',
     boxGlow: '0 4px 16px rgba(0,0,0,0.5)',
   },
   orange: {
-    bg: '#2E1505', // 100% Solid Opaque Amber/Orange Panel
-    border: '2px solid #EA580C',
-    headerBg: '#C2410C', // Solid Vivid Orange
+    bg: '#331503', // Opaque Deep Amber/Brown Lane Box
+    border: '2.5px solid #C2410C',
+    headerBg: '#9A3412', // Solid Rust/Amber Header
     headerBorder: '2px solid #FDBA74',
     dot: '#FEF3C7',
     titleColor: '#FFFFFF',
     iconColor: '#FFFFFF',
-    countBg: '#7C2D12',
-    countBorder: '#FDE68A',
+    countBg: '#451A03',
+    countBorder: '#FDBA74',
     countText: '#FFFFFF',
     dropBorder: '#FDBA74',
     boxGlow: '0 4px 16px rgba(0,0,0,0.5)',
   },
   green: {
-    bg: '#0A2117', // 100% Solid Opaque Emerald Panel
-    border: '2px solid #059669',
-    headerBg: '#047857', // Solid Vivid Emerald Green
+    bg: '#042217', // Opaque Deep Emerald Lane Box
+    border: '2.5px solid #059669',
+    headerBg: '#047857', // Solid Emerald Green Header
     headerBorder: '2px solid #6EE7B7',
     dot: '#D1FAE5',
     titleColor: '#FFFFFF',
     iconColor: '#FFFFFF',
-    countBg: '#064E3B',
-    countBorder: '#A7F3D0',
+    countBg: '#022C22',
+    countBorder: '#6EE7B7',
     countText: '#FFFFFF',
     dropBorder: '#6EE7B7',
     boxGlow: '0 4px 16px rgba(0,0,0,0.5)',
@@ -133,17 +133,16 @@ export const Lane: React.FC<LaneProps> = ({
                 boxShadow: `0 0 8px ${theme.dot}`,
               }}
             />
-            <Icon className="w-4.5 h-4.5 shrink-0" style={{ color: theme.iconColor }} strokeWidth={2.5} />
+            <Icon className="w-4.5 h-4.5 shrink-0 text-white" strokeWidth={2.5} />
             <h3
-              className="text-xs font-black uppercase tracking-wider truncate"
-              style={{ color: theme.titleColor }}
+              className="text-xs font-black uppercase tracking-wider truncate text-white"
             >
               {title}
             </h3>
           </div>
 
           <span
-            className="px-2 py-0.5 rounded-full text-xs font-mono font-black shrink-0 shadow"
+            className="px-2.5 py-0.5 rounded-full text-xs font-mono font-black shrink-0 shadow"
             style={{
               backgroundColor: theme.countBg,
               color: theme.countText,
@@ -154,7 +153,7 @@ export const Lane: React.FC<LaneProps> = ({
           </span>
         </div>
 
-        <p className="text-[11px] font-bold text-white pl-5 truncate">
+        <p className="text-[11px] font-bold text-white/90 pl-5 truncate">
           {hint}
         </p>
       </div>
