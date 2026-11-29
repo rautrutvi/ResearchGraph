@@ -6,9 +6,16 @@
    ========================================================================== */
 
 :root {
-  /* Trailing Glow Cursor Variables */
-  --cursor-glow-core: #FF4FA3;
-  --cursor-glow-edge: #B03CFF;
+  /* Trailing Glow Rainbow Cursor Variables */
+  --cursor-glow-rainbow-1: #FF3366; /* Vibrant Pink-Red */
+  --cursor-glow-rainbow-2: #FF7700; /* Neon Orange */
+  --cursor-glow-rainbow-3: #FFD200; /* Warm Gold Yellow */
+  --cursor-glow-rainbow-4: #00E676; /* Emerald Green */
+  --cursor-glow-rainbow-5: #00D2FF; /* Cyan Sky Blue */
+  --cursor-glow-rainbow-6: #7B2CBF; /* Deep Royal Violet */
+  --cursor-glow-rainbow-7: #D90429; /* Crimson Magenta */
+  --cursor-glow-core: #FF3366;
+  --cursor-glow-edge: #00D2FF;
   --cursor-crosshair: 0;
 
   /* 1. DEFAULT: Connected Nodes (Arrow with 3 trailing nodes & graph edges) - Hotspot (2, 2) at arrow tip */
@@ -168,53 +175,64 @@ textarea {
   border-radius: 50%;
   pointer-events: none !important;
   will-change: transform;
-  background: radial-gradient(circle, var(--cursor-glow-core, #FF4FA3) 0%, var(--cursor-glow-edge, #B03CFF) 68%, transparent 100%);
   transform-origin: center center;
 }
 
+/* 7-Step Rainbow Spectrum with glowing radial core & edge */
 .cursor-orb-lead {
   width: 36px;
   height: 36px;
-  opacity: 0.55;
-  box-shadow: 0 0 24px rgba(255, 79, 163, 0.45);
+  opacity: 0.65;
+  background: radial-gradient(circle, var(--cursor-glow-rainbow-1, #FF3366) 0%, rgba(255, 51, 102, 0.65) 60%, transparent 100%);
+  box-shadow: 0 0 26px rgba(255, 51, 102, 0.65), 0 0 45px rgba(255, 119, 0, 0.35);
 }
 
 .cursor-orb-trail-1 {
   width: 30px;
   height: 30px;
-  opacity: 0.40;
-  box-shadow: 0 0 16px rgba(176, 60, 255, 0.35);
+  opacity: 0.55;
+  background: radial-gradient(circle, var(--cursor-glow-rainbow-2, #FF7700) 0%, rgba(255, 119, 0, 0.55) 65%, transparent 100%);
+  box-shadow: 0 0 20px rgba(255, 119, 0, 0.55);
 }
 
 .cursor-orb-trail-2 {
   width: 26px;
   height: 26px;
-  opacity: 0.32;
-  box-shadow: 0 0 12px rgba(176, 60, 255, 0.30);
+  opacity: 0.48;
+  background: radial-gradient(circle, var(--cursor-glow-rainbow-3, #FFD200) 0%, rgba(255, 210, 0, 0.5) 65%, transparent 100%);
+  box-shadow: 0 0 16px rgba(255, 210, 0, 0.5);
 }
 
 .cursor-orb-trail-3 {
   width: 22px;
   height: 22px;
-  opacity: 0.25;
+  opacity: 0.40;
+  background: radial-gradient(circle, var(--cursor-glow-rainbow-4, #00E676) 0%, rgba(0, 230, 118, 0.45) 65%, transparent 100%);
+  box-shadow: 0 0 14px rgba(0, 230, 118, 0.45);
 }
 
 .cursor-orb-trail-4 {
   width: 18px;
   height: 18px;
-  opacity: 0.18;
+  opacity: 0.32;
+  background: radial-gradient(circle, var(--cursor-glow-rainbow-5, #00D2FF) 0%, rgba(0, 210, 255, 0.4) 65%, transparent 100%);
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
 }
 
 .cursor-orb-trail-5 {
   width: 14px;
   height: 14px;
-  opacity: 0.12;
+  opacity: 0.25;
+  background: radial-gradient(circle, var(--cursor-glow-rainbow-6, #7B2CBF) 0%, rgba(123, 44, 191, 0.35) 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(123, 44, 191, 0.35);
 }
 
 .cursor-orb-trail-6 {
   width: 10px;
   height: 10px;
-  opacity: 0.08;
+  opacity: 0.18;
+  background: radial-gradient(circle, var(--cursor-glow-rainbow-7, #D90429) 0%, rgba(217, 4, 41, 0.3) 65%, transparent 100%);
+  box-shadow: 0 0 8px rgba(217, 4, 41, 0.3);
 }
 
 /* Optional Crosshair lines */

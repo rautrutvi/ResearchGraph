@@ -310,17 +310,17 @@ export const TopBar: React.FC = () => {
             </button>
           )}
 
-          {/* Cursor Glow Trail Toggle */}
+          {/* Rainbow Cursor Glow Trail Toggle */}
           <button
             onClick={toggleCursorTrail}
             className={`h-8 w-8 rounded-[8px] flex items-center justify-center border transition-all ${
               isCursorTrailEnabled
-                ? 'border-[#FF4FA3]/70 bg-[#FF4FA3]/20 text-[#FF4FA3] shadow-[0_0_12px_rgba(255,79,163,0.35)]'
+                ? 'border-transparent bg-gradient-to-r from-[#FF3366] via-[#FFD200] to-[#00D2FF] text-white shadow-[0_0_15px_rgba(255,119,0,0.5)]'
                 : 'text-white/60 border-white/20 bg-black/40 hover:bg-black/60 hover:text-white'
             }`}
-            title={isCursorTrailEnabled ? 'Disable Cursor Glow Trail' : 'Enable Cursor Glow Trail'}
+            title={isCursorTrailEnabled ? 'Disable Rainbow Cursor Trail' : 'Enable Rainbow Cursor Trail'}
           >
-            <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <Sparkles className={`w-3.5 h-3.5 ${isCursorTrailEnabled ? 'text-white drop-shadow' : ''}`} strokeWidth={1.75} />
           </button>
 
           {/* Light / Dark Mode Toggle */}
