@@ -187,7 +187,8 @@ textarea {
   pointer-events: none !important;
   z-index: 99999;
   overflow: hidden;
-  will-change: opacity;
+  opacity: 0;
+  will-change: opacity, filter;
   transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   animation: rainbowRotate 4.5s linear infinite;
 }
@@ -199,6 +200,7 @@ textarea {
   border-radius: 50%;
   pointer-events: none !important;
   will-change: transform;
+  transform: translate3d(-200px, -200px, 0);
   transform-origin: center center;
 }
 
@@ -209,7 +211,6 @@ textarea {
   opacity: 0.75;
   background: radial-gradient(circle, var(--cursor-glow-rainbow-1, #FF3366) 0%, rgba(255, 51, 102, 0.75) 50%, rgba(255, 119, 0, 0.4) 75%, transparent 100%);
   box-shadow: 0 0 35px rgba(255, 51, 102, 0.75), 0 0 65px rgba(255, 119, 0, 0.5), 0 0 95px rgba(255, 210, 0, 0.3);
-  animation: rainbowPulseGlow 3s ease-in-out infinite;
 }
 
 .cursor-orb-trail-1 {

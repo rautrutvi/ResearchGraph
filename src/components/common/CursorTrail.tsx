@@ -28,9 +28,9 @@ export const CursorTrail: React.FC = () => {
   const orbElementsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   // Simulation physics state in refs (zero React re-renders per frame)
-  const targetPos = useRef({ x: -100, y: -100 });
+  const targetPos = useRef({ x: -500, y: -500 });
   const orbs = useRef(
-    ORB_CONFIGS.map(() => ({ x: -100, y: -100 }))
+    ORB_CONFIGS.map(() => ({ x: -500, y: -500 }))
   );
   const isDown = useRef(false);
   const isInteractive = useRef(false);
@@ -49,12 +49,16 @@ export const CursorTrail: React.FC = () => {
     if (isCoarse || prefersReducedMotion || !isEnabled) {
       if (containerRef.current) {
         containerRef.current.style.display = 'none';
+        containerRef.current.style.opacity = '0';
       }
       return;
     }
 
     if (containerRef.current) {
       containerRef.current.style.display = 'block';
+      if (!isVisible.current) {
+        containerRef.current.style.opacity = '0';
+      }
     }
 
     const container = containerRef.current;
