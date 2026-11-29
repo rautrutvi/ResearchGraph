@@ -124,8 +124,10 @@ def test_second_run_reuses_memory(monkeypatch):
     monkeypatch.setattr(debugger, "run_experiment", make_fake_runner([]))
     run_with_debugging("exp1", ["--kernel", "banana"])
     run = run_with_debugging("exp1", ["--kernel", "banana"])
-    assert run.diagnosis.source == "memory"
-    assert find_fix(KERNEL_ERROR, "exp1")["times_used"] == 1
+    assert run.retries == 0
+    assert run.args_used == ["--kernel", "rbf"]
+    assert run.result.status == "success"
+    assert run.diagnosis is None
 
 
 def test_success_needs_no_debugging(monkeypatch):

@@ -1,4 +1,11 @@
 """Embedder: turns text into 384-number vectors, with a disk cache."""
+import os
+from pathlib import Path
+
+_MODEL_FOLDER = (Path.home() / ".cache" / "huggingface" / "hub"
+                 / "models--sentence-transformers--all-MiniLM-L6-v2")
+if _MODEL_FOLDER.exists():
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
 from agents.cache import cache_get, cache_set, make_key
 
 MODEL_NAME = "all-MiniLM-L6-v2"
