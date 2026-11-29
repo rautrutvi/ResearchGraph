@@ -6,6 +6,9 @@ import {
   Minus,
   ArrowRight,
   ArrowLeft,
+  Sparkles,
+  Zap,
+  CheckCircle2
 } from 'lucide-react';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
 import { TopBar } from '../components/layout/TopBar';
@@ -48,10 +51,10 @@ export const ComparisonPage: React.FC = () => {
     },
     {
       feature: 'Self-Healing Experiment Reproduction (Debugger Agent)',
-      researchGraph: { val: 'Automated reproduction with stack trace capture & auto-patching', status: 'yes' },
-      notion: { val: 'No code execution runtime', status: 'no' },
-      zotero: { val: 'No code execution runtime', status: 'no' },
-      connectedPapers: { val: 'No code execution runtime', status: 'no' },
+      researchGraph: { val: 'Simulates reproduction, intercepts stack traces, and suggests code patches', status: 'yes' },
+      notion: { val: 'No execution engine', status: 'no' },
+      zotero: { val: 'No execution engine', status: 'no' },
+      connectedPapers: { val: 'No execution engine', status: 'no' },
       jupyter: { val: 'Manual debugging & execution in cell', status: 'partial' },
     },
     {
@@ -74,17 +77,25 @@ export const ComparisonPage: React.FC = () => {
 
   const renderStatus = (item: { val: string; status: string }, isOurApp = false) => {
     return (
-      <div className={`p-3 rounded-card border text-xs space-y-1 h-full flex flex-col justify-between ${
+      <div className={`p-3.5 rounded-xl border text-xs space-y-1.5 h-full flex flex-col justify-between ${
         isOurApp
-          ? 'bg-surface-2 border-accent-amber/50 text-text'
-          : 'bg-surface-2 border-border text-text-muted'
+          ? isDarkMode
+            ? 'bg-[#152342] border-[#F2A93B]/70 text-white font-medium shadow-sm'
+            : 'bg-amber-50/70 border-amber-400 text-slate-900 font-medium shadow-sm'
+          : isDarkMode
+            ? 'bg-[#0A0F1D] border-white/10 text-slate-300'
+            : 'bg-slate-50 border-slate-200 text-slate-600'
       }`}>
-        <div className="flex items-center gap-1.5 font-medium mb-1">
-          {item.status === 'yes' && <Check className="w-3.5 h-3.5 text-accent-green shrink-0" strokeWidth={2} />}
-          {item.status === 'partial' && <Minus className="w-3.5 h-3.5 text-accent-amber shrink-0" strokeWidth={2} />}
-          {item.status === 'no' && <X className="w-3.5 h-3.5 text-text-faint shrink-0" strokeWidth={2} />}
-          <span className={`text-[10px] font-mono ${isOurApp ? 'text-accent-amber font-semibold' : 'text-text-faint'}`}>
-            {item.status === 'yes' ? 'Supported' : item.status === 'partial' ? 'Partial' : 'Not Supported'}
+        <div className="flex items-center gap-1.5 font-bold mb-1">
+          {item.status === 'yes' && <Check className="w-4 h-4 text-emerald-400 shrink-0" strokeWidth={2.5} />}
+          {item.status === 'partial' && <Minus className="w-4 h-4 text-[#F2A93B] shrink-0" strokeWidth={2.5} />}
+          {item.status === 'no' && <X className="w-4 h-4 text-slate-500 shrink-0" strokeWidth={2.5} />}
+          <span className={`text-[10px] uppercase font-mono tracking-wide ${
+            isOurApp
+              ? 'text-[#F2A93B] font-bold'
+              : item.status === 'yes' ? 'text-emerald-400' : item.status === 'partial' ? 'text-amber-400' : 'text-slate-500'
+          }`}>
+            {item.status === 'yes' ? 'Full Support' : item.status === 'partial' ? 'Partial' : 'Not Supported'}
           </span>
         </div>
         <p className="leading-relaxed text-[11px]">{item.val}</p>
@@ -94,77 +105,89 @@ export const ComparisonPage: React.FC = () => {
 
   return (
     <div className={`flex flex-col h-screen w-screen overflow-hidden select-none transition-colors ${
-      isDarkMode ? 'dark bg-[#0B0E17] text-[#F8FAFC]' : 'light bg-[#F8FAFC] text-[#0F172A]'
+      isDarkMode ? 'dark bg-[#07090E] text-[#F8FAFC]' : 'light bg-[#F1F5F9] text-[#0F172A]'
     }`}>
       <TopBar />
 
-      <main className="flex-1 overflow-y-auto p-6 max-w-6xl mx-auto w-full space-y-6 precision-scrollbar">
+      <main className="flex-1 overflow-y-auto p-4 sm:p-8 max-w-6xl mx-auto w-full space-y-6 precision-scrollbar">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4 border-white/10">
           <div>
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-center gap-2 mb-1.5">
               <button
                 onClick={() => setActiveScreen('workspace')}
-                className="text-xs font-medium text-text-muted hover:text-text flex items-center gap-1 transition-colors"
+                className="text-xs font-semibold text-blue-500 hover:underline flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Return to Canvas</span>
+                <span>Return to Canvas Lanes</span>
               </button>
             </div>
-            <h1 className="text-xl font-semibold text-text flex items-center gap-2">
-              <Scale className="w-5 h-5 text-accent-amber" strokeWidth={1.75} />
-              <span>Comparative Benchmark</span>
+            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2.5">
+              <div className="p-2 rounded-xl bg-purple-500/20 text-purple-400 border border-purple-500/40">
+                <Scale className="w-6 h-6" strokeWidth={2} />
+              </div>
+              <span>Capability Benchmark Matrix</span>
             </h1>
-            <p className="text-xs text-text-muted mt-0.5">
-              Evaluating ResearchGraph against existing tools across Spatial Mapping, Multi-Agent Autonomy, and Reproducibility.
+            <p className={`text-xs mt-1 ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>
+              Evaluating ResearchGraph against general-purpose note apps, static citation managers, and code notebooks.
             </p>
           </div>
 
           <button
             onClick={() => setActiveScreen('workspace')}
-            className="flex items-center gap-1.5 h-8 px-3 rounded-card bg-accent-amber hover:bg-[#E59E30] text-bg font-medium text-xs transition-colors"
+            className="flex items-center gap-2 h-9 px-5 rounded-xl font-bold text-xs transition-all shadow-md cursor-pointer hover:brightness-110"
+            style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
           >
             <span>Launch Canvas</span>
-            <ArrowRight className="w-3.5 h-3.5 text-bg" />
+            <ArrowRight className="w-4 h-4 text-[#14161B]" strokeWidth={2.5} />
           </button>
         </div>
 
         {/* Comparison Table */}
-        <div className="bg-surface border border-border rounded-panel overflow-hidden">
+        <div className={`border rounded-2xl overflow-hidden shadow-lg ${
+          isDarkMode ? 'bg-[#0E1528] border-white/15' : 'bg-white border-slate-200'
+        }`}>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border bg-surface-2 text-[11px] font-semibold text-text-muted uppercase tracking-wider">
-                  <th className="p-3.5 w-1/4">Capability</th>
-                  <th className="p-3.5 w-1/5 bg-surface-3 text-accent-amber border-x border-border">
-                    ResearchGraph
+                <tr className={`border-b text-xs font-bold uppercase tracking-wider ${
+                  isDarkMode ? 'bg-[#121A30] border-white/10 text-slate-300' : 'bg-slate-100 border-slate-200 text-slate-700'
+                }`}>
+                  <th className="p-4 w-1/4">Feature & Architecture</th>
+                  <th className={`p-4 w-1/4 border-x ${
+                    isDarkMode ? 'bg-[#182548] text-[#F2A93B] border-white/10' : 'bg-amber-100/80 text-amber-900 border-amber-300'
+                  }`}>
+                    <div className="flex items-center gap-1.5 font-extrabold">
+                      <Sparkles className="w-4 h-4 text-[#F2A93B]" />
+                      <span>ResearchGraph</span>
+                    </div>
                   </th>
-                  <th className="p-3.5 w-1/6">Notion / Obsidian</th>
-                  <th className="p-3.5 w-1/6">Zotero</th>
-                  <th className="p-3.5 w-1/6">Connected Papers</th>
-                  <th className="p-3.5 w-1/6">Jupyter</th>
+                  <th className="p-4 w-1/6">Notion / Obsidian</th>
+                  <th className="p-4 w-1/6">Zotero / Mendeley</th>
+                  <th className="p-4 w-1/6">Connected Papers</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border text-xs">
+              <tbody className="divide-y divide-white/10">
                 {comparisonRows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-surface-2/60 transition-colors">
-                    <td className="p-3.5 font-medium text-text align-top">
+                  <tr key={idx} className={`transition-colors ${
+                    isDarkMode ? 'hover:bg-white/5' : 'hover:bg-slate-50'
+                  }`}>
+                    <td className="p-4 font-bold text-xs align-top">
                       {row.feature}
                     </td>
-                    <td className="p-2.5 bg-surface-3/30 border-x border-border align-top">
+                    <td className={`p-3 align-top border-x ${
+                      isDarkMode ? 'bg-[#121D38]/50 border-white/10' : 'bg-amber-50/40 border-amber-200'
+                    }`}>
                       {renderStatus(row.researchGraph, true)}
                     </td>
-                    <td className="p-2.5 align-top">
+                    <td className="p-3 align-top">
                       {renderStatus(row.notion)}
                     </td>
-                    <td className="p-2.5 align-top">
+                    <td className="p-3 align-top">
                       {renderStatus(row.zotero)}
                     </td>
-                    <td className="p-2.5 align-top">
+                    <td className="p-3 align-top">
                       {renderStatus(row.connectedPapers)}
-                    </td>
-                    <td className="p-2.5 align-top">
-                      {renderStatus(row.jupyter)}
                     </td>
                   </tr>
                 ))}

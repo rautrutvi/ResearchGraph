@@ -77,37 +77,8 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Clean Navigation Links & Direct App Action */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            <nav className="flex items-center gap-1 sm:gap-2">
-              <button
-                onClick={() => setActiveScreen('workspace')}
-                className="px-3 py-1.5 rounded-[8px] bg-black/30 hover:bg-black/50 text-white font-medium text-xs border border-white/20 transition-all cursor-pointer"
-              >
-                Lanes
-              </button>
-              <button
-                onClick={() => setActiveScreen('experiment')}
-                className="px-3 py-1.5 rounded-[8px] bg-black/30 hover:bg-black/50 text-white font-medium text-xs border border-white/20 transition-all cursor-pointer"
-              >
-                Reproduce
-              </button>
-              <button
-                onClick={() => setActiveScreen('memory')}
-                className="px-3 py-1.5 rounded-[8px] bg-black/30 hover:bg-black/50 text-white font-medium text-xs border border-white/20 transition-all cursor-pointer"
-              >
-                Memory
-              </button>
-              <button
-                onClick={() => setActiveScreen('comparison')}
-                className="px-3 py-1.5 rounded-[8px] bg-black/30 hover:bg-black/50 text-white font-medium text-xs border border-white/20 transition-all cursor-pointer"
-              >
-                Compare
-              </button>
-            </nav>
-
-            <div className="h-5 w-[1px] bg-white/25 mx-1" />
-
+          {/* Only Theme, Rainbow Toggle, and Direct Launch Action */}
+          <div className="flex items-center gap-3">
             {/* Rainbow trail toggle */}
             <button
               onClick={toggleCursorTrail}
@@ -130,13 +101,13 @@ export const LandingPage: React.FC = () => {
               {isDarkMode ? <Sun className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} />}
             </button>
 
-            {/* Open Canvas CTA */}
+            {/* Enter App Button */}
             <button
               onClick={handleLaunchPipeline}
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] font-bold text-xs shadow-md transition-all cursor-pointer hover:brightness-110"
+              className="flex items-center gap-2 px-5 py-2 rounded-[8px] font-bold text-xs shadow-md transition-all cursor-pointer hover:brightness-110"
               style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
             >
-              <span>Open Canvas</span>
+              <span>Launch Whiteboard</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={2.5} />
             </button>
           </div>
