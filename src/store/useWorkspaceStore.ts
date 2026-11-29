@@ -200,7 +200,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   searchQuery: '',
   typeFilter: null,
   viewMode: 'graph',
-  activeScreen: 'workspace',
+  activeScreen: 'landing',
   showExportModal: false,
 
   isSidePanelOpen: false,

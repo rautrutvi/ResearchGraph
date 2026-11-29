@@ -12,7 +12,12 @@ import {
   X,
   LayoutGrid,
   Bot,
-  Sparkles
+  Sparkles,
+  Home,
+  Layers,
+  FlaskConical,
+  BrainCircuit,
+  Scale
 } from 'lucide-react';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
@@ -56,88 +61,201 @@ export const TopBar: React.FC = () => {
   };
 
   const screenTabs = [
-    { key: 'landing', label: 'Home' },
-    { key: 'workspace', label: 'Lanes' },
-    { key: 'experiment', label: 'Reproduce' },
-    { key: 'memory', label: 'Memory' },
-    { key: 'comparison', label: 'Compare' },
+    { key: 'landing', label: 'Home', icon: Home },
+    { key: 'workspace', label: 'Lanes', icon: Layers },
+    { key: 'experiment', label: 'Reproduce', icon: FlaskConical },
+    { key: 'memory', label: 'Memory', icon: BrainCircuit },
+    { key: 'comparison', label: 'Compare', icon: Scale },
   ];
 
   return (
     <header
-      className="px-5 py-2.5 z-20 select-none shadow-md transition-colors"
+      className="px-4 sm:px-6 py-2.5 z-20 select-none shadow-md transition-colors"
       style={{
         background: 'linear-gradient(90deg, #1D4ED8 0%, #6D28D9 33%, #C2410C 66%, #047857 100%)',
         borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
         boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
       }}
     >
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-3">
-        {/* Left: Logo & Project Name */}
-        <div className="flex items-center gap-3 shrink-0 w-full lg:w-auto justify-between lg:justify-start">
+      {/* Row 1: Brand & Primary Navigation Tabs & Global Tools */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-white/15">
+        {/* Logo & Brand */}
+        <div
+          onClick={() => setActiveScreen('landing')}
+          className="flex items-center gap-2.5 cursor-pointer group shrink-0"
+          title="Go to Home overview"
+        >
           <div
-            onClick={() => setActiveScreen('landing')}
-            className="flex items-center gap-2 cursor-pointer group"
-            title="Go to Home / Overview page"
+            className="w-8 h-8 rounded-[8px] flex items-center justify-center shadow-sm"
+            style={{ backgroundColor: '#F2A93B' }}
           >
-            <div
-              className="w-8 h-8 rounded-[8px] flex items-center justify-center shadow-sm"
-              style={{ backgroundColor: '#F2A93B' }}
-            >
-              <Network className="w-4 h-4 text-[#14161B]" strokeWidth={2} />
-            </div>
-            <div>
-              <h1 className="text-sm font-bold tracking-tight flex items-center gap-2 text-white drop-shadow-sm">
-                <span>ResearchGraph</span>
-                <span
-                  className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-[4px] font-bold"
-                  style={{
-                    backgroundColor: 'rgba(11, 14, 23, 0.65)',
-                    color: '#F8FAFC',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                  }}
-                >
-                  Pipeline
-                </span>
-              </h1>
-            </div>
+            <Network className="w-4 h-4 text-[#14161B]" strokeWidth={2.2} />
           </div>
+          <div>
+            <h1 className="text-sm font-bold tracking-tight flex items-center gap-2 text-white drop-shadow-sm">
+              <span>ResearchGraph</span>
+              <span
+                className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-[4px] font-bold"
+                style={{
+                  backgroundColor: 'rgba(11, 14, 23, 0.65)',
+                  color: '#F8FAFC',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                }}
+              >
+                AI Pipeline
+              </span>
+            </h1>
+          </div>
+        </div>
 
-          {/* Screen Switcher */}
-          <nav
-            className="hidden sm:flex items-center p-0.5 rounded-[8px] text-xs backdrop-blur-sm"
-            style={{
-              backgroundColor: 'rgba(11, 14, 23, 0.5)',
-              border: '1px solid rgba(255, 255, 255, 0.2)'
-            }}
-          >
-            {screenTabs.map((tab) => (
+        {/* ALWAYS-VISIBLE Screen Navigation Switcher */}
+        <nav
+          className="flex items-center p-1 rounded-[10px] text-xs backdrop-blur-md shadow-inner gap-1"
+          style={{
+            backgroundColor: 'rgba(11, 14, 23, 0.65)',
+            border: '1px solid rgba(255, 255, 255, 0.25)'
+          }}
+        >
+          {screenTabs.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeScreen === tab.key;
+            return (
               <button
                 key={tab.key}
                 onClick={() => setActiveScreen(tab.key as any)}
-                className="px-3 py-1 rounded-[6px] text-xs font-bold transition-all cursor-pointer"
-                style={{
-                  backgroundColor: activeScreen === tab.key ? '#FFFFFF' : 'transparent',
-                  color: activeScreen === tab.key ? '#0F172A' : '#F1F5F9',
-                  boxShadow: activeScreen === tab.key ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-bold transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-white text-[#0F172A] shadow-md scale-[1.02]'
+                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                }`}
               >
-                {tab.label}
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#1D4ED8]' : 'text-white/70'}`} strokeWidth={2} />
+                <span>{tab.label}</span>
               </button>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          {/* Mobile Side Panel button */}
+        {/* Right Actions / System Controls */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Tidy Up (only on workspace canvas) */}
+          {activeScreen === 'workspace' && (
+            <button
+              onClick={tidyUp}
+              className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-black/30 text-white"
+              style={{
+                backgroundColor: 'rgba(11, 14, 23, 0.55)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+              }}
+              title="Auto-align cards into tidy columns"
+            >
+              <LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span className="hidden md:inline">Tidy up</span>
+            </button>
+          )}
+
+          {/* Pause / Resume All Agents */}
+          {activeScreen === 'workspace' && (
+            <button
+              onClick={handleTogglePauseAll}
+              className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-black/30"
+              style={{
+                backgroundColor: allPaused ? '#F2A93B' : 'rgba(11, 14, 23, 0.55)',
+                color: allPaused ? '#14161B' : '#FFFFFF',
+                border: allPaused ? '1px solid #F2A93B' : '1px solid rgba(255, 255, 255, 0.2)',
+              }}
+              title="Pause or resume all agents"
+            >
+              {allPaused ? (
+                <Play className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={1.75} />
+              ) : (
+                <Pause className="w-3.5 h-3.5" strokeWidth={1.75} />
+              )}
+              <span className="hidden md:inline">{allPaused ? 'Resume' : 'Pause'}</span>
+            </button>
+          )}
+
+          {/* Export Dossier */}
+          <button
+            onClick={() => setShowExportModal(true)}
+            className="h-8 flex items-center gap-1.5 px-3.5 rounded-[8px] text-xs font-bold cursor-pointer hover:brightness-110 shadow-sm"
+            style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
+            title="Export research dossier"
+          >
+            <Download className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={2} />
+            <span className="hidden sm:inline">Export dossier</span>
+          </button>
+
+          {/* Load Sample Project */}
+          <button
+            onClick={loadSampleProject}
+            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-black/30 text-white"
+            style={{
+              backgroundColor: 'rgba(11, 14, 23, 0.55)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+            }}
+            title="Load sample project"
+          >
+            <FolderOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span className="hidden lg:inline">Sample project</span>
+          </button>
+
+          {/* Clear Workspace */}
+          {nodes.length > 0 && activeScreen === 'workspace' && (
+            <button
+              onClick={clearWorkspace}
+              className="btn-delete h-8 w-8 rounded-[8px] flex items-center justify-center hover:bg-black/30 text-white"
+              style={{
+                backgroundColor: 'rgba(11, 14, 23, 0.55)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+              }}
+              title="Clear workspace"
+            >
+              <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
+            </button>
+          )}
+
+          {/* Rainbow Cursor Glow Trail Toggle */}
+          <button
+            onClick={toggleCursorTrail}
+            className={`h-8 w-8 rounded-[8px] flex items-center justify-center border transition-all ${
+              isCursorTrailEnabled
+                ? 'border-transparent bg-gradient-to-r from-[#FF3366] via-[#FFD200] to-[#00D2FF] text-white shadow-[0_0_15px_rgba(255,119,0,0.5)]'
+                : 'text-white/60 border-white/20 bg-black/40 hover:bg-black/60 hover:text-white'
+            }`}
+            title={isCursorTrailEnabled ? 'Disable Rainbow Cursor Trail' : 'Enable Rainbow Cursor Trail'}
+          >
+            <Sparkles className={`w-3.5 h-3.5 ${isCursorTrailEnabled ? 'text-white drop-shadow' : ''}`} strokeWidth={1.75} />
+          </button>
+
+          {/* Light / Dark Mode Toggle */}
+          <button
+            onClick={toggleDarkMode}
+            className="h-8 w-8 rounded-[8px] flex items-center justify-center border transition-colors text-white border-white/20 bg-black/40 hover:bg-black/60"
+            title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {isDarkMode ? <Sun className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} />}
+          </button>
+
+          {/* Agent Panel Toggle */}
           <button
             onClick={toggleSidePanel}
-            className="lg:hidden p-1.5 rounded-[8px] text-white hover:bg-black/30"
+            className="h-8 w-8 rounded-[8px] flex items-center justify-center"
+            style={{
+              backgroundColor: isSidePanelOpen ? '#F2A93B' : 'rgba(11, 14, 23, 0.55)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              color: isSidePanelOpen ? '#14161B' : '#FFFFFF',
+            }}
+            title="Toggle Agent & Timeline Panel"
           >
-            <Bot className="w-4 h-4" strokeWidth={2} />
+            <Bot className="w-4 h-4" strokeWidth={1.75} />
           </button>
         </div>
+      </div>
 
-        {/* Center: Research Question Input Box */}
-        <div className="flex-1 max-w-2xl w-full flex flex-col items-center gap-1.5">
+      {/* Row 2: Research Question Input Box & Constraints (on lanes, reproduce, memory screens) */}
+      {activeScreen !== 'landing' && (
+        <div className="pt-2 flex flex-col items-center gap-1.5 w-full max-w-4xl mx-auto">
           <div className="relative w-full search-field-wrapper">
             <input
               type="text"
@@ -155,34 +273,30 @@ export const TopBar: React.FC = () => {
             />
           </div>
 
-          {/* Constraint Chips - Colorfully coded */}
+          {/* Constraint Chips */}
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             {constraints.map((c, idx) => {
-              const chipColors = [
-                { bg: '#DBEAFE', text: '#1E3A8A' },
-                { bg: '#EDE9FE', text: '#4C1D95' },
-                { bg: '#FFEDD5', text: '#7C2D12' },
-                { bg: '#D1FAE5', text: '#064E3B' },
-              ];
-              const col = chipColors[idx % chipColors.length];
+              const borderColors = ['#1D4ED8', '#6D28D9', '#C2410C', '#047857'];
+              const borderColor = borderColors[idx % borderColors.length];
               return (
-                <span
+                <div
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold shadow-xs"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono shadow-sm transition-all"
                   style={{
-                    backgroundColor: col.bg,
-                    color: col.text,
+                    backgroundColor: 'rgba(11, 14, 23, 0.85)',
+                    border: `1.5px solid ${borderColor}`,
+                    color: '#F8FAFC',
                   }}
                 >
-                  <span>{c}</span>
+                  <span className="font-semibold text-white/90">{c}</span>
                   <button
-                    type="button"
                     onClick={() => removeConstraint(idx)}
-                    className="opacity-70 hover:opacity-100 hover:text-[#EF4444]"
+                    className="p-0.5 text-white/60 hover:text-white cursor-pointer ml-0.5"
+                    title="Remove constraint"
                   >
-                    <X className="w-2.5 h-2.5" strokeWidth={2} />
+                    <X className="w-2.5 h-2.5" />
                   </button>
-                </span>
+                </div>
               );
             })}
 
@@ -231,128 +345,7 @@ export const TopBar: React.FC = () => {
             )}
           </div>
         </div>
-
-        {/* Right: Actions */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Tidy Up */}
-          <button
-            onClick={tidyUp}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-black/30 text-white"
-            style={{
-              backgroundColor: 'rgba(11, 14, 23, 0.55)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-            }}
-            title="Auto-align cards"
-          >
-            <LayoutGrid className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span className="hidden sm:inline">Tidy up</span>
-          </button>
-
-          {/* Pause All */}
-          <button
-            onClick={handleTogglePauseAll}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-black/30"
-            style={{
-              backgroundColor: allPaused
-                ? '#F2A93B'
-                : 'rgba(11, 14, 23, 0.55)',
-              color: allPaused
-                ? '#14161B'
-                : '#FFFFFF',
-              border: allPaused
-                ? '1px solid #F2A93B'
-                : '1px solid rgba(255, 255, 255, 0.2)',
-            }}
-            title="Pause or resume all agents"
-          >
-            {allPaused
-              ? <Play className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={1.75} />
-              : <Pause className="w-3.5 h-3.5" strokeWidth={1.75} />
-            }
-            <span className="hidden sm:inline">{allPaused ? 'Resume All' : 'Pause All'}</span>
-          </button>
-
-          {/* Export Dossier - Primary Action Amber */}
-          <button
-            onClick={() => setShowExportModal(true)}
-            className="h-8 flex items-center gap-1.5 px-3.5 rounded-[8px] text-xs font-bold cursor-pointer hover:brightness-110 shadow-sm"
-            style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
-            title="Export research dossier"
-          >
-            <Download className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={2} />
-            <span>Export dossier</span>
-          </button>
-
-          {/* Load Sample Project */}
-          <button
-            onClick={loadSampleProject}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-black/30 text-white"
-            style={{
-              backgroundColor: 'rgba(11, 14, 23, 0.55)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-            }}
-            title="Load sample project"
-          >
-            <FolderOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span className="hidden md:inline">Sample project</span>
-          </button>
-
-          {/* Reset Workspace */}
-          {nodes.length > 0 && (
-            <button
-              onClick={clearWorkspace}
-              className="btn-delete h-8 w-8 rounded-[8px] flex items-center justify-center hover:bg-black/30 text-white"
-              style={{
-                backgroundColor: 'rgba(11, 14, 23, 0.55)',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-              }}
-              title="Clear workspace"
-            >
-              <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
-            </button>
-          )}
-
-          {/* Rainbow Cursor Glow Trail Toggle */}
-          <button
-            onClick={toggleCursorTrail}
-            className={`h-8 w-8 rounded-[8px] flex items-center justify-center border transition-all ${
-              isCursorTrailEnabled
-                ? 'border-transparent bg-gradient-to-r from-[#FF3366] via-[#FFD200] to-[#00D2FF] text-white shadow-[0_0_15px_rgba(255,119,0,0.5)]'
-                : 'text-white/60 border-white/20 bg-black/40 hover:bg-black/60 hover:text-white'
-            }`}
-            title={isCursorTrailEnabled ? 'Disable Rainbow Cursor Trail' : 'Enable Rainbow Cursor Trail'}
-          >
-            <Sparkles className={`w-3.5 h-3.5 ${isCursorTrailEnabled ? 'text-white drop-shadow' : ''}`} strokeWidth={1.75} />
-          </button>
-
-          {/* Light / Dark Mode Toggle */}
-          <button
-            onClick={toggleDarkMode}
-            className="h-8 w-8 rounded-[8px] flex items-center justify-center border transition-colors text-white border-white/20 bg-black/40 hover:bg-black/60"
-            title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          >
-            {isDarkMode ? <Sun className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} />}
-          </button>
-
-          {/* Agent Panel Toggle */}
-          <button
-            onClick={toggleSidePanel}
-            className="h-8 w-8 rounded-[8px] flex items-center justify-center"
-            style={{
-              backgroundColor: isSidePanelOpen
-                ? '#F2A93B'
-                : 'rgba(11, 14, 23, 0.55)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              color: isSidePanelOpen
-                ? '#14161B'
-                : '#FFFFFF',
-            }}
-            title="Toggle Agent & Timeline Panel"
-          >
-            <Bot className="w-4 h-4" strokeWidth={1.75} />
-          </button>
-        </div>
-      </div>
+      )}
     </header>
   );
 };

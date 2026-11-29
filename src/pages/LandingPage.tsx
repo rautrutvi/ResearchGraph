@@ -13,19 +13,15 @@ import {
   Zap,
   Layers,
   ChevronRight,
-  Sun,
-  Moon,
   FolderOpen
 } from 'lucide-react';
 import { useWorkspaceStore } from '../store/useWorkspaceStore';
+import { TopBar } from '../components/layout/TopBar';
 
 export const LandingPage: React.FC = () => {
   const {
     setActiveScreen,
     isDarkMode,
-    toggleDarkMode,
-    isCursorTrailEnabled,
-    toggleCursorTrail,
     loadSampleProject
   } = useWorkspaceStore();
 
@@ -42,96 +38,8 @@ export const LandingPage: React.FC = () => {
     <div className={`min-h-screen w-full flex flex-col justify-between transition-colors duration-200 ${
       isDarkMode ? 'bg-[#0B0E17] text-[#F8FAFC]' : 'bg-[#F8FAFC] text-[#0F172A]'
     }`}>
-      {/* Top Colorful Title Bar matching ResearchGraph design */}
-      <header
-        className="px-6 py-3.5 z-20 select-none shadow-md transition-colors"
-        style={{
-          background: 'linear-gradient(90deg, #1D4ED8 0%, #6D28D9 33%, #C2410C 66%, #047857 100%)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
-          boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
-        }}
-      >
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Logo & Badge */}
-          <div className="flex items-center gap-3">
-            <div
-              className="w-9 h-9 rounded-[10px] flex items-center justify-center shadow-md"
-              style={{ backgroundColor: '#F2A93B' }}
-            >
-              <Network className="w-5 h-5 text-[#14161B]" strokeWidth={2.2} />
-            </div>
-            <div>
-              <h1 className="text-base font-bold tracking-tight flex items-center gap-2 text-white drop-shadow-sm">
-                <span>ResearchGraph</span>
-                <span
-                  className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-[4px] font-bold"
-                  style={{
-                    backgroundColor: 'rgba(11, 14, 23, 0.65)',
-                    color: '#F8FAFC',
-                    border: '1px solid rgba(255, 255, 255, 0.25)',
-                  }}
-                >
-                  AI Research Pipeline
-                </span>
-              </h1>
-            </div>
-          </div>
-
-          {/* Nav links */}
-          <nav className="flex items-center gap-2.5 sm:gap-4 text-xs font-semibold text-white">
-            <button
-              onClick={() => setActiveScreen('workspace')}
-              className="px-3 py-1.5 rounded-[8px] bg-black/30 hover:bg-black/50 transition-colors cursor-pointer border border-white/20"
-            >
-              Interactive Lanes
-            </button>
-            <button
-              onClick={() => setActiveScreen('experiment')}
-              className="hidden md:inline-flex px-3 py-1.5 rounded-[8px] bg-black/30 hover:bg-black/50 transition-colors cursor-pointer border border-white/20"
-            >
-              Reproduce & Test
-            </button>
-            <button
-              onClick={() => setActiveScreen('memory')}
-              className="hidden md:inline-flex px-3 py-1.5 rounded-[8px] bg-black/30 hover:bg-black/50 transition-colors cursor-pointer border border-white/20"
-            >
-              Knowledge Memory
-            </button>
-
-            {/* Rainbow trail toggle */}
-            <button
-              onClick={toggleCursorTrail}
-              className={`h-8 w-8 rounded-[8px] flex items-center justify-center border transition-all ${
-                isCursorTrailEnabled
-                  ? 'border-transparent bg-gradient-to-r from-[#FF3366] via-[#FFD200] to-[#00D2FF] text-white shadow-[0_0_15px_rgba(255,119,0,0.5)]'
-                  : 'text-white/60 border-white/20 bg-black/40 hover:bg-black/60 hover:text-white'
-              }`}
-              title={isCursorTrailEnabled ? 'Disable Rainbow Cursor Trail' : 'Enable Rainbow Cursor Trail'}
-            >
-              <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
-            </button>
-
-            {/* Dark / Light Toggle */}
-            <button
-              onClick={toggleDarkMode}
-              className="h-8 w-8 rounded-[8px] flex items-center justify-center border transition-colors text-white border-white/20 bg-black/40 hover:bg-black/60"
-              title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {isDarkMode ? <Sun className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} />}
-            </button>
-
-            {/* Launch App Button */}
-            <button
-              onClick={handleLaunchPipeline}
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-[8px] font-bold text-xs shadow-md transition-all cursor-pointer hover:brightness-110"
-              style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
-            >
-              <span>Open Canvas</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={2.5} />
-            </button>
-          </nav>
-        </div>
-      </header>
+      {/* Universal TopBar with always-visible Home, Lanes, Reproduce, Memory, Compare tabs */}
+      <TopBar />
 
       {/* Main Hero & Content */}
       <main className="flex-1 max-w-6xl mx-auto px-6 py-12 lg:py-16 flex flex-col items-center text-center">
