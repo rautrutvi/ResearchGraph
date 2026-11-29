@@ -32,6 +32,9 @@ def compute_reward(finished, approved, usefulness, retries):
 
 def update_score(old_score, finished, approved, usefulness, retries):
     """new score = 0.7 x old + 0.3 x reward, with a plain-words reason."""
+    # Limit the inputs first, so the reason shows the values really used.
+    usefulness = min(max(usefulness, 0.0), MAX_USEFULNESS)
+    retries = max(retries, 0)
     reward = compute_reward(finished, approved, usefulness, retries)
     new_score = round(OLD_WEIGHT * old_score + REWARD_WEIGHT * reward, 4)
     reason = (
@@ -42,3 +45,11 @@ def update_score(old_score, finished, approved, usefulness, retries):
     return ScoreChange(
         old_score=old_score, reward=reward, new_score=new_score, reason=reason
     )
+
+
+def save_score_change(agent_name, change):
+    """Placeholder until Person 3 gives the database contract.
+
+    Saves nothing and returns False, so nobody thinks it was stored.
+    """
+    return False
