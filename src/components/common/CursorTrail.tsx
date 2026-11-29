@@ -28,6 +28,7 @@ export const CursorTrail: React.FC = () => {
   const orbElementsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   // Simulation physics state in refs (zero React re-renders per frame)
+  const lastMousePos = useRef({ x: -500, y: -500 });
   const targetPos = useRef({ x: -500, y: -500 });
   const orbs = useRef(
     ORB_CONFIGS.map(() => ({ x: -500, y: -500 }))
@@ -35,36 +36,50 @@ export const CursorTrail: React.FC = () => {
   const isDown = useRef(false);
   const isInteractive = useRef(false);
   const isTextInput = useRef(false);
-  const isVisible = useRef(false);
+  const hasMovedOnce = useRef(false);
+  const isMouseInWindow = useRef(false);
   const currentScale = useRef(1.0);
   const isLoopRunning = useRef(false);
   const rafId = useRef<number | null>(null);
 
+  // 1. Permanent global mouse tracking (remembers real cursor position across toggles)
   useEffect(() => {
-    // 1. Accessibility & device checks
+    const trackGlobalMouse = (e: MouseEvent) => {
+      lastMousePos.current.x = e.clientX;
+      lastMousePos.current.y = e.clientY;
+      hasMovedOnce.current = true;
+      isMouseInWindow.current = true;
+    };
+
+    window.addEventListener('mousemove', trackGlobalMouse, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', trackGlobalMouse);
+    };
+  }, []);
+
+  // 2. Trail loop & events when enabled
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
     const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (isCoarse || prefersReducedMotion || !isEnabled) {
-      if (containerRef.current) {
-        containerRef.current.style.display = 'none';
-        containerRef.current.style.opacity = '0';
+    if (!isEnabled || isCoarse || prefersReducedMotion) {
+      container.style.display = 'none';
+      container.style.opacity = '0';
+      isLoopRunning.current = false;
+      if (rafId.current !== null) {
+        cancelAnimationFrame(rafId.current);
+        rafId.current = null;
       }
       return;
     }
 
-    if (containerRef.current) {
-      containerRef.current.style.display = 'block';
-      if (!isVisible.current) {
-        containerRef.current.style.opacity = '0';
-      }
-    }
+    // Turned ON: Make visible and immediately snap to last known mouse position
+    container.style.display = 'block';
 
-    const container = containerRef.current;
-    if (!container) return;
-
-    // 2. Loop Runner with Settlement Detection
     const loop = () => {
       if (!isLoopRunning.current) return;
 
@@ -104,7 +119,7 @@ export const CursorTrail: React.FC = () => {
         }
       }
 
-      // Check if settled: pointer stopped and all orbs caught up within 0.15px
+      // Check if settled: pointer stopped and all orbs caught up within 0.25px
       let maxDelta = Math.abs(tx - orbList[0].x) + Math.abs(ty - orbList[0].y);
       for (let i = 1; i < orbList.length; i++) {
         maxDelta += Math.abs(orbList[i].x - orbList[i - 1].x) + Math.abs(orbList[i].y - orbList[i - 1].y);
@@ -112,8 +127,8 @@ export const CursorTrail: React.FC = () => {
 
       const scaleDelta = Math.abs(targetScale - currentScale.current);
 
-      if (maxDelta < 0.25 && scaleDelta < 0.01 && isVisible.current) {
-        // Fully settled: stop requesting animation frames until next movement
+      if (maxDelta < 0.25 && scaleDelta < 0.01 && hasMovedOnce.current) {
+        // Fully settled: stop animation loop to conserve CPU until next move
         isLoopRunning.current = false;
         rafId.current = null;
         return;
@@ -129,14 +144,32 @@ export const CursorTrail: React.FC = () => {
       }
     };
 
-    // 3. Pointer Event Listeners
+    if (hasMovedOnce.current && isMouseInWindow.current) {
+      const mx = lastMousePos.current.x;
+      const my = lastMousePos.current.y;
+      targetPos.current.x = mx;
+      targetPos.current.y = my;
+      orbs.current.forEach((orb) => {
+        orb.x = mx;
+        orb.y = my;
+      });
+      container.style.opacity = isTextInput.current ? '0.25' : '1';
+      wakeLoop();
+    } else {
+      container.style.opacity = '0';
+    }
+
+    // Pointer Event Listeners
     const handlePointerMove = (e: PointerEvent) => {
       const clientX = e.clientX;
       const clientY = e.clientY;
 
-      if (!isVisible.current) {
-        isVisible.current = true;
-        // Snap directly to position on window re-entry (no jumping from screen corner)
+      lastMousePos.current.x = clientX;
+      lastMousePos.current.y = clientY;
+      isMouseInWindow.current = true;
+
+      if (!hasMovedOnce.current) {
+        hasMovedOnce.current = true;
         targetPos.current.x = clientX;
         targetPos.current.y = clientY;
         orbs.current.forEach((orb) => {
@@ -147,15 +180,21 @@ export const CursorTrail: React.FC = () => {
       } else {
         targetPos.current.x = clientX;
         targetPos.current.y = clientY;
+        container.style.opacity = isTextInput.current ? '0.25' : '1';
       }
 
       wakeLoop();
     };
 
     const handlePointerLeave = (e: PointerEvent) => {
-      // Fade out smoothly when mouse leaves the document window
-      if (e.relatedTarget === null || e.clientX <= 0 || e.clientY <= 0 || e.clientX >= window.innerWidth || e.clientY >= window.innerHeight) {
-        isVisible.current = false;
+      if (
+        e.relatedTarget === null ||
+        e.clientX <= 0 ||
+        e.clientY <= 0 ||
+        e.clientX >= window.innerWidth ||
+        e.clientY >= window.innerHeight
+      ) {
+        isMouseInWindow.current = false;
         container.style.opacity = '0';
       }
     };
@@ -168,15 +207,13 @@ export const CursorTrail: React.FC = () => {
       isInteractive.current = interactiveEl !== null;
 
       const isInput =
-        target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' ||
+        target.matches('input, textarea') ||
         target.closest('input, textarea') !== null;
       isTextInput.current = isInput;
 
-      if (isVisible.current) {
+      if (container && hasMovedOnce.current && isMouseInWindow.current) {
         container.style.opacity = isInput ? '0.25' : '1';
       }
-
       wakeLoop();
     };
 
@@ -191,7 +228,7 @@ export const CursorTrail: React.FC = () => {
     };
 
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
+      if (document.hidden) {
         isLoopRunning.current = false;
         if (rafId.current !== null) {
           cancelAnimationFrame(rafId.current);
@@ -218,17 +255,17 @@ export const CursorTrail: React.FC = () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (rafId.current !== null) {
         cancelAnimationFrame(rafId.current);
+        rafId.current = null;
       }
     };
   }, [isEnabled]);
-
-  if (!isEnabled) return null;
 
   return (
     <div
       ref={containerRef}
       className="cursor-trail-overlay"
       aria-hidden="true"
+      style={{ display: isEnabled ? 'block' : 'none' }}
     >
       {ORB_CONFIGS.map((cfg, index) => (
         <div
