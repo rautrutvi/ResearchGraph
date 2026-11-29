@@ -9,13 +9,13 @@ interface OrbConfig {
 }
 
 const ORB_CONFIGS: OrbConfig[] = [
-  { size: 36, half: 18, factor: 0.35, className: 'cursor-orb-lead' },
-  { size: 30, half: 15, factor: 0.30, className: 'cursor-orb-trail-1' },
-  { size: 26, half: 13, factor: 0.26, className: 'cursor-orb-trail-2' },
-  { size: 22, half: 11, factor: 0.22, className: 'cursor-orb-trail-3' },
-  { size: 18, half: 9, factor: 0.19, className: 'cursor-orb-trail-4' },
-  { size: 14, half: 7, factor: 0.16, className: 'cursor-orb-trail-5' },
-  { size: 10, half: 5, factor: 0.13, className: 'cursor-orb-trail-6' },
+  { size: 54, half: 27, factor: 0.35, className: 'cursor-orb-lead' },
+  { size: 46, half: 23, factor: 0.30, className: 'cursor-orb-trail-1' },
+  { size: 40, half: 20, factor: 0.26, className: 'cursor-orb-trail-2' },
+  { size: 34, half: 17, factor: 0.22, className: 'cursor-orb-trail-3' },
+  { size: 28, half: 14, factor: 0.19, className: 'cursor-orb-trail-4' },
+  { size: 22, half: 11, factor: 0.16, className: 'cursor-orb-trail-5' },
+  { size: 16, half: 8, factor: 0.13, className: 'cursor-orb-trail-6' },
 ];
 
 const INTERACTIVE_SELECTOR =
@@ -80,7 +80,8 @@ export const CursorTrail: React.FC = () => {
 
       // Apply transform to lead orb
       if (elements[0]) {
-        elements[0].style.transform = `translate3d(${(orbList[0].x - 18).toFixed(1)}px, ${(orbList[0].y - 18).toFixed(1)}px, 0) scale(${currentScale.current.toFixed(3)})`;
+        const leadHalf = ORB_CONFIGS[0].half;
+        elements[0].style.transform = `translate3d(${(orbList[0].x - leadHalf).toFixed(1)}px, ${(orbList[0].y - leadHalf).toFixed(1)}px, 0) scale(${currentScale.current.toFixed(3)})`;
       }
 
       // Slightly tighten trail factor when interactive
