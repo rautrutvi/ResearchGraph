@@ -28,10 +28,14 @@ export const WorkspacePage: React.FC = () => {
     startOrganizeSequence,
     loadSampleProject,
     isOrganizing,
+    isExperimentRunning,
+    isWhatIfRunning,
     answerCard
   } = useWorkspaceStore();
 
   const pipelineContainerRef = useRef<HTMLDivElement>(null);
+
+  const isBusy = isOrganizing || isExperimentRunning || isWhatIfRunning;
 
   const inputNodes = nodes.filter((n) => getNodeLane(n) === 'input');
   const summaryNodes = nodes.filter((n) => getNodeLane(n) === 'summaries');
@@ -39,7 +43,10 @@ export const WorkspacePage: React.FC = () => {
   const resultNodes = nodes.filter((n) => getNodeLane(n) === 'results');
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#0B0E17] text-[#F1F5F9]">
+    <div
+      data-running={isBusy ? 'true' : undefined}
+      className={`flex flex-col h-screen w-screen overflow-hidden bg-[#0B0E17] text-[#F1F5F9] ${isBusy ? 'is-running' : ''}`}
+    >
       <TopBar />
 
       <div className="flex-1 flex overflow-hidden relative">

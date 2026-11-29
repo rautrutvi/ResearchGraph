@@ -94,10 +94,11 @@ export const SourceDropZone: React.FC = () => {
     <div className="space-y-2.5">
       {/* Drop Zone: Solid fill #DBEAFE, switches to #BFDBFE on drag. No borders. */}
       <div
+        data-drop-zone="true"
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className="relative rounded-[12px] p-3 text-center cursor-pointer select-none"
+        className="drop-zone relative rounded-[12px] p-3 text-center select-none"
         style={{
           backgroundColor: isDragging ? '#BFDBFE' : '#DBEAFE',
         }}

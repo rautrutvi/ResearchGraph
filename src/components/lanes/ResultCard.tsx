@@ -49,7 +49,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
       onMouseLeave={() => setIsHovered(false)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
+      className="result-card relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
         backgroundColor: isHovered ? '#A7F3D0' : isSelected ? '#A7F3D0' : '#D1FAE5',
       }}
@@ -70,7 +70,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded-[4px] text-[#064E3B] hover:bg-[#A7F3D0] transition-colors"
+          className="btn-delete p-1 rounded-[4px] text-[#064E3B] hover:bg-[#A7F3D0] transition-colors"
           title="Remove result"
         >
           <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -123,7 +123,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
         <div className="grid grid-cols-2 gap-2 my-2">
           {node.metrics.accuracy && (
             <div
-              className="rounded-[10px] p-2.5 text-center"
+              className="metric-tile rounded-[10px] p-2.5 text-center"
               style={{
                 backgroundColor: '#ECFDF5',
               }}
@@ -138,7 +138,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
           )}
           {node.metrics.latency && (
             <div
-              className="rounded-[10px] p-2.5 text-center"
+              className="metric-tile rounded-[10px] p-2.5 text-center"
               style={{
                 backgroundColor: '#ECFDF5',
               }}
@@ -160,7 +160,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
           {!showWhatIfControls ? (
             <button
               onClick={(e) => { e.stopPropagation(); setShowWhatIfControls(true); }}
-              className="w-full h-7 flex items-center justify-center gap-1.5 px-2 rounded-[6px] text-[11px] font-bold cursor-pointer"
+              className="btn-sensitivity w-full h-7 flex items-center justify-center gap-1.5 px-2 rounded-[6px] text-[11px] font-bold cursor-pointer"
               style={{
                 backgroundColor: '#F2A93B',
                 color: '#14161B',
@@ -195,7 +195,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ node }) => {
                 <button
                   onClick={handleWhatIfRun}
                   disabled={isWhatIfRunning}
-                  className="flex-1 h-7 flex items-center justify-center gap-1 px-2 rounded-[6px] text-[10px] font-bold cursor-pointer disabled:opacity-50"
+                  className="btn-run flex-1 h-7 flex items-center justify-center gap-1 px-2 rounded-[6px] text-[10px] font-bold cursor-pointer disabled:opacity-50"
                   style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
                 >
                   <RotateCcw className="w-3 h-3" strokeWidth={2} />

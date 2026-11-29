@@ -45,7 +45,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({ node }) => {
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded-[4px] text-[#4C1D95] hover:bg-[#DDD6FE] transition-colors"
+          className="btn-delete p-1 rounded-[4px] text-[#4C1D95] hover:bg-[#DDD6FE] transition-colors"
           title="Remove summary"
         >
           <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />

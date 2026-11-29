@@ -52,7 +52,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
       onMouseLeave={() => setIsHovered(false)}
       draggable
       onDragStart={(e) => { e.dataTransfer.setData('text/plain', node.id); }}
-      className="relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
+      className="source-card relative z-10 rounded-[12px] p-3 cursor-grab active:cursor-grabbing select-none"
       style={{
         backgroundColor: isHovered ? '#BFDBFE' : isSelected ? '#BFDBFE' : '#DBEAFE',
       }}
@@ -86,7 +86,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
           )}
           <button
             onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-            className="p-1 rounded-[4px] text-[#1E3A8A] hover:bg-[#BFDBFE] transition-colors"
+            className="btn-delete p-1 rounded-[4px] text-[#1E3A8A] hover:bg-[#BFDBFE] transition-colors"
             title="Remove source"
           >
             <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -95,7 +95,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
       </div>
 
       {/* Title & Description */}
-      <div className="space-y-1">
+      <div className="source-card-inspect space-y-1">
         <h4 className="font-bold text-xs text-[#1E3A8A] line-clamp-2 leading-snug">
           {node.title}
         </h4>
@@ -123,7 +123,7 @@ export const SourceCard: React.FC<SourceCardProps> = ({ node }) => {
         {(node.type === 'paper' || node.type === 'code') && (
           <button
             onClick={(e) => { e.stopPropagation(); runExperimentSequence(node.id); }}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-[6px] text-[10px] font-bold cursor-pointer"
+            className="btn-reproduce flex items-center gap-1 px-2.5 py-1 rounded-[6px] text-[10px] font-bold cursor-pointer"
             style={{
               backgroundColor: '#F2A93B',
               color: '#14161B',

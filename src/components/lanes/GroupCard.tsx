@@ -56,7 +56,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
 
         <button
           onClick={(e) => { e.stopPropagation(); deleteNode(node.id); }}
-          className="p-1 rounded-[4px] text-[#7C2D12] hover:bg-[#FED7AA] transition-colors"
+          className="btn-delete p-1 rounded-[4px] text-[#7C2D12] hover:bg-[#FED7AA] transition-colors"
           title="Remove group"
         >
           <Trash2 className="w-3.5 h-3.5" strokeWidth={2} />
@@ -74,7 +74,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
       {/* Suggested Links - Inner Box (--orange-inner #FFF7ED, dark text #7C2D12, radius 10px) */}
       {suggestedEdges.length > 0 && (
         <div
-          className="rounded-[10px] p-2.5 space-y-1.5 mb-2"
+          className="suggested-link-box rounded-[10px] p-2.5 space-y-1.5 mb-2"
           style={{
             backgroundColor: '#FFF7ED',
           }}
@@ -87,7 +87,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ node }) => {
           {suggestedEdges.slice(0, 2).map((edge) => (
             <div
               key={edge.id}
-              className="flex items-center justify-between gap-1 p-1.5 rounded-[6px] text-xs"
+              className="suggested-link-row flex items-center justify-between gap-1 p-1.5 rounded-[6px] text-xs"
               style={{
                 backgroundColor: '#FED7AA',
               }}
