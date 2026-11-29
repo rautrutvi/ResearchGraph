@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     mysql_password: str = ""
     mysql_database: str = "Researchdb"
     sqlite_path: str = "./researchgraph.db"
-    auto_seed_demo: bool = True
+    auto_seed_demo: bool = False
     cors_origins: str = "*"
 
     @property

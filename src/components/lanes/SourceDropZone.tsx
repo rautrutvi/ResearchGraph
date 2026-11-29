@@ -11,7 +11,7 @@ import { NodeType } from '../../types';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
 export const SourceDropZone: React.FC = () => {
-  const { addNewSource } = useWorkspaceStore();
+  const { addNewSource, uploadFile } = useWorkspaceStore();
   const [isDragging, setIsDragging] = useState(false);
   const [linkInput, setLinkInput] = useState('');
   const [selectedType, setSelectedType] = useState<NodeType>('paper');
@@ -35,10 +35,9 @@ export const SourceDropZone: React.FC = () => {
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const file = e.dataTransfer.files[0];
-      const fileName = file.name.replace(/\.[^/.]+$/, '');
       setIsSubmitting(true);
       try {
-        await addNewSource(fileName, 'paper', ['PDF Upload', 'Local File'], `Uploaded file: ${file.name} (${Math.round(file.size / 1024)} KB)`);
+        await uploadFile(file);
       } finally {
         setIsSubmitting(false);
       }
@@ -117,7 +116,7 @@ export const SourceDropZone: React.FC = () => {
               const file = e.target.files[0];
               setIsSubmitting(true);
               try {
-                await addNewSource(file.name.replace(/\.[^/.]+$/, ''), 'paper', ['Uploaded File'], `Uploaded: ${file.name}`);
+                await uploadFile(file);
               } finally {
                 setIsSubmitting(false);
               }

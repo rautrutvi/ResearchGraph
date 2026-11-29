@@ -88,28 +88,36 @@ export const ResearchMemoryPage: React.FC = () => {
 
   return (
     <div className={`flex flex-col h-screen w-screen overflow-hidden select-none transition-colors ${
-      isDarkMode ? 'dark bg-[#080B12] text-[#FFFFFF]' : 'light bg-[#0F172A] text-[#FFFFFF]'
+      isDarkMode
+        ? 'bg-[#0B0E17] text-[#F8FAFC]'
+        : 'bg-[#F1F5F9] text-[#0F172A]'
     }`}>
       <TopBar />
 
       <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-5 precision-scrollbar">
-        {/* Deep Dark Banner with High-Contrast Text */}
-        <div className="p-6 rounded-2xl border-2 border-[#1E293B] shadow-xl bg-[#0D1322] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* Banner with adaptive Dark/Light theme */}
+        <div className={`p-6 rounded-2xl border shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors ${
+          isDarkMode
+            ? 'bg-[#0E1528] border-white/15 text-white'
+            : 'bg-white border-slate-300 text-slate-900 shadow-sm'
+        }`}>
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-md">
               <History className="w-6 h-6 stroke-[2.5]" />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded bg-[#6D28D9] text-white">
+                <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded bg-purple-600 text-white">
                   IMMUTABLE PROVENANCE
                 </span>
-                <span className="text-xs text-[#94A3B8] font-mono">• Persistent Workspace Ledger</span>
+                <span className={`text-xs font-mono ${isDarkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+                  • Persistent Workspace Ledger
+                </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#FFFFFF]">
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
                 Research Memory & Timeline
               </h1>
-              <p className="text-xs mt-1 text-[#CBD5E1] max-w-2xl font-medium">
+              <p className={`text-xs mt-1 max-w-2xl font-medium ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>
                 Permanent record of experimental milestones, intercepted failures, debugger patches, and Pareto optimums.
               </p>
             </div>
@@ -118,32 +126,42 @@ export const ResearchMemoryPage: React.FC = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveScreen('workspace')}
-              className="h-9 px-4 rounded-xl text-xs font-bold border-2 border-[#334155] bg-[#1E293B] hover:bg-[#334155] text-[#FFFFFF] transition-all cursor-pointer shadow-sm"
+              className={`h-9 px-4 rounded-xl text-xs font-bold border transition-all cursor-pointer shadow-sm ${
+                isDarkMode
+                  ? 'border-white/20 bg-white/5 hover:bg-white/10 text-white'
+                  : 'border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800'
+              }`}
             >
               Back to Lanes
             </button>
             <button
               onClick={() => setActiveScreen('experiment')}
-              className="h-9 flex items-center gap-1.5 px-5 rounded-xl font-extrabold text-xs shadow-md transition-all cursor-pointer hover:brightness-110 text-[#080B12]"
+              className="h-9 flex items-center gap-1.5 px-5 rounded-xl font-extrabold text-xs shadow-md transition-all cursor-pointer hover:brightness-110 text-[#0B0E17]"
               style={{ backgroundColor: '#F2A93B' }}
             >
-              <FlaskConical className="w-3.5 h-3.5 text-[#080B12] stroke-[2.5]" />
+              <FlaskConical className="w-3.5 h-3.5 text-[#0B0E17] stroke-[2.5]" />
               <span>Reproduce Engine</span>
             </button>
           </div>
         </div>
 
         {/* Filter and Search Bar */}
-        <div className="p-4 rounded-xl border-2 border-[#1E293B] bg-[#0D1322] flex flex-wrap items-center justify-between gap-4 shadow-md">
+        <div className={`p-4 rounded-xl border flex flex-wrap items-center justify-between gap-4 shadow-sm transition-colors ${
+          isDarkMode
+            ? 'bg-[#0E1528] border-white/15'
+            : 'bg-white border-slate-300'
+        }`}>
           {/* Filter Pills */}
           <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-[#A855F7] mr-1" />
+            <Filter className={`w-4 h-4 mr-1 ${isDarkMode ? 'text-purple-400' : 'text-purple-600'}`} />
             <button
               onClick={() => setFilterType('all')}
               className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                 filterType === 'all'
-                  ? 'bg-[#7C3AED] text-white shadow-md'
-                  : 'bg-[#141B30] text-[#CBD5E1] hover:text-[#FFFFFF] border border-[#1E293B]'
+                  ? 'bg-purple-600 text-white shadow-md'
+                  : isDarkMode
+                    ? 'bg-[#141B30] text-slate-300 hover:text-white border border-white/10'
+                    : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-300'
               }`}
             >
               All Events ({memoryTimeline.length})
@@ -152,8 +170,10 @@ export const ResearchMemoryPage: React.FC = () => {
               onClick={() => setFilterType('failure')}
               className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                 filterType === 'failure'
-                  ? 'bg-[#EF4444] text-white shadow-md'
-                  : 'bg-[#141B30] text-[#CBD5E1] hover:text-[#FFFFFF] border border-[#1E293B]'
+                  ? 'bg-rose-600 text-white shadow-md'
+                  : isDarkMode
+                    ? 'bg-[#141B30] text-slate-300 hover:text-white border border-white/10'
+                    : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-300'
               }`}
             >
               Failures
@@ -162,8 +182,10 @@ export const ResearchMemoryPage: React.FC = () => {
               onClick={() => setFilterType('fix')}
               className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                 filterType === 'fix'
-                  ? 'bg-[#A855F7] text-white shadow-md'
-                  : 'bg-[#141B30] text-[#CBD5E1] hover:text-[#FFFFFF] border border-[#1E293B]'
+                  ? 'bg-purple-600 text-white shadow-md'
+                  : isDarkMode
+                    ? 'bg-[#141B30] text-slate-300 hover:text-white border border-white/10'
+                    : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-300'
               }`}
             >
               Debugger Fixes
@@ -172,8 +194,10 @@ export const ResearchMemoryPage: React.FC = () => {
               onClick={() => setFilterType('success')}
               className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                 filterType === 'success'
-                  ? 'bg-[#10B981] text-[#080B12] shadow-md font-extrabold'
-                  : 'bg-[#141B30] text-[#CBD5E1] hover:text-[#FFFFFF] border border-[#1E293B]'
+                  ? 'bg-emerald-600 text-white shadow-md font-extrabold'
+                  : isDarkMode
+                    ? 'bg-[#141B30] text-slate-300 hover:text-white border border-white/10'
+                    : 'bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-300'
               }`}
             >
               Verified Benchmarks
@@ -182,33 +206,43 @@ export const ResearchMemoryPage: React.FC = () => {
 
           {/* Search Field */}
           <div className="relative min-w-[220px]">
-            <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-2.5" />
+            <Search className={`w-3.5 h-3.5 absolute left-3 top-2.5 ${isDarkMode ? 'text-slate-400' : 'text-slate-500'}`} />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search memory timeline..."
-              className="w-full rounded-lg pl-8 pr-3 py-1.5 text-xs font-bold bg-[#141B30] border-2 border-[#334155] text-[#FFFFFF] focus:outline-none focus:border-[#F2A93B]"
+              className={`w-full rounded-lg pl-8 pr-3 py-1.5 text-xs font-bold border focus:outline-none focus:border-[#F2A93B] ${
+                isDarkMode
+                  ? 'bg-[#141B30] border-white/20 text-white'
+                  : 'bg-slate-50 border-slate-300 text-slate-900'
+              }`}
             />
           </div>
         </div>
 
-        {/* Timeline Items with Deep Contrast */}
-        <div className="relative pl-6 sm:pl-8 border-l-4 border-[#7C3AED] space-y-6 my-6">
+        {/* Timeline Items */}
+        <div className={`relative pl-6 sm:pl-8 border-l-4 space-y-6 my-6 ${isDarkMode ? 'border-purple-600/40' : 'border-purple-500'}`}>
           {filteredTimeline.map((item) => {
             const isFail = item.type === 'failure';
             const isFix = item.type === 'fix';
             const isSuccess = item.type === 'success';
 
-            let dotColor = 'bg-[#10B981] ring-[#10B981]/40';
-            let badgeStyle = 'bg-[#062417] text-[#10B981] border-[#10B981]';
+            let dotColor = 'bg-emerald-500 ring-emerald-500/40';
+            let badgeStyle = isDarkMode
+              ? 'bg-emerald-950/60 text-emerald-300 border-emerald-500'
+              : 'bg-emerald-100 text-emerald-800 border-emerald-400';
 
             if (isFail) {
-              dotColor = 'bg-[#EF4444] ring-[#EF4444]/40';
-              badgeStyle = 'bg-[#2A080E] text-[#EF4444] border-[#EF4444]';
+              dotColor = 'bg-rose-500 ring-rose-500/40';
+              badgeStyle = isDarkMode
+                ? 'bg-rose-950/60 text-rose-300 border-rose-500'
+                : 'bg-rose-100 text-rose-800 border-rose-400';
             } else if (isFix) {
-              dotColor = 'bg-[#A855F7] ring-[#A855F7]/40';
-              badgeStyle = 'bg-[#1D0C30] text-[#C084FC] border-[#A855F7]';
+              dotColor = 'bg-purple-500 ring-purple-500/40';
+              badgeStyle = isDarkMode
+                ? 'bg-purple-950/60 text-purple-300 border-purple-500'
+                : 'bg-purple-100 text-purple-800 border-purple-400';
             }
 
             return (
@@ -217,55 +251,67 @@ export const ResearchMemoryPage: React.FC = () => {
                 <span className={`absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full ring-4 ${dotColor}`} />
 
                 {/* Card Container */}
-                <div className="p-5 rounded-2xl border-2 border-[#1E293B] bg-[#0D1322] shadow-xl space-y-3.5 transition-all">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1E293B] pb-2.5">
+                <div className={`p-5 rounded-2xl border shadow-sm space-y-3.5 transition-all ${
+                  isDarkMode
+                    ? 'bg-[#0E1528] border-white/15 hover:border-white/25 text-white'
+                    : 'bg-white border-slate-300 hover:border-slate-400 text-slate-900 shadow-sm'
+                }`}>
+                  <div className={`flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 ${isDarkMode ? 'border-white/10' : 'border-slate-200'}`}>
                     <span className="text-xs font-mono font-extrabold text-[#F2A93B]">
                       {item.date}
                     </span>
-                    <span className={`text-[10px] font-mono uppercase font-extrabold px-3 py-0.5 rounded-full border-2 ${badgeStyle}`}>
+                    <span className={`text-[10px] font-mono uppercase font-extrabold px-3 py-0.5 rounded-full border ${badgeStyle}`}>
                       {item.status}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-extrabold text-base flex items-center gap-2 text-[#FFFFFF]">
-                      {isFail && <AlertTriangle className="w-4 h-4 text-[#EF4444] stroke-[2.5]" />}
-                      {isFix && <Wrench className="w-4 h-4 text-[#A855F7] stroke-[2.5]" />}
-                      {isSuccess && <Award className="w-4 h-4 text-[#10B981] stroke-[2.5]" />}
+                    <h3 className="font-extrabold text-base flex items-center gap-2">
+                      {isFail && <AlertTriangle className="w-4 h-4 text-rose-500 stroke-[2.5]" />}
+                      {isFix && <Wrench className="w-4 h-4 text-purple-500 stroke-[2.5]" />}
+                      {isSuccess && <Award className="w-4 h-4 text-emerald-500 stroke-[2.5]" />}
                       <span>{item.title}</span>
                     </h3>
-                    <p className="text-xs mt-1 leading-relaxed text-[#CBD5E1] font-medium">
+                    <p className={`text-xs mt-1 leading-relaxed font-medium ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>
                       {item.description}
                     </p>
                   </div>
 
                   {/* Failure Stack Box */}
                   {item.error && (
-                    <div className="p-3.5 rounded-xl bg-[#2A080E] border-2 border-[#EF4444] font-mono text-xs text-[#FCA5A5] shadow">
-                      <b className="text-[#EF4444] text-sm block mb-1">STACK TRACE CAPTURED: </b>
+                    <div className={`p-3.5 rounded-xl border-2 font-mono text-xs shadow-sm ${
+                      isDarkMode ? 'bg-rose-950/60 border-rose-500 text-rose-200' : 'bg-rose-50 border-rose-400 text-rose-900'
+                    }`}>
+                      <b className="text-rose-600 text-sm block mb-1">STACK TRACE CAPTURED: </b>
                       {item.error}
                     </div>
                   )}
 
                   {/* Fix Box */}
                   {item.fix && (
-                    <div className="p-3.5 rounded-xl bg-[#1D0C30] border-2 border-[#A855F7] font-mono text-xs text-[#E9D5FF] shadow">
-                      <b className="text-[#C084FC] text-sm block mb-1">AUTOMATED PATCH: </b>
+                    <div className={`p-3.5 rounded-xl border-2 font-mono text-xs shadow-sm ${
+                      isDarkMode ? 'bg-purple-950/60 border-purple-500 text-purple-200' : 'bg-purple-50 border-purple-400 text-purple-900'
+                    }`}>
+                      <b className="text-purple-600 text-sm block mb-1">AUTOMATED PATCH: </b>
                       {item.fix}
                     </div>
                   )}
 
                   {/* Metrics Box */}
                   {item.metrics && (
-                    <div className="p-4 rounded-xl border-2 border-[#10B981] bg-[#062417] flex flex-wrap items-center justify-between gap-4 font-mono font-extrabold text-xs text-[#A7F3D0] shadow">
+                    <div className={`p-4 rounded-xl border-2 flex flex-wrap items-center justify-between gap-4 font-mono font-extrabold text-xs shadow-sm ${
+                      isDarkMode
+                        ? 'bg-emerald-950/60 border-emerald-500 text-emerald-200'
+                        : 'bg-emerald-50 border-emerald-500 text-emerald-900'
+                    }`}>
                       <span>Verified Accuracy: {item.metrics.accuracy}</span>
                       <span>Latency: {item.metrics.latency}</span>
                       <span>Throughput: {item.metrics.fps}</span>
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between text-xs text-[#94A3B8] pt-1">
-                    <span>Provenance Agent: <strong className="text-white">{item.agent}</strong></span>
+                  <div className={`flex items-center justify-between text-xs pt-1 ${isDarkMode ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <span>Provenance Agent: <strong className={isDarkMode ? 'text-white' : 'text-slate-900'}>{item.agent}</strong></span>
                     <button
                       onClick={() => setActiveScreen('experiment')}
                       className="text-[#F2A93B] hover:underline flex items-center gap-1 font-extrabold cursor-pointer"

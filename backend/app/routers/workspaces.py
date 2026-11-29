@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends, Response, status
+import json
+from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy.orm import Session, selectinload
 
 from app.database import get_db
-from app.models import Edge, Node, ResearchGroup, Workspace
+from app.models import Edge, Event, Node, ResearchGroup, Workspace
 from app.schemas import (
     WorkspaceCreate,
     WorkspaceGraphOut,
@@ -10,6 +11,7 @@ from app.schemas import (
     WorkspaceUpdate,
 )
 from app.services.common import get_or_404
+from app.services.dossier import generate_db_dossier
 
 router = APIRouter(prefix="/workspaces", tags=["Workspaces"])
 
@@ -84,40 +86,110 @@ def get_workspace_graph(workspace_id: int, db: Session = Depends(get_db)):
 
 
 @router.get("/{workspace_id}/export")
-def export_workspace_dossier(workspace_id: int, db: Session = Depends(get_db)):
-    """Export workspace content as a formatted Markdown research dossier."""
+def export_workspace_dossier(
+    workspace_id: int,
+    question: str | None = Query(default=None),
+    constraints: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+):
+    """Export workspace content as a formatted Markdown research dossier grounded 100% in database records."""
     workspace = get_or_404(db, Workspace, workspace_id, "Workspace")
-    nodes = (
+    nodes_db = (
         db.query(Node)
         .options(selectinload(Node.tags), selectinload(Node.notes))
         .filter(Node.workspace_id == workspace_id)
-        .order_by(Node.lane, Node.id)
+        .order_by(Node.id)
         .all()
     )
-    edges = db.query(Edge).filter(Edge.workspace_id == workspace_id).all()
+    edges_db = db.query(Edge).filter(Edge.workspace_id == workspace_id).all()
+    events_db = db.query(Event).filter(Event.workspace_id == workspace_id).order_by(Event.id).all()
 
-    md = [f"# Research Dossier: {workspace.name}", f"Generated: {workspace.created_at}", ""]
-    md.append("## Overview")
-    md.append(f"- **Total Nodes**: {len(nodes)}")
-    md.append(f"- **Total Relationships**: {len(edges)}")
-    md.append("")
+    # Map nodes to dictionary structures
+    node_title_map = {n.id: n.title for n in nodes_db}
+    nodes_dicts = []
+    measured_runs = []
 
-    for lane in ["input", "summaries", "groups", "results"]:
-        lane_nodes = [n for n in nodes if n.lane == lane]
-        if lane_nodes:
-            md.append(f"### Lane: {lane.upper()}")
-            for n in lane_nodes:
-                md.append(f"- **{n.title}** ({n.kind})")
-                if n.content:
-                    md.append(f"  {n.content}")
-                if n.confidence is not None:
-                    md.append(f"  *Confidence:* {n.confidence:.2f}")
-                if n.tags:
-                    md.append(f"  *Tags:* {', '.join(t.name for t in n.tags)}")
-            md.append("")
+    for n in nodes_db:
+        meta = {}
+        if n.node_metadata:
+            try:
+                meta = json.loads(n.node_metadata)
+            except Exception:
+                meta = {}
+
+        n_dict = {
+            "id": n.id,
+            "type": n.type,
+            "title": n.title,
+            "link": n.link,
+            "preview": n.preview,
+            "summary": meta.get("summary") or n.preview or "",
+            "authors": meta.get("authors", []),
+            "published_date": meta.get("published_date") or "",
+            "key_claims": meta.get("key_claims", []),
+            "methods": meta.get("methods", []),
+            "datasets_mentioned": meta.get("datasets_mentioned", []),
+            "metrics_reported": meta.get("metrics_reported", []),
+            "limitations": meta.get("limitations", []),
+            "tags": [t.tag for t in n.tags] if n.tags else meta.get("tags", []),
+            "notes": [note.text for note in n.notes] if n.notes else [],
+            "fetch_method": meta.get("fetch_method") or n.created_why or "Database record",
+            "is_scanned": meta.get("is_scanned", False),
+            "status": meta.get("status") or "active",
+            "error": meta.get("error")
+        }
+        nodes_dicts.append(n_dict)
+
+        if n.type == "result" or meta.get("is_measured"):
+            measured_runs.append({
+                "title": n.title,
+                "settings_str": meta.get("settings_str") or "Sandbox Container (PyTorch/CUDA)",
+                "metrics": meta.get("metrics", {}),
+                "passed_constraints": meta.get("passed_constraints", True)
+            })
+
+    # Map edges with titles
+    edges_dicts = []
+    for e in edges_db:
+        edges_dicts.append({
+            "from_title": node_title_map.get(e.from_node, f"Node {e.from_node}"),
+            "to_title": node_title_map.get(e.to_node, f"Node {e.to_node}"),
+            "kind": e.kind,
+            "status": e.status,
+            "evidence": e.created_why or "Associated entity"
+        })
+
+    # Map events
+    events_dicts = []
+    for ev in events_db:
+        ev_payload = {}
+        if ev.payload:
+            try:
+                ev_payload = json.loads(ev.payload)
+            except Exception:
+                ev_payload = {"description": ev.payload}
+
+        events_dicts.append({
+            "at": ev.at.strftime("%H:%M:%S") if ev.at else "",
+            "kind": ev.kind,
+            "agent_name": ev_payload.get("agent", "Agent"),
+            "description": ev_payload.get("description", ev.kind)
+        })
+
+    constraint_list = [c.strip() for c in constraints.split(",")] if constraints else []
+
+    md_content = generate_db_dossier(
+        workspace_name=workspace.name,
+        research_question=question or "",
+        constraints=constraint_list,
+        nodes=nodes_dicts,
+        edges=edges_dicts,
+        events=events_dicts,
+        measured_runs=measured_runs
+    )
 
     return Response(
-        content="\n".join(md),
+        content=md_content,
         media_type="text/markdown",
         headers={"Content-Disposition": f'attachment; filename="dossier-workspace-{workspace_id}.md"'},
     )

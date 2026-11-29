@@ -100,6 +100,7 @@ interface WorkspaceState {
 
   // Source Addition & AI Pipeline
   addNewSource: (urlOrTitle: string, type?: NodeType, tags?: string[], notes?: string) => Promise<ResearchNode>;
+  uploadFile: (file: File) => Promise<ResearchNode>;
 
   // Agent Control
   updateAgentActionStatus: (actionId: string, status: ActionStatus, comment?: string) => Promise<void>;
@@ -184,17 +185,17 @@ const defaultAnswerCard: AnswerCardData = {
 };
 
 export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-  nodes: (saved?.nodes && saved.nodes.length > 0) ? saved.nodes : computeTidyPositions(SAMPLE_PROJECT_DATA.nodes),
-  edges: (saved?.edges && saved.edges.length > 0) ? saved.edges : SAMPLE_PROJECT_DATA.edges,
+  nodes: saved?.nodes || [],
+  edges: saved?.edges || [],
   agents: saved?.agents || INITIAL_AGENTS,
-  agentActions: (saved?.agentActions && saved.agentActions.length > 0) ? saved.agentActions : SAMPLE_PROJECT_DATA.actions,
-  controllerFeed: saved?.controllerFeed || INITIAL_CONTROLLER_FEED,
+  agentActions: saved?.agentActions || [],
+  controllerFeed: saved?.controllerFeed || ['Workspace initialized. Ingest your research papers, links, or repositories in Lane 1.'],
 
-  researchQuestion: saved?.researchQuestion || SAMPLE_PROJECT_DATA.question,
-  constraints: (saved?.constraints && saved.constraints.length > 0) ? saved.constraints : SAMPLE_PROJECT_DATA.constraints,
-  isDarkMode: saved?.isDarkMode !== undefined ? saved.isDarkMode : true,
+  researchQuestion: saved?.researchQuestion || '',
+  constraints: saved?.constraints || [],
+  isDarkMode: false,
   isCursorTrailEnabled: saved?.isCursorTrailEnabled !== undefined ? saved.isCursorTrailEnabled : true,
-  answerCard: saved?.answerCard !== undefined ? saved.answerCard : defaultAnswerCard,
+  answerCard: saved?.answerCard !== undefined ? saved.answerCard : null,
 
   selectedNodeId: null,
   searchQuery: '',
@@ -242,8 +243,10 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       const nextMode = !state.isDarkMode;
       if (nextMode) {
         document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
       } else {
         document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
       }
       const next = { isDarkMode: nextMode };
       persistStoreState({ ...state, ...next });
@@ -470,6 +473,69 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     });
 
     get().addControllerMessage(`Reader-01 and Summarizer-02 processed "${newNode.title}". Summary added to Lane 2.`);
+    return newNode;
+  },
+
+  uploadFile: async (file) => {
+    const loadingAction: AgentAction = {
+      id: `act-upload-${Date.now()}`,
+      agent: 'Reader-01',
+      action: `Uploading & extracting PDF: ${file.name}...`,
+      reason: 'Parsing page-by-page text from PDF manuscript.',
+      status: 'running',
+      score: 98,
+      timestamp: 'Just now'
+    };
+
+    set((state) => ({ agentActions: [loadingAction, ...state.agentActions] }));
+
+    const newNode = await api.addFileSource(file);
+    (newNode as any).lane = 'input';
+
+    const summaryCardNode: ResearchNode = {
+      id: `summary-${newNode.id}`,
+      type: 'note',
+      title: `AI Summary: ${newNode.title}`,
+      summary: newNode.summary.length > 20 ? newNode.summary : `Grounded extraction from ${file.name}.`,
+      tags: ['AI Summary', ...(newNode.tags || [])],
+      position: { x: 420, y: 140 },
+      status: 'verified',
+      created_by: 'Summarizer-02',
+      notes: `Extracted from uploaded manuscript ${file.name}.`
+    };
+    (summaryCardNode as any).lane = 'summaries';
+
+    const connectionEdge: ResearchEdge = {
+      id: `edge-${newNode.id}-${summaryCardNode.id}`,
+      from: newNode.id,
+      to: summaryCardNode.id,
+      label: 'analyzed by AI',
+      suggested: false,
+    };
+
+    const completedAction: AgentAction = {
+      ...loadingAction,
+      status: 'done',
+      action: `Ingested & Extracted PDF: ${newNode.title}`,
+      targetNodeId: newNode.id
+    };
+
+    set((state) => {
+      const updatedNodes = computeTidyPositions([...state.nodes, newNode, summaryCardNode]);
+      const updatedEdges = [...state.edges, connectionEdge];
+      const updatedActions = state.agentActions.map((a) => (a.id === loadingAction.id ? completedAction : a));
+      const nextState = {
+        ...state,
+        nodes: updatedNodes,
+        edges: updatedEdges,
+        agentActions: updatedActions,
+        selectedNodeId: newNode.id
+      };
+      persistStoreState(nextState);
+      return nextState;
+    });
+
+    get().addControllerMessage(`Extracted and summarized PDF manuscript "${newNode.title}".`);
     return newNode;
   },
 

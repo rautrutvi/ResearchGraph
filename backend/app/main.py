@@ -10,6 +10,7 @@ from app.routers import (
     edges,
     events,
     groups,
+    ingest,
     memory,
     nodes,
     notes,
@@ -59,6 +60,7 @@ def create_app() -> FastAPI:
     app.include_router(agents.router, prefix=api_prefix)
     app.include_router(memory.router, prefix=api_prefix)
     app.include_router(events.router, prefix=api_prefix)
+    app.include_router(ingest.router, prefix=api_prefix)
 
     return app
 
