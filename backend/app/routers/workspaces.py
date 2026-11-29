@@ -1,0 +1,83 @@
+from fastapi import APIRouter, Depends, Response, status
+from sqlalchemy.orm import Session, selectinload
+
+from app.database import get_db
+from app.models import Edge, Node, ResearchGroup, Workspace
+from app.schemas import (
+    WorkspaceCreate,
+    WorkspaceGraphOut,
+    WorkspaceOut,
+    WorkspaceUpdate,
+)
+from app.services.common import get_or_404
+
+router = APIRouter(prefix="/workspaces", tags=["Workspaces"])
+
+
+@router.get("", response_model=list[WorkspaceOut])
+def list_workspaces(db: Session = Depends(get_db)):
+    return db.query(Workspace).order_by(Workspace.id).all()
+
+
+@router.post("", response_model=WorkspaceOut, status_code=status.HTTP_201_CREATED)
+def create_workspace(payload: WorkspaceCreate, db: Session = Depends(get_db)):
+    workspace = Workspace(name=payload.name)
+    db.add(workspace)
+    db.commit()
+    db.refresh(workspace)
+    return workspace
+
+
+@router.get("/{workspace_id}", response_model=WorkspaceOut)
+def get_workspace(workspace_id: int, db: Session = Depends(get_db)):
+    return get_or_404(db, Workspace, workspace_id, "Workspace")
+
+
+@router.patch("/{workspace_id}", response_model=WorkspaceOut)
+def update_workspace(
+    workspace_id: int, payload: WorkspaceUpdate, db: Session = Depends(get_db)
+):
+    workspace = get_or_404(db, Workspace, workspace_id, "Workspace")
+    workspace.name = payload.name
+    db.commit()
+    db.refresh(workspace)
+    return workspace
+
+
+@router.delete("/{workspace_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_workspace(workspace_id: int, db: Session = Depends(get_db)):
+    workspace = get_or_404(db, Workspace, workspace_id, "Workspace")
+    db.delete(workspace)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get("/{workspace_id}/graph", response_model=WorkspaceGraphOut)
+def get_workspace_graph(workspace_id: int, db: Session = Depends(get_db)):
+    """Return workspace metadata along with all groups, nodes (with tags/notes), and edges."""
+    workspace = get_or_404(db, Workspace, workspace_id, "Workspace")
+    groups = (
+        db.query(ResearchGroup)
+        .filter(ResearchGroup.workspace_id == workspace_id)
+        .order_by(ResearchGroup.id)
+        .all()
+    )
+    nodes = (
+        db.query(Node)
+        .options(selectinload(Node.tags), selectinload(Node.notes))
+        .filter(Node.workspace_id == workspace_id)
+        .order_by(Node.id)
+        .all()
+    )
+    edges = (
+        db.query(Edge)
+        .filter(Edge.workspace_id == workspace_id)
+        .order_by(Edge.id)
+        .all()
+    )
+    return WorkspaceGraphOut(
+        workspace=workspace,
+        groups=groups,
+        nodes=nodes,
+        edges=edges,
+    )
