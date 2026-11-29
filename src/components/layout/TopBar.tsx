@@ -56,6 +56,7 @@ export const TopBar: React.FC = () => {
   };
 
   const screenTabs = [
+    { key: 'landing', label: 'Home' },
     { key: 'workspace', label: 'Lanes' },
     { key: 'experiment', label: 'Reproduce' },
     { key: 'memory', label: 'Memory' },
@@ -75,8 +76,9 @@ export const TopBar: React.FC = () => {
         {/* Left: Logo & Project Name */}
         <div className="flex items-center gap-3 shrink-0 w-full lg:w-auto justify-between lg:justify-start">
           <div
-            onClick={() => setActiveScreen('workspace')}
+            onClick={() => setActiveScreen('landing')}
             className="flex items-center gap-2 cursor-pointer group"
+            title="Go to Home / Overview page"
           >
             <div
               className="w-8 h-8 rounded-[8px] flex items-center justify-center shadow-sm"
