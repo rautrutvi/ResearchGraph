@@ -63,8 +63,8 @@ export const TopBar: React.FC = () => {
     <header
       className="px-5 py-2.5 z-20 select-none shadow-sm"
       style={{
-        backgroundColor: '#FFFFFF',
-        borderBottom: '1px solid #E2E8F0',
+        backgroundColor: '#0F1420',
+        borderBottom: '1px solid #1A2338',
       }}
     >
       <div className="flex flex-col lg:flex-row items-center justify-between gap-3">
@@ -81,14 +81,14 @@ export const TopBar: React.FC = () => {
               <Network className="w-4 h-4 text-[#14161B]" strokeWidth={2} />
             </div>
             <div>
-              <h1 className="text-sm font-bold tracking-tight flex items-center gap-2 text-[#0F172A]">
+              <h1 className="text-sm font-bold tracking-tight flex items-center gap-2 text-white">
                 <span>ResearchGraph</span>
                 <span
                   className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-[4px] font-bold"
                   style={{
-                    backgroundColor: '#F1F5F9',
-                    color: '#475569',
-                    border: '1px solid #E2E8F0',
+                    backgroundColor: '#1A2338',
+                    color: '#94A3B8',
+                    border: '1px solid #28354D',
                   }}
                 >
                   Pipeline
@@ -100,7 +100,7 @@ export const TopBar: React.FC = () => {
           {/* Screen Switcher */}
           <nav
             className="hidden sm:flex items-center p-0.5 rounded-[8px] text-xs"
-            style={{ backgroundColor: '#F1F5F9', border: '1px solid #E2E8F0' }}
+            style={{ backgroundColor: '#161D2B', border: '1px solid #232E44' }}
           >
             {screenTabs.map((tab) => (
               <button
@@ -108,9 +108,8 @@ export const TopBar: React.FC = () => {
                 onClick={() => setActiveScreen(tab.key as any)}
                 className="px-3 py-1 rounded-[6px] text-xs font-bold transition-colors cursor-pointer"
                 style={{
-                  backgroundColor: activeScreen === tab.key ? '#FFFFFF' : 'transparent',
-                  color: activeScreen === tab.key ? '#0F172A' : '#64748B',
-                  boxShadow: activeScreen === tab.key ? '0 1px 2px rgba(0,0,0,0.05)' : 'none',
+                  backgroundColor: activeScreen === tab.key ? '#232E44' : 'transparent',
+                  color: activeScreen === tab.key ? '#FFFFFF' : '#94A3B8',
                 }}
               >
                 {tab.label}
@@ -121,7 +120,7 @@ export const TopBar: React.FC = () => {
           {/* Mobile Side Panel button */}
           <button
             onClick={toggleSidePanel}
-            className="lg:hidden p-1.5 rounded-[8px] text-[#0F172A] hover:bg-[#F1F5F9]"
+            className="lg:hidden p-1.5 rounded-[8px] text-white hover:bg-[#161D2B]"
           >
             <Bot className="w-4 h-4" strokeWidth={2} />
           </button>
@@ -137,12 +136,12 @@ export const TopBar: React.FC = () => {
               placeholder="What do you want to find out? (e.g. Which vision model is fastest on mobile?)"
               className="w-full rounded-[8px] px-3.5 py-1.5 text-xs font-medium focus:outline-none transition-all text-center"
               style={{
-                backgroundColor: '#F8FAFC',
-                border: '1px solid #CBD5E1',
-                color: '#0F172A',
+                backgroundColor: '#161D2B',
+                border: '1px solid #28354D',
+                color: '#F1F5F9',
               }}
               onFocus={(e) => { e.target.style.border = '2px solid #F2A93B'; }}
-              onBlur={(e) => { e.target.style.border = '1px solid #CBD5E1'; }}
+              onBlur={(e) => { e.target.style.border = '1px solid #28354D'; }}
             />
           </div>
 
@@ -153,16 +152,16 @@ export const TopBar: React.FC = () => {
                 key={idx}
                 className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium"
                 style={{
-                  backgroundColor: '#F1F5F9',
-                  color: '#334155',
-                  border: '1px solid #CBD5E1',
+                  backgroundColor: '#1A2338',
+                  color: '#CBD5E1',
+                  border: '1px solid #28354D',
                 }}
               >
                 <span>{c}</span>
                 <button
                   type="button"
                   onClick={() => removeConstraint(idx)}
-                  className="text-[#94A3B8] hover:text-[#EF4444]"
+                  className="text-[#64748B] hover:text-[#EF4444]"
                 >
                   <X className="w-2.5 h-2.5" strokeWidth={2} />
                 </button>
@@ -176,9 +175,9 @@ export const TopBar: React.FC = () => {
                   value={newConstraint}
                   onChange={(e) => setNewConstraint(e.target.value)}
                   placeholder="e.g. Accuracy > 90%"
-                  className="rounded-[6px] px-2 py-0.5 text-[10px] font-mono text-[#0F172A] focus:outline-none"
+                  className="rounded-[6px] px-2 py-0.5 text-[10px] font-mono text-white focus:outline-none"
                   style={{
-                    backgroundColor: '#FFFFFF',
+                    backgroundColor: '#161D2B',
                     border: '1px solid #F2A93B',
                   }}
                   autoFocus
@@ -193,7 +192,7 @@ export const TopBar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowConstraintInput(false)}
-                  className="p-0.5 text-[#94A3B8] hover:text-[#0F172A]"
+                  className="p-0.5 text-[#64748B] hover:text-white"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -202,10 +201,10 @@ export const TopBar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowConstraintInput(true)}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono transition-all cursor-pointer text-[#64748B] hover:text-[#0F172A]"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono transition-all cursor-pointer text-[#94A3B8] hover:text-white"
                 style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px dashed #CBD5E1',
+                  backgroundColor: '#161D2B',
+                  border: '1px dashed #3B4A66',
                 }}
               >
                 <Plus className="w-2.5 h-2.5" strokeWidth={2} />
@@ -220,11 +219,11 @@ export const TopBar: React.FC = () => {
           {/* Tidy Up */}
           <button
             onClick={tidyUp}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-[#F8FAFC]"
+            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-[#1F293D]"
             style={{
-              backgroundColor: '#FFFFFF',
-              color: '#334155',
-              border: '1px solid #CBD5E1',
+              backgroundColor: '#161D2B',
+              color: '#CBD5E1',
+              border: '1px solid #28354D',
             }}
             title="Auto-align cards"
           >
@@ -237,14 +236,14 @@ export const TopBar: React.FC = () => {
             onClick={handleTogglePauseAll}
             className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer"
             style={{
-              backgroundColor: allPaused ? '#FEF3C7' : '#FFFFFF',
-              color: allPaused ? '#B45309' : '#334155',
-              border: allPaused ? '1px solid #F2A93B' : '1px solid #CBD5E1',
+              backgroundColor: allPaused ? '#3B2914' : '#161D2B',
+              color: allPaused ? '#F2A93B' : '#CBD5E1',
+              border: allPaused ? '1px solid #F2A93B' : '1px solid #28354D',
             }}
             title="Pause or resume all agents"
           >
             {allPaused
-              ? <Play className="w-3.5 h-3.5 text-[#B45309]" strokeWidth={1.75} />
+              ? <Play className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} />
               : <Pause className="w-3.5 h-3.5" strokeWidth={1.75} />
             }
             <span className="hidden sm:inline">{allPaused ? 'Resume All' : 'Pause All'}</span>
@@ -264,11 +263,11 @@ export const TopBar: React.FC = () => {
           {/* Load Sample Project */}
           <button
             onClick={loadSampleProject}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-[#F8FAFC]"
+            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-[#1F293D]"
             style={{
-              backgroundColor: '#FFFFFF',
-              color: '#334155',
-              border: '1px solid #CBD5E1',
+              backgroundColor: '#161D2B',
+              color: '#CBD5E1',
+              border: '1px solid #28354D',
             }}
             title="Load sample project"
           >
@@ -280,8 +279,8 @@ export const TopBar: React.FC = () => {
           {nodes.length > 0 && (
             <button
               onClick={clearWorkspace}
-              className="h-8 w-8 rounded-[8px] flex items-center justify-center hover:bg-[#F8FAFC]"
-              style={{ backgroundColor: '#FFFFFF', color: '#64748B', border: '1px solid #CBD5E1' }}
+              className="h-8 w-8 rounded-[8px] flex items-center justify-center hover:bg-[#1F293D]"
+              style={{ backgroundColor: '#161D2B', color: '#94A3B8', border: '1px solid #28354D' }}
               title="Clear workspace"
             >
               <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -291,7 +290,7 @@ export const TopBar: React.FC = () => {
           {/* Light / Dark */}
           <button
             onClick={toggleDarkMode}
-            className="h-8 w-8 rounded-[8px] flex items-center justify-center text-[#64748B] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC]"
+            className="h-8 w-8 rounded-[8px] flex items-center justify-center text-[#94A3B8] border border-[#28354D] bg-[#161D2B] hover:bg-[#1F293D]"
             title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {isDarkMode ? <Sun className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5" strokeWidth={1.75} />}
@@ -302,9 +301,9 @@ export const TopBar: React.FC = () => {
             onClick={toggleSidePanel}
             className="h-8 w-8 rounded-[8px] flex items-center justify-center"
             style={{
-              backgroundColor: isSidePanelOpen ? '#FEF3C7' : '#FFFFFF',
-              border: isSidePanelOpen ? '1px solid #F2A93B' : '1px solid #CBD5E1',
-              color: isSidePanelOpen ? '#B45309' : '#334155',
+              backgroundColor: isSidePanelOpen ? '#3B2914' : '#161D2B',
+              border: isSidePanelOpen ? '1px solid #F2A93B' : '1px solid #28354D',
+              color: isSidePanelOpen ? '#F2A93B' : '#CBD5E1',
             }}
             title="Toggle Agent & Timeline Panel"
           >

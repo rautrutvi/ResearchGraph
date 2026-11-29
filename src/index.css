@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --bg: #F1F5F9;
+  --bg: #0B0E17;
 
   /* INPUT lane (blue) - Bright Solid Lane with Light Solid Cards */
   --blue-lane: #2563EB;
@@ -43,15 +43,15 @@
   --success: #22C55E;
   --danger: #EF4444;
 
-  /* Neutrals for TopBar, Canvas & Panels */
-  --surface: #FFFFFF;
-  --surface-2: #F8FAFC;
-  --surface-3: #F1F5F9;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --text: #0F172A;
-  --text-muted: #64748B;
-  --text-faint: #94A3B8;
+  /* Neutrals for Dark Theme TopBar, Canvas & Panels */
+  --surface: #0F1420;
+  --surface-2: #161D2B;
+  --surface-3: #1F293D;
+  --border: #1A2338;
+  --border-strong: #28354D;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-faint: #64748B;
 }
 
 @layer base {
@@ -63,10 +63,10 @@
   }
 }
 
-/* Page canvas background */
+/* Page canvas background - Deep modern midnight canvas */
 .bg-canvas-dots {
-  background-color: #F1F5F9;
-  background-image: radial-gradient(#CBD5E1 1.25px, transparent 1.25px);
+  background-color: #0B0E17;
+  background-image: radial-gradient(#1A2338 1.25px, transparent 1.25px);
   background-size: 20px 20px;
 }
 

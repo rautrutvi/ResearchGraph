@@ -39,7 +39,7 @@ export const WorkspacePage: React.FC = () => {
   const resultNodes = nodes.filter((n) => getNodeLane(n) === 'results');
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#F1F5F9] text-[#0F172A]">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#0B0E17] text-[#F1F5F9]">
       <TopBar />
 
       <div className="flex-1 flex overflow-hidden relative">
