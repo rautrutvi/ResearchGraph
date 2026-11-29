@@ -190,7 +190,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
 
   researchQuestion: saved?.researchQuestion || SAMPLE_PROJECT_DATA.question,
   constraints: (saved?.constraints && saved.constraints.length > 0) ? saved.constraints : SAMPLE_PROJECT_DATA.constraints,
-  isDarkMode: saved?.isDarkMode || false,
+  isDarkMode: saved?.isDarkMode !== undefined ? saved.isDarkMode : true,
   answerCard: saved?.answerCard !== undefined ? saved.answerCard : defaultAnswerCard,
 
   selectedNodeId: null,

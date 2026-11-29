@@ -64,11 +64,20 @@
 }
 
 /* Page canvas background - Technical blueprint graph grid */
-.bg-canvas-grid {
+.bg-canvas-grid,
+.bg-canvas-grid-dark {
   background-color: #0B0E17;
   background-image: 
     linear-gradient(to right, #161D2C 1px, transparent 1px),
     linear-gradient(to bottom, #161D2C 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-canvas-grid-light {
+  background-color: #F1F5F9;
+  background-image: 
+    linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+    linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

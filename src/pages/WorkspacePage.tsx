@@ -11,6 +11,7 @@ import { ResultCard } from '../components/lanes/ResultCard';
 import { EmptyState } from '../components/lanes/EmptyState';
 import { ConnectorOverlay } from '../components/lanes/ConnectorOverlay';
 import { ExportModal } from './ExportModal';
+import { CursorShowcase } from '../components/common/CursorShowcase';
 import {
   UploadCloud,
   Bot,
@@ -30,6 +31,7 @@ export const WorkspacePage: React.FC = () => {
     isOrganizing,
     isExperimentRunning,
     isWhatIfRunning,
+    isDarkMode,
     answerCard
   } = useWorkspaceStore();
 
@@ -45,14 +47,18 @@ export const WorkspacePage: React.FC = () => {
   return (
     <div
       data-running={isBusy ? 'true' : undefined}
-      className={`flex flex-col h-screen w-screen overflow-hidden bg-[#0B0E17] text-[#F1F5F9] ${isBusy ? 'is-running' : ''}`}
+      className={`flex flex-col h-screen w-screen overflow-hidden ${
+        isDarkMode ? 'bg-[#0B0E17] text-[#F1F5F9]' : 'bg-[#F1F5F9] text-[#0F172A]'
+      } ${isBusy ? 'is-running' : ''}`}
     >
       <TopBar />
 
       <div className="flex-1 flex overflow-hidden relative">
         <main
           ref={pipelineContainerRef}
-          className="flex-1 overflow-x-auto overflow-y-hidden p-4 relative select-none bg-canvas-grid"
+          className={`flex-1 overflow-x-auto overflow-y-hidden p-4 relative select-none ${
+            isDarkMode ? 'bg-canvas-grid-dark' : 'bg-canvas-grid-light'
+          }`}
         >
           <ConnectorOverlay containerRef={pipelineContainerRef} />
 
@@ -224,6 +230,8 @@ export const WorkspacePage: React.FC = () => {
 
         <SidePanel />
       </div>
+
+      <CursorShowcase />
 
       {showExportModal && <ExportModal onClose={() => setShowExportModal(false)} />}
     </div>

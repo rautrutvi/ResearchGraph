@@ -1,74 +1,93 @@
 /* ==========================================================================
-   ResearchGraph Custom Research-Themed Cursors
-   Amber #F2A93B fill with 1.5px #14161B dark outline.
+   ResearchGraph Custom Illustrated Research-Themed Cursors
+   Flat vector SVG, 32x32px, transparent background.
+   Amber #F2A93B main fill, White #FFFFFF highlights, 1.5px #14161B outline.
    Pure CSS inline data-URIs, zero JavaScript, zero lag.
    ========================================================================== */
 
 :root {
-  /* Default Arrow: Hotspot (2, 2) at arrow tip */
-  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L3 22 L8 17 L13 25 L16 23 L11 15 L18 15 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, auto;
+  /* 1. DEFAULT: Connected Nodes (Arrow with 3 trailing nodes & graph edges) - Hotspot (2, 2) at arrow tip */
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cline x1='12' y1='14' x2='18' y2='17' stroke='%2314161B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='18' y1='17' x2='26' y2='10' stroke='%2314161B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='18' y1='17' x2='25' y2='25' stroke='%2314161B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='17' r='3.5' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='17' cy='16' r='1' fill='%23FFFFFF'/%3E%3Ccircle cx='26' cy='10' r='3' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='25' cy='9' r='0.8' fill='%23FFFFFF'/%3E%3Ccircle cx='25' cy='25' r='3' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='24' r='0.8' fill='%23FFFFFF'/%3E%3Cpath d='M2 2 L2 20 L7 15 L11 23 L14 21 L10 14 L17 14 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='3,3 3,17 6,14 7,4' fill='%23FFFFFF' opacity='0.45'/%3E%3C/svg%3E") 2 2, auto;
 
-  /* Pointing Hand: Hotspot (8, 2) at finger tip */
-  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M8 2 C7 2 6 3 6 4.5 L6 13 C5.2 13 4 14 4 15.5 C4 17.5 5.5 18.5 7 19 L7 20 C7 23.5 9 26 13 26 C17 26 19 23.5 19.5 21 L20.5 15.5 C20.8 14.5 20 13.5 19 13 C18 12.5 17 13 16.5 13.5 L16.5 11 C16.5 9.5 15 9.5 14.5 11 L14.5 10 C14.5 8.5 13 8.5 12.5 10 L12.5 4.5 C12.5 3 11.5 2 10 2 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 8 2, pointer;
+  /* 2. MAGNIFY: Magnifying Glass - Hotspot (12, 12) at center of lens */
+  --cursor-magnify: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cline x1='18' y1='18' x2='28' y2='28' stroke='%2314161B' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='18' x2='28' y2='28' stroke='%23F2A93B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='5' fill='none' stroke='%2314161B' stroke-width='1' stroke-dasharray='2 2'/%3E%3Cpath d='M7 9 A6 6 0 0 1 15 7' fill='none' stroke='%23FFFFFF' stroke-width='1.75' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%2314161B'/%3E%3C/svg%3E") 12 12, zoom-in;
 
-  /* Open Hand (Grab): Hotspot (14, 14) at palm center */
-  --cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M10 5 C9 5 8 6 8 7.5 L8 13 C7.5 12 6 12 5.5 13 C5 14 5.5 15.5 6.5 16.5 L10 20 C11 23 13 25 16 25 C20 25 22 22 22 18 L22 12 C22 11 21 10 20 10 C19.5 10 19 10.5 18.5 11 C18.5 10 17.5 9 16.5 9 C16 9 15.5 9.3 15 9.8 C15 8.5 14 7.5 13 7.5 C12.5 7.5 12 7.8 11.5 8.2 L11.5 7.5 C11.5 6 10.8 5 10 5 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, grab;
+  /* 3. ATOM: Lab Atom (Nucleus + Crossing Orbits) - Hotspot (16, 16) at center */
+  --cursor-atom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='13.5' ry='5' transform='rotate(45 16 16)' fill='none' stroke='%2314161B' stroke-width='1.75'/%3E%3Cellipse cx='16' cy='16' rx='13.5' ry='5' transform='rotate(-45 16 16)' fill='none' stroke='%2314161B' stroke-width='1.75'/%3E%3Ccircle cx='24.5' cy='7.5' r='2.25' fill='%23FFFFFF' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='7.5' cy='7.5' r='2.25' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='24.5' cy='24.5' r='2.25' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='14.5' cy='14.5' r='1.25' fill='%23FFFFFF'/%3E%3C/svg%3E") 16 16, pointer;
 
-  /* Closed Hand (Grabbing): Hotspot (14, 14) at fist center */
-  --cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M8 12 C7 12 6 13 6 14.5 C6 16.5 7.5 18.5 9.5 20.5 C11 22 13 24 16 24 C19.5 24 21.5 22 21.5 18.5 L21.5 15 C21.5 13.5 20 13 19 13.8 C18.5 12.8 17.5 12 16.5 12 C16 12 15.2 12.3 14.8 12.8 C14.5 12 13.5 11.5 12.5 11.5 C11.8 11.5 11 12 10.5 12.5 L10.5 12 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, grabbing;
+  /* 4. POINTING HAND: Pointing Hand with white highlight - Hotspot (9, 2) at fingertip */
+  --cursor-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M9 2 C7.8 2 6.8 3 6.8 4.5 L6.8 14 C5.8 14 4.5 15 4.5 16.8 C4.5 19 6.2 20.2 7.8 20.8 L7.8 22 C7.8 26 10 29 14.5 29 C19 29 21.5 26 22 23 L23 17 C23.5 15.8 22.5 14.5 21.2 14 C20.2 13.5 19 14 18.5 14.8 L18.5 12 C18.5 10.5 17 10.5 16.2 12 L16.2 11 C16.2 9.5 14.8 9.5 14 11 L14 4.5 C14 3 13 2 11.8 2 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M8 4 C8 3.5 8.5 3 9 3 C9.5 3 10 3.5 10 4 L10 6 L8 6 Z' fill='%23FFFFFF' opacity='0.85'/%3E%3C/svg%3E") 9 2, pointer;
 
-  /* Drop Zone: Paper with Plus badge: Hotspot (10, 10) */
-  --cursor-drop-zone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 3 L14 3 L19 8 L19 22 C19 23.5 17.5 25 16 25 L5 25 C3.5 25 2 23.5 2 22 L2 6 C2 4.5 3.5 3 5 3 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M14 3 L14 8 L19 8' fill='none' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='18.5' cy='18.5' r='6.5' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Cpath d='M18.5 15 L18.5 22 M15 18.5 L22 18.5' fill='none' stroke='%2314161B' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") 10 10, copy;
+  /* 5. OPEN HAND (Grab) - Hotspot (16, 16) at palm center */
+  --cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M11 5 C10 5 9 6 9 7.5 L9 14 C8.5 13 7 13 6.2 14 C5.5 15 6 16.8 7.2 18 L11 22 C12 25.5 14.5 28 18 28 C22.5 28 25 24.5 25 20 L25 13.5 C25 12.2 23.8 11.2 22.5 11.2 C22 11.2 21.2 11.8 20.8 12.2 C20.8 11 19.8 10 18.5 10 C18 10 17.2 10.5 16.8 11 C16.8 9.5 15.8 8.5 14.5 8.5 C14 8.5 13.2 9 12.8 9.5 L12.8 7.5 C12.8 6 12 5 11 5 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M10.5 6 C10.5 5.5 10.8 5.2 11 5.2 C11.2 5.2 11.5 5.5 11.5 6 L11.5 8 L10.5 8 Z' fill='%23FFFFFF' opacity='0.85'/%3E%3C/svg%3E") 16 16, grab;
 
-  /* Magnifying Glass: Hotspot (10, 10) at center of circular lens */
-  --cursor-magnifier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='10.5' cy='10.5' r='7' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Cpath d='M15.5 15.5 L24 24' fill='none' stroke='%2314161B' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M7.5 7.5 A4 4 0 0 1 13.5 7.5' fill='none' stroke='%2314161B' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E") 10 10, zoom-in;
+  /* 5b. CLOSED HAND (Grabbing) - Hotspot (16, 16) at fist center */
+  --cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M9 13 C8 13 7 14 7 15.5 C7 17.8 8.5 20.2 10.8 22.5 C12.5 24.2 14.8 26.5 18 26.5 C22 26.5 24.5 24 24.5 20 L24.5 16.5 C24.5 14.8 23 14 21.8 15 C21.2 13.8 20 13 18.8 13 C18.2 13 17.5 13.5 17 14 C16.5 13 15.5 12.5 14.2 12.5 C13.5 12.5 12.5 13 12 13.8 L12 13 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cline x1='12' y1='18' x2='17' y2='18' stroke='%2314161B' stroke-width='1.5'/%3E%3Cline x1='17' y1='19' x2='22' y2='19' stroke='%2314161B' stroke-width='1.5'/%3E%3C/svg%3E") 16 16, grabbing;
 
-  /* Highlighter Pen: Hotspot (2, 25) at chisel nib tip */
-  --cursor-highlighter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M22 3 L25 6 C26 7 26 8.5 25 9.5 L12 22.5 L6 23 L6.5 17 L19.5 4 C20.5 3 21 3 22 3 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M6 23 L2 26 L3.5 21 Z' fill='%2314161B' stroke='%2314161B' stroke-width='1' stroke-linejoin='round'/%3E%3Cline x1='16' y1='6.5' x2='21.5' y2='12' stroke='%2314161B' stroke-width='1.25'/%3E%3C/svg%3E") 2 25, text;
+  /* 6. DROP ZONE: Paper with Plus - Hotspot (12, 12) */
+  --cursor-drop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L16 3 L22 9 L22 25 C22 26.8 20.5 28 18.8 28 L5 28 C3.5 28 2 26.8 2 25 L2 6 C2 4.5 3.5 3 5 3 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 3 L16 9 L22 9' fill='%23FFFFFF' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cline x1='6' y1='13' x2='14' y2='13' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='6' y1='17' x2='12' y2='17' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='21' r='7.5' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Cpath d='M21 17 L21 25 M17 21 L25 21' fill='none' stroke='%2314161B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20' r='1' fill='%23FFFFFF'/%3E%3C/svg%3E") 12 12, copy;
 
-  /* Lab Flask: Hotspot (14, 4) at top rim of flask */
-  --cursor-flask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M11 2 L17 2 M12 2 L12 8 L4 22 C3 23.5 4 25.5 6 25.5 L22 25.5 C24 25.5 25 23.5 24 22 L16 8 L16 2' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M7 18 Q14 15 21 18' fill='none' stroke='%2314161B' stroke-width='1.25'/%3E%3Ccircle cx='11' cy='21' r='1' fill='%2314161B'/%3E%3Ccircle cx='16' cy='20' r='1.5' fill='%2314161B'/%3E%3C/svg%3E") 14 4, pointer;
+  /* 7. TRASH CAN: Delete / Remove - Hotspot (16, 6) */
+  --cursor-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 9 L28 9 M11 9 L11 5.5 C11 4.5 12 3.5 13.5 3.5 L18.5 3.5 C20 3.5 21 4.5 21 5.5 L21 9' fill='none' stroke='%2314161B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M7 9 L9.5 27 C9.8 28.2 11 29 12.2 29 L19.8 29 C21 29 22.2 28.2 22.5 27 L25 9 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cline x1='12' y1='14' x2='12.5' y2='24' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='14' x2='16' y2='24' stroke='%23FFFFFF' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='20' y1='14' x2='19.5' y2='24' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 16 6, pointer;
 
-  /* Chain Link: Hotspot (14, 14) at link intersection */
-  --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect x='8' y='4' width='12' height='7' rx='3.5' transform='rotate(45 14 7.5)' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Crect x='8' y='17' width='12' height='7' rx='3.5' transform='rotate(45 14 20.5)' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Cline x1='10' y1='18' x2='18' y2='10' stroke='%2314161B' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='10' y1='18' x2='18' y2='10' stroke='%23F2A93B' stroke-width='1.25' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, pointer;
-
-  /* Target / Crosshair: Hotspot (14, 14) at center */
-  --cursor-target: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='5' fill='none' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='14' r='1.5' fill='%2314161B'/%3E%3Cline x1='14' y1='1' x2='14' y2='6' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='14' y1='22' x2='14' y2='27' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='1' y1='14' x2='6' y2='14' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='22' y1='14' x2='27' y2='14' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, default;
-
-  /* Trash Can: Hotspot (14, 6) at handle/lid */
-  --cursor-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 8 L24 8 M10 8 L10 5 C10 4 11 3 12 3 L16 3 C17 3 18 4 18 5 L18 8' fill='none' stroke='%2314161B' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6 8 L8 24 C8.2 25 9 26 10 26 L18 26 C19 26 19.8 25 20 24 L22 8 Z' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cline x1='11' y1='12' x2='11' y2='21' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='14' y1='12' x2='14' y2='21' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3Cline x1='17' y1='12' x2='17' y2='21' stroke='%2314161B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 14 6, pointer;
-
-  /* Disabled Circle with Slash: Hotspot (14, 14) */
-  --cursor-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.5'/%3E%3Cline x1='7' y1='7' x2='21' y2='21' stroke='%2314161B' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 14 14, not-allowed;
+  /* 8. DISABLED: Circle with slash - Hotspot (16, 16) */
+  --cursor-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F2A93B' stroke='%2314161B' stroke-width='1.75'/%3E%3Cline x1='8' y1='8' x2='24' y2='24' stroke='%2314161B' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M10 16 A6 6 0 0 1 16 10' fill='none' stroke='%23FFFFFF' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, not-allowed;
 }
 
 /* ==========================================================================
-   Cursor Application Rules
+   Cursor Selectors & Application
    ========================================================================== */
 
-/* 1. Default App Cursor */
+/* 1. Default cursor for the whole app */
 html,
 body,
 #root {
   cursor: var(--cursor-default);
 }
 
-/* 2. Buttons, tabs, chips, Accept/Reject, icon buttons: pointing hand */
+/* 2. Paper & source cards (non-draggable inspect areas) & search fields */
+.source-card-inspect,
+.source-card .inspectable,
+.search-field-wrapper,
+.cursor-magnify {
+  cursor: var(--cursor-magnify);
+}
+
+/* 3. Reproduce, Run and Sensitivity Test buttons: Atom */
+.btn-reproduce,
+.btn-run,
+.btn-sensitivity,
+button[data-action="reproduce"],
+button[data-action="run"],
+button[data-action="sensitivity"],
+button[title*="Reproduce"],
+button[title*="Run"],
+button[title*="Sensitivity"] {
+  cursor: var(--cursor-atom) !important;
+}
+
+/* 4. Buttons, tabs, chips, Accept/Reject, icon buttons: Pointing Hand */
 button:not(:disabled),
 [role="button"],
 a,
 select,
-.cursor-pointer {
-  cursor: var(--cursor-pointer);
+.cursor-pointer,
+.cursor-hand,
+.chip-clickable {
+  cursor: var(--cursor-hand);
 }
 
-/* 3. Canvas background and draggable cards: open hand (grab); dragging: closed hand */
+/* 5. Canvas background and draggable cards: Open Hand (grab); Dragging: Closed Hand (grabbing) */
 .bg-canvas-grid,
-main.bg-canvas-grid {
+main.bg-canvas-grid,
+.bg-canvas-grid-light,
+.bg-canvas-grid-dark {
   cursor: var(--cursor-grab);
 }
 .bg-canvas-grid:active,
-main.bg-canvas-grid:active {
+main.bg-canvas-grid:active,
+.bg-canvas-grid-light:active,
+.bg-canvas-grid-dark:active {
   cursor: var(--cursor-grabbing);
 }
 
@@ -84,79 +103,13 @@ main.bg-canvas-grid:active {
   cursor: var(--cursor-grabbing);
 }
 
-/* 4. Input lane drop zone: paper with plus sign */
+/* 6. Input lane drop zone: Paper with Plus */
 .drop-zone,
 [data-drop-zone="true"] {
-  cursor: var(--cursor-drop-zone) !important;
+  cursor: var(--cursor-drop) !important;
 }
 
-/* 5. Paper and source cards (non-draggable areas): magnifying glass */
-.source-card-inspect,
-.source-card .inspectable {
-  cursor: var(--cursor-magnifier);
-}
-
-/* 6. Summaries lane body: highlighter pen */
-.lane-summaries,
-[data-lane-type="summaries"] .lane-content,
-[data-lane-type="summaries"] {
-  cursor: var(--cursor-highlighter);
-}
-[data-lane-type="summaries"] [draggable="true"] {
-  cursor: var(--cursor-grab);
-}
-[data-lane-type="summaries"] [draggable="true"]:active {
-  cursor: var(--cursor-grabbing);
-}
-
-/* 7. Reproduce, Run and Sensitivity Test buttons: flask */
-.btn-reproduce,
-.btn-run,
-.btn-sensitivity,
-button[data-action="reproduce"],
-button[data-action="run"],
-button[data-action="sensitivity"],
-button[title*="Reproduce"],
-button[title*="Run"],
-button[title*="Sensitivity"] {
-  cursor: var(--cursor-flask) !important;
-}
-
-/* 8. Groups and Links lane body and suggested-link row: chain link */
-.lane-groups,
-[data-lane-type="groups"] .lane-content,
-[data-lane-type="groups"],
-.suggested-link-row,
-.suggested-link-box {
-  cursor: var(--cursor-link);
-}
-[data-lane-type="groups"] [draggable="true"] {
-  cursor: var(--cursor-grab);
-}
-[data-lane-type="groups"] [draggable="true"]:active {
-  cursor: var(--cursor-grabbing);
-}
-.suggested-link-row button,
-.suggested-link-box button {
-  cursor: var(--cursor-pointer) !important;
-}
-
-/* 9. Results lane cards and metric tiles: target */
-.lane-results,
-[data-lane-type="results"] .lane-content,
-.result-card,
-.metric-tile,
-.metric-box {
-  cursor: var(--cursor-target);
-}
-.result-card [draggable="true"] {
-  cursor: var(--cursor-grab);
-}
-.result-card [draggable="true"]:active {
-  cursor: var(--cursor-grabbing);
-}
-
-/* 10. Delete (trash) icon buttons: trash can */
+/* 7. Delete (trash) icon buttons: Trash Can */
 .btn-delete,
 .trash-btn,
 button[title*="Remove"],
@@ -165,7 +118,7 @@ button[title*="Clear"] {
   cursor: var(--cursor-trash) !important;
 }
 
-/* 11. Disabled controls and invalid drops: circle with slash */
+/* 8. Disabled controls and invalid drops: Circle with Slash */
 button:disabled,
 [aria-disabled="true"],
 .cursor-not-allowed,
@@ -173,7 +126,7 @@ button:disabled,
   cursor: var(--cursor-disabled) !important;
 }
 
-/* 12. Text inputs and textareas: keep system text cursor */
+/* 9. Text inputs and textareas: Keep system text cursor (I-beam) */
 input[type="text"],
 input[type="search"],
 input[type="url"],
@@ -182,7 +135,7 @@ textarea {
   cursor: text !important;
 }
 
-/* 13. Running state: use built-in cursor: progress */
+/* 10. Running state: Keep built-in progress cursor */
 .cursor-progress,
 [data-running="true"],
 .is-running {
