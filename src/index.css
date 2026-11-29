@@ -63,11 +63,13 @@
   }
 }
 
-/* Page canvas background - Deep modern midnight canvas */
-.bg-canvas-dots {
+/* Page canvas background - Technical blueprint graph grid */
+.bg-canvas-grid {
   background-color: #0B0E17;
-  background-image: radial-gradient(#1A2338 1.25px, transparent 1.25px);
-  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, #161D2C 1px, transparent 1px),
+    linear-gradient(to bottom, #161D2C 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Thin precision scrollbar */

@@ -45,7 +45,7 @@ export const WorkspacePage: React.FC = () => {
       <div className="flex-1 flex overflow-hidden relative">
         <main
           ref={pipelineContainerRef}
-          className="flex-1 overflow-x-auto overflow-y-hidden p-4 relative select-none bg-canvas-dots"
+          className="flex-1 overflow-x-auto overflow-y-hidden p-4 relative select-none bg-canvas-grid"
         >
           <ConnectorOverlay containerRef={pipelineContainerRef} />
 
