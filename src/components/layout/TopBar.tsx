@@ -176,29 +176,33 @@ export const TopBar: React.FC = () => {
           )}
 
           {/* Export Dossier */}
-          <button
-            onClick={() => setShowExportModal(true)}
-            className="h-8 flex items-center gap-1.5 px-3.5 rounded-[8px] text-xs font-bold cursor-pointer hover:brightness-110 shadow-sm"
-            style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
-            title="Export research dossier"
-          >
-            <Download className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={2} />
-            <span className="hidden sm:inline">Export dossier</span>
-          </button>
+          {activeScreen === 'workspace' && (
+            <button
+              onClick={() => setShowExportModal(true)}
+              className="h-8 flex items-center gap-1.5 px-3.5 rounded-[8px] text-xs font-bold cursor-pointer hover:brightness-110 shadow-sm"
+              style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
+              title="Export research dossier"
+            >
+              <Download className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={2} />
+              <span className="hidden sm:inline">Export dossier</span>
+            </button>
+          )}
 
           {/* Load Sample Project */}
-          <button
-            onClick={loadSampleProject}
-            className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-black/30 text-white"
-            style={{
-              backgroundColor: 'rgba(11, 14, 23, 0.55)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-            }}
-            title="Load sample project"
-          >
-            <FolderOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span className="hidden lg:inline">Sample project</span>
-          </button>
+          {activeScreen === 'workspace' && (
+            <button
+              onClick={loadSampleProject}
+              className="h-8 flex items-center gap-1.5 px-3 rounded-[8px] text-xs font-medium cursor-pointer hover:bg-black/30 text-white"
+              style={{
+                backgroundColor: 'rgba(11, 14, 23, 0.55)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+              }}
+              title="Load sample project"
+            >
+              <FolderOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span className="hidden lg:inline">Sample project</span>
+            </button>
+          )}
 
           {/* Clear Workspace */}
           {nodes.length > 0 && activeScreen === 'workspace' && (
@@ -238,23 +242,25 @@ export const TopBar: React.FC = () => {
           </button>
 
           {/* Agent Panel Toggle */}
-          <button
-            onClick={toggleSidePanel}
-            className="h-8 w-8 rounded-[8px] flex items-center justify-center"
-            style={{
-              backgroundColor: isSidePanelOpen ? '#F2A93B' : 'rgba(11, 14, 23, 0.55)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              color: isSidePanelOpen ? '#14161B' : '#FFFFFF',
-            }}
-            title="Toggle Agent & Timeline Panel"
-          >
-            <Bot className="w-4 h-4" strokeWidth={1.75} />
-          </button>
+          {activeScreen === 'workspace' && (
+            <button
+              onClick={toggleSidePanel}
+              className="h-8 w-8 rounded-[8px] flex items-center justify-center"
+              style={{
+                backgroundColor: isSidePanelOpen ? '#F2A93B' : 'rgba(11, 14, 23, 0.55)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                color: isSidePanelOpen ? '#14161B' : '#FFFFFF',
+              }}
+              title="Toggle Agent & Timeline Panel"
+            >
+              <Bot className="w-4 h-4" strokeWidth={1.75} />
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Row 2: Research Question Input Box & Constraints (on lanes, reproduce, memory screens) */}
-      {activeScreen !== 'landing' && (
+      {/* Row 2: Research Question Input Box & Constraints (ONLY on Lanes workspace screen) */}
+      {activeScreen === 'workspace' && (
         <div className="pt-2 flex flex-col items-center gap-1.5 w-full max-w-4xl mx-auto">
           <div className="relative w-full search-field-wrapper">
             <input
