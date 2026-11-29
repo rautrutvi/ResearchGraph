@@ -1,4 +1,7 @@
+import asyncio
+import json
 from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -7,6 +10,35 @@ from app.schemas import EventCreate, EventOut, serialize_json_field
 from app.services.common import ensure_workspace_exists, get_or_404
 
 router = APIRouter(prefix="/events", tags=["Events"])
+
+
+@router.get("/stream")
+async def stream_events(
+    workspace_id: int | None = Query(default=None),
+    after_id: int | None = Query(default=None, ge=0),
+    db: Session = Depends(get_db),
+):
+    """Server-Sent Events (SSE) stream for live event subscription."""
+    async def event_generator():
+        last_id = after_id or 0
+        while True:
+            stmt = db.query(Event).filter(Event.id > last_id)
+            if workspace_id is not None:
+                stmt = stmt.filter(Event.workspace_id == workspace_id)
+            new_events = stmt.order_by(Event.id.asc()).limit(50).all()
+            for ev in new_events:
+                last_id = ev.id
+                data = json.dumps({
+                    "id": ev.id,
+                    "workspace_id": ev.workspace_id,
+                    "kind": ev.kind,
+                    "payload": ev.payload,
+                    "created_at": ev.created_at.isoformat() if ev.created_at else None,
+                })
+                yield f"data: {data}\n\n"
+            await asyncio.sleep(1.0)
+
+    return StreamingResponse(event_generator(), media_type="text/event-stream")
 
 
 @router.get("", response_model=list[EventOut])

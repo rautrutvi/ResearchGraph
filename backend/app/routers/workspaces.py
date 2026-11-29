@@ -81,3 +81,43 @@ def get_workspace_graph(workspace_id: int, db: Session = Depends(get_db)):
         nodes=nodes,
         edges=edges,
     )
+
+
+@router.get("/{workspace_id}/export")
+def export_workspace_dossier(workspace_id: int, db: Session = Depends(get_db)):
+    """Export workspace content as a formatted Markdown research dossier."""
+    workspace = get_or_404(db, Workspace, workspace_id, "Workspace")
+    nodes = (
+        db.query(Node)
+        .options(selectinload(Node.tags), selectinload(Node.notes))
+        .filter(Node.workspace_id == workspace_id)
+        .order_by(Node.lane, Node.id)
+        .all()
+    )
+    edges = db.query(Edge).filter(Edge.workspace_id == workspace_id).all()
+
+    md = [f"# Research Dossier: {workspace.name}", f"Generated: {workspace.created_at}", ""]
+    md.append("## Overview")
+    md.append(f"- **Total Nodes**: {len(nodes)}")
+    md.append(f"- **Total Relationships**: {len(edges)}")
+    md.append("")
+
+    for lane in ["input", "summaries", "groups", "results"]:
+        lane_nodes = [n for n in nodes if n.lane == lane]
+        if lane_nodes:
+            md.append(f"### Lane: {lane.upper()}")
+            for n in lane_nodes:
+                md.append(f"- **{n.title}** ({n.kind})")
+                if n.content:
+                    md.append(f"  {n.content}")
+                if n.confidence is not None:
+                    md.append(f"  *Confidence:* {n.confidence:.2f}")
+                if n.tags:
+                    md.append(f"  *Tags:* {', '.join(t.name for t in n.tags)}")
+            md.append("")
+
+    return Response(
+        content="\n".join(md),
+        media_type="text/markdown",
+        headers={"Content-Disposition": f'attachment; filename="dossier-workspace-{workspace_id}.md"'},
+    )

@@ -46,6 +46,7 @@ interface WorkspaceState {
   researchQuestion: string;
   constraints: string[];
   isDarkMode: boolean;
+  isCursorTrailEnabled: boolean;
   answerCard: AnswerCardData | null;
 
   // Navigation & UI State
@@ -73,6 +74,7 @@ interface WorkspaceState {
   addConstraint: (c: string) => void;
   removeConstraint: (idx: number) => void;
   toggleDarkMode: () => void;
+  toggleCursorTrail: () => void;
   setSelectedNodeId: (id: string | null) => void;
   setSearchQuery: (query: string) => void;
   setTypeFilter: (type: string | null) => void;
@@ -191,6 +193,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   researchQuestion: saved?.researchQuestion || SAMPLE_PROJECT_DATA.question,
   constraints: (saved?.constraints && saved.constraints.length > 0) ? saved.constraints : SAMPLE_PROJECT_DATA.constraints,
   isDarkMode: saved?.isDarkMode !== undefined ? saved.isDarkMode : true,
+  isCursorTrailEnabled: saved?.isCursorTrailEnabled !== undefined ? saved.isCursorTrailEnabled : true,
   answerCard: saved?.answerCard !== undefined ? saved.answerCard : defaultAnswerCard,
 
   selectedNodeId: null,
@@ -245,6 +248,17 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       const next = { isDarkMode: nextMode };
       persistStoreState({ ...state, ...next });
       return next;
+    });
+  },
+
+  toggleCursorTrail: () => {
+    set((state) => {
+      const next = !state.isCursorTrailEnabled;
+      persistStoreState({ ...state, isCursorTrailEnabled: next });
+      try {
+        localStorage.setItem('researchgraph_cursor_trail', String(next));
+      } catch (e) {}
+      return { isCursorTrailEnabled: next };
     });
   },
 
@@ -759,6 +773,7 @@ function persistStoreState(state: any) {
         researchQuestion: state.researchQuestion,
         constraints: state.constraints,
         isDarkMode: state.isDarkMode,
+        isCursorTrailEnabled: state.isCursorTrailEnabled,
         answerCard: state.answerCard
       })
     );

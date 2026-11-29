@@ -11,7 +11,8 @@ import {
   Plus,
   X,
   LayoutGrid,
-  Bot
+  Bot,
+  Sparkles
 } from 'lucide-react';
 import { useWorkspaceStore } from '../../store/useWorkspaceStore';
 
@@ -32,7 +33,9 @@ export const TopBar: React.FC = () => {
     toggleSidePanel,
     isSidePanelOpen,
     activeScreen,
-    setActiveScreen
+    setActiveScreen,
+    isCursorTrailEnabled,
+    toggleCursorTrail
   } = useWorkspaceStore();
 
   const [newConstraint, setNewConstraint] = useState('');
@@ -306,6 +309,19 @@ export const TopBar: React.FC = () => {
               <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
             </button>
           )}
+
+          {/* Cursor Glow Trail Toggle */}
+          <button
+            onClick={toggleCursorTrail}
+            className={`h-8 w-8 rounded-[8px] flex items-center justify-center border transition-all ${
+              isCursorTrailEnabled
+                ? 'border-[#FF4FA3]/70 bg-[#FF4FA3]/20 text-[#FF4FA3] shadow-[0_0_12px_rgba(255,79,163,0.35)]'
+                : 'text-white/60 border-white/20 bg-black/40 hover:bg-black/60 hover:text-white'
+            }`}
+            title={isCursorTrailEnabled ? 'Disable Cursor Glow Trail' : 'Enable Cursor Glow Trail'}
+          >
+            <Sparkles className="w-3.5 h-3.5" strokeWidth={1.75} />
+          </button>
 
           {/* Light / Dark Mode Toggle */}
           <button

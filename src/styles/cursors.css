@@ -6,6 +6,11 @@
    ========================================================================== */
 
 :root {
+  /* Trailing Glow Cursor Variables */
+  --cursor-glow-core: #FF4FA3;
+  --cursor-glow-edge: #B03CFF;
+  --cursor-crosshair: 0;
+
   /* 1. DEFAULT: Connected Nodes (Arrow with 3 trailing nodes & graph edges) - Hotspot (2, 2) at arrow tip */
   --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cline x1='12' y1='14' x2='18' y2='17' stroke='%2314161B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='18' y1='17' x2='26' y2='10' stroke='%2314161B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='18' y1='17' x2='25' y2='25' stroke='%2314161B' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='17' r='3.5' fill='%23D5DAE3' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='17' cy='16' r='1' fill='%23FFFFFF'/%3E%3Ccircle cx='26' cy='10' r='3' fill='%23FFFFFF' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='25' cy='9' r='0.8' fill='%23D5DAE3'/%3E%3Ccircle cx='25' cy='25' r='3' fill='%23D5DAE3' stroke='%2314161B' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='24' r='0.8' fill='%23FFFFFF'/%3E%3Cpath d='M2 2 L2 20 L7 15 L11 23 L14 21 L10 14 L17 14 Z' fill='%23FFFFFF' stroke='%2314161B' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpolygon points='3,3 3,17 6,14 7,4' fill='%23D5DAE3' opacity='0.7'/%3E%3C/svg%3E") 2 2, auto;
 
@@ -138,3 +143,100 @@ textarea {
 [data-state="running"] {
   cursor: progress !important;
 }
+
+/* ==========================================================================
+   Trailing Glow Cursor Effect
+   Single requestAnimationFrame loop, translate3d transforms, zero lag.
+   ========================================================================== */
+.cursor-trail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none !important;
+  z-index: 99999;
+  overflow: hidden;
+  will-change: opacity;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cursor-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none !important;
+  will-change: transform;
+  background: radial-gradient(circle, var(--cursor-glow-core, #FF4FA3) 0%, var(--cursor-glow-edge, #B03CFF) 68%, transparent 100%);
+  transform-origin: center center;
+}
+
+.cursor-orb-lead {
+  width: 36px;
+  height: 36px;
+  opacity: 0.55;
+  box-shadow: 0 0 24px rgba(255, 79, 163, 0.45);
+}
+
+.cursor-orb-trail-1 {
+  width: 30px;
+  height: 30px;
+  opacity: 0.40;
+  box-shadow: 0 0 16px rgba(176, 60, 255, 0.35);
+}
+
+.cursor-orb-trail-2 {
+  width: 26px;
+  height: 26px;
+  opacity: 0.32;
+  box-shadow: 0 0 12px rgba(176, 60, 255, 0.30);
+}
+
+.cursor-orb-trail-3 {
+  width: 22px;
+  height: 22px;
+  opacity: 0.25;
+}
+
+.cursor-orb-trail-4 {
+  width: 18px;
+  height: 18px;
+  opacity: 0.18;
+}
+
+.cursor-orb-trail-5 {
+  width: 14px;
+  height: 14px;
+  opacity: 0.12;
+}
+
+.cursor-orb-trail-6 {
+  width: 10px;
+  height: 10px;
+  opacity: 0.08;
+}
+
+/* Optional Crosshair lines */
+.cursor-crosshair-h,
+.cursor-crosshair-v {
+  position: absolute;
+  pointer-events: none !important;
+  background-color: var(--cursor-glow-core, #FF4FA3);
+  opacity: 0.25;
+  will-change: transform;
+  display: none;
+}
+.cursor-crosshair-h {
+  width: 100vw;
+  height: 1px;
+  top: 0;
+  left: 0;
+}
+.cursor-crosshair-v {
+  width: 1px;
+  height: 100vh;
+  top: 0;
+  left: 0;
+}
+
