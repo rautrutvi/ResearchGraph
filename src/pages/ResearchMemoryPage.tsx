@@ -11,7 +11,7 @@ import { useWorkspaceStore } from '../store/useWorkspaceStore';
 import { TopBar } from '../components/layout/TopBar';
 
 export const ResearchMemoryPage: React.FC = () => {
-  const { setActiveScreen } = useWorkspaceStore();
+  const { setActiveScreen, isDarkMode } = useWorkspaceStore();
 
   const memoryTimeline = [
     {
@@ -65,7 +65,9 @@ export const ResearchMemoryPage: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-bg text-text overflow-hidden select-none">
+    <div className={`flex flex-col h-screen w-screen overflow-hidden select-none transition-colors ${
+      isDarkMode ? 'dark bg-[#0B0E17] text-[#F8FAFC]' : 'light bg-[#F8FAFC] text-[#0F172A]'
+    }`}>
       <TopBar />
 
       <main className="flex-1 overflow-y-auto p-6 max-w-4xl mx-auto w-full space-y-6 precision-scrollbar">

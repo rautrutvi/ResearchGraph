@@ -8,7 +8,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#0B0E17',
+        bg: 'var(--bg)',
+        surface: 'var(--surface)',
+        'surface-2': 'var(--surface-2)',
+        'surface-3': 'var(--surface-3)',
+        border: 'var(--border)',
+        'border-strong': 'var(--border-strong)',
+        text: 'var(--text)',
+        'text-muted': 'var(--text-muted)',
+        'text-faint': 'var(--text-faint)',
+        'accent-amber': 'var(--accent-amber)',
+        'accent-coral': 'var(--accent-coral)',
+        'accent-orchid': 'var(--accent-orchid)',
+        'accent-green': 'var(--accent-green)',
         blue: {
           lane: '#2563EB',
           card: '#DBEAFE',

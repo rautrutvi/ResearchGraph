@@ -6,9 +6,10 @@ import { ExperimentView } from './pages/ExperimentView';
 import { ResearchMemoryPage } from './pages/ResearchMemoryPage';
 import { ComparisonPage } from './pages/ComparisonPage';
 import { CursorTrail } from './components/common/CursorTrail';
+import { ExportModal } from './pages/ExportModal';
 
 export const App: React.FC = () => {
-  const { activeScreen } = useWorkspaceStore();
+  const { activeScreen, showExportModal, setShowExportModal } = useWorkspaceStore();
 
   const renderScreen = () => {
     switch (activeScreen) {
@@ -30,6 +31,9 @@ export const App: React.FC = () => {
     <>
       <CursorTrail />
       {renderScreen()}
+      {showExportModal && (
+        <ExportModal onClose={() => setShowExportModal(false)} />
+      )}
     </>
   );
 };
