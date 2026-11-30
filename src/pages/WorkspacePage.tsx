@@ -36,6 +36,7 @@ export const WorkspacePage: React.FC = () => {
   } = useWorkspaceStore();
 
   const pipelineContainerRef = useRef<HTMLDivElement>(null);
+  const [activeMobileLane, setActiveMobileLane] = React.useState<number>(1);
 
   const isBusy = isOrganizing || isExperimentRunning || isWhatIfRunning;
 
@@ -44,26 +45,72 @@ export const WorkspacePage: React.FC = () => {
   const groupNodes = nodes.filter((n) => getNodeLane(n) === 'groups');
   const resultNodes = nodes.filter((n) => getNodeLane(n) === 'results');
 
+  const scrollToMobileLane = (laneIndex: number) => {
+    setActiveMobileLane(laneIndex);
+    if (pipelineContainerRef.current) {
+      const lanes = pipelineContainerRef.current.querySelectorAll('[data-lane-type]');
+      if (lanes[laneIndex - 1]) {
+        lanes[laneIndex - 1].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+  };
+
   return (
     <div
       data-running={isBusy ? 'true' : undefined}
-      className={`flex flex-col h-screen w-screen overflow-hidden ${
+      className={`flex flex-col h-[100dvh] w-full max-w-full overflow-hidden ${
         isDarkMode ? 'bg-[#0B0E17] text-[#F1F5F9]' : 'bg-[#F1F5F9] text-[#0F172A]'
       } ${isBusy ? 'is-running' : ''}`}
     >
       <TopBar />
 
+      {/* Mobile Lane Selector (visible only on mobile screens < 640px) */}
+      <div
+        className="sm:hidden px-3 py-2 flex items-center justify-between gap-1.5 border-b shrink-0 z-10"
+        style={{
+          backgroundColor: isDarkMode ? 'rgba(11, 14, 23, 0.95)' : 'rgba(241, 245, 249, 0.95)',
+          borderColor: isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+        }}
+      >
+        {[
+          { idx: 1, label: '1. Sources', count: inputNodes.length, color: '#2563EB' },
+          { idx: 2, label: '2. Summaries', count: summaryNodes.length, color: '#7C3AED' },
+          { idx: 3, label: '3. Groups', count: groupNodes.length, color: '#EA580C' },
+          { idx: 4, label: '4. Results', count: resultNodes.length + (answerCard ? 1 : 0), color: '#059669' },
+        ].map((tab) => (
+          <button
+            key={tab.idx}
+            onClick={() => scrollToMobileLane(tab.idx)}
+            className={`flex-1 py-1 px-1 rounded-md text-[10px] font-bold flex items-center justify-center gap-1 transition-all ${
+              activeMobileLane === tab.idx
+                ? 'text-white shadow-sm'
+                : isDarkMode ? 'text-slate-400 bg-white/5' : 'text-slate-600 bg-slate-200/70'
+            }`}
+            style={{
+              backgroundColor: activeMobileLane === tab.idx ? tab.color : undefined
+            }}
+          >
+            <span className="truncate">{tab.label}</span>
+            <span className="text-[9px] px-1 rounded bg-black/20 font-mono">
+              {tab.count}
+            </span>
+          </button>
+        ))}
+      </div>
+
       <div className="flex-1 flex overflow-hidden relative">
         <main
           ref={pipelineContainerRef}
-          className={`flex-1 overflow-x-auto overflow-y-hidden p-4 relative select-none ${
+          className={`flex-1 overflow-x-auto overflow-y-hidden p-2 sm:p-4 relative select-none ${
             isDarkMode ? 'bg-canvas-grid-dark' : 'bg-canvas-grid-light'
           }`}
         >
-          <ConnectorOverlay containerRef={pipelineContainerRef} />
+          <div className="hidden md:block">
+            <ConnectorOverlay containerRef={pipelineContainerRef} />
+          </div>
 
-          {/* 4 Lanes Container - Cleanly fitting across viewport */}
-          <div className="flex items-stretch gap-3.5 h-full w-full justify-between relative z-10 pb-1">
+          {/* 4 Lanes Container - Cleanly fitting across viewport on desktop, smooth swipeable snap on mobile */}
+          <div className="flex items-stretch gap-2.5 sm:gap-3.5 h-full w-full overflow-x-auto snap-x snap-mandatory sm:snap-none relative z-10 pb-1">
             {/* LANE 1: INPUT (BLUE) */}
             <Lane
               laneType="input"

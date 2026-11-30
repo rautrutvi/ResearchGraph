@@ -42,29 +42,29 @@ export const LandingPage: React.FC = () => {
     <div className={`min-h-screen w-full flex flex-col justify-between transition-colors duration-200 ${
       isDarkMode ? 'bg-[#0B0E17] text-[#F8FAFC]' : 'bg-[#F8FAFC] text-[#0F172A]'
     }`}>
-      {/* Clean, Elegant Header for Front Website (NO clutter, NO search input, NO lanes controls) */}
+      {/* Clean, Elegant Header for Front Website */}
       <header
-        className="px-6 py-4 z-20 select-none shadow-md transition-colors"
+        className="px-3 sm:px-6 py-3 z-20 select-none shadow-md transition-colors"
         style={{
           background: 'linear-gradient(90deg, #1D4ED8 0%, #6D28D9 33%, #C2410C 66%, #047857 100%)',
           borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
           boxShadow: '0 2px 10px rgba(0,0,0,0.3)',
         }}
       >
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
           {/* Brand Logo & Name */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div
-              className="w-9 h-9 rounded-[10px] flex items-center justify-center shadow-md"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] flex items-center justify-center shadow-md shrink-0"
               style={{ backgroundColor: '#F2A93B' }}
             >
-              <Network className="w-5 h-5 text-[#14161B]" strokeWidth={2.2} />
+              <Network className="w-4 h-4 sm:w-5 sm:h-5 text-[#14161B]" strokeWidth={2.2} />
             </div>
             <div>
-              <h1 className="text-base font-bold tracking-tight flex items-center gap-2 text-white drop-shadow-sm">
+              <h1 className="text-sm sm:text-base font-bold tracking-tight flex items-center gap-1.5 sm:gap-2 text-white drop-shadow-sm">
                 <span>ResearchGraph</span>
                 <span
-                  className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-[4px] font-bold"
+                  className="hidden sm:inline-block text-[10px] uppercase font-mono px-2 py-0.5 rounded-[4px] font-bold"
                   style={{
                     backgroundColor: 'rgba(11, 14, 23, 0.65)',
                     color: '#F8FAFC',
@@ -78,11 +78,11 @@ export const LandingPage: React.FC = () => {
           </div>
 
           {/* Only Theme, Rainbow Toggle, and Direct Launch Action */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Rainbow trail toggle */}
             <button
               onClick={toggleCursorTrail}
-              className={`h-8 w-8 rounded-[8px] flex items-center justify-center border transition-all ${
+              className={`h-7 w-7 sm:h-8 sm:w-8 rounded-[8px] flex items-center justify-center border transition-all ${
                 isCursorTrailEnabled
                   ? 'border-transparent bg-gradient-to-r from-[#FF3366] via-[#FFD200] to-[#00D2FF] text-white shadow-[0_0_15px_rgba(255,119,0,0.5)]'
                   : 'text-white/60 border-white/20 bg-black/40 hover:bg-black/60 hover:text-white'
@@ -95,7 +95,7 @@ export const LandingPage: React.FC = () => {
             {/* Light / Dark Mode Toggle */}
             <button
               onClick={toggleDarkMode}
-              className="h-8 w-8 rounded-[8px] flex items-center justify-center border transition-colors text-white border-white/20 bg-black/40 hover:bg-black/60"
+              className="h-7 w-7 sm:h-8 sm:w-8 rounded-[8px] flex items-center justify-center border transition-colors text-white border-white/20 bg-black/40 hover:bg-black/60"
               title={isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
               {isDarkMode ? <Sun className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} /> : <Moon className="w-3.5 h-3.5 text-[#F2A93B]" strokeWidth={1.75} />}
@@ -104,10 +104,11 @@ export const LandingPage: React.FC = () => {
             {/* Enter App Button */}
             <button
               onClick={handleLaunchPipeline}
-              className="flex items-center gap-2 px-5 py-2 rounded-[8px] font-bold text-xs shadow-md transition-all cursor-pointer hover:brightness-110"
+              className="flex items-center gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2 rounded-[8px] font-bold text-xs shadow-md transition-all cursor-pointer hover:brightness-110"
               style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
             >
-              <span>Launch Whiteboard</span>
+              <span className="hidden sm:inline">Launch Whiteboard</span>
+              <span className="sm:hidden">Launch</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#14161B]" strokeWidth={2.5} />
             </button>
           </div>
@@ -115,22 +116,22 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Main Hero & Content */}
-      <main className="flex-1 max-w-6xl mx-auto px-6 py-12 lg:py-16 flex flex-col items-center text-center">
+      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-16 flex flex-col items-center text-center w-full">
         {/* Pill Tag */}
         <div
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold font-mono tracking-wide mb-6 border"
+          className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold font-mono tracking-wide mb-5 sm:mb-6 border text-center"
           style={{
             backgroundColor: isDarkMode ? 'rgba(242, 169, 59, 0.12)' : 'rgba(242, 169, 59, 0.15)',
             borderColor: '#F2A93B',
             color: '#F2A93B',
           }}
         >
-          <Zap className="w-3.5 h-3.5 text-[#F2A93B]" />
-          <span>AUTONOMOUS MULTI-AGENT RESEARCH WHITEBOARD</span>
+          <Zap className="w-3.5 h-3.5 text-[#F2A93B] shrink-0" />
+          <span className="truncate">AUTONOMOUS MULTI-AGENT RESEARCH WHITEBOARD</span>
         </div>
 
         {/* Hero Title */}
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight mb-5">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl leading-tight mb-4 sm:mb-5">
           Turn Research Papers into <br className="hidden sm:inline" />
           <span className="bg-gradient-to-r from-[#1D4ED8] via-[#8B5CF6] via-[#F2A93B] to-[#10B981] bg-clip-text text-transparent">
             Living, Verified Knowledge
@@ -138,15 +139,15 @@ export const LandingPage: React.FC = () => {
         </h1>
 
         {/* Subhead Explanation */}
-        <p className={`text-base sm:text-lg max-w-2xl leading-relaxed mb-8 ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>
+        <p className={`text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed mb-6 sm:mb-8 ${isDarkMode ? 'text-slate-300' : 'text-slate-600'}`}>
           No more 50-tab browser chaos or unverified claims. ResearchGraph reads PDFs, maps relationships across concepts, verifies benchmarks, and generates comprehensive research dossiers with human-in-the-loop control.
         </p>
 
         {/* Hero Actions */}
-        <div className="flex flex-wrap items-center justify-center gap-3.5 mb-14">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-sm sm:max-w-none mx-auto mb-10 sm:mb-14">
           <button
             onClick={handleLaunchPipeline}
-            className="flex items-center gap-2 px-6 py-3 rounded-[10px] font-bold text-sm shadow-lg transition-transform hover:-translate-y-0.5 cursor-pointer"
+            className="flex items-center justify-center gap-2 px-5 py-3 rounded-[10px] font-bold text-sm shadow-lg transition-transform hover:-translate-y-0.5 cursor-pointer"
             style={{ backgroundColor: '#F2A93B', color: '#14161B' }}
           >
             <span>Launch Research Canvas</span>
@@ -155,19 +156,19 @@ export const LandingPage: React.FC = () => {
 
           <button
             onClick={handleLoadSample}
-            className={`flex items-center gap-2 px-5 py-3 rounded-[10px] font-semibold text-sm border shadow-sm transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-2 px-4 py-3 rounded-[10px] font-semibold text-sm border shadow-sm transition-all cursor-pointer ${
               isDarkMode
                 ? 'bg-white/5 hover:bg-white/10 text-white border-white/20'
                 : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300'
             }`}
           >
             <FolderOpen className="w-4 h-4 text-[#F2A93B]" />
-            <span>Load Sample LLM Project</span>
+            <span>Load Sample Project</span>
           </button>
 
           <button
             onClick={() => setActiveScreen('comparison')}
-            className={`flex items-center gap-2 px-5 py-3 rounded-[10px] font-semibold text-sm border shadow-sm transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-2 px-4 py-3 rounded-[10px] font-semibold text-sm border shadow-sm transition-all cursor-pointer ${
               isDarkMode
                 ? 'bg-white/5 hover:bg-white/10 text-white border-white/20'
                 : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300'

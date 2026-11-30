@@ -84,7 +84,7 @@ export const Lane: React.FC<LaneProps> = ({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`flex-1 min-w-[240px] max-w-[360px] flex flex-col rounded-[14px] overflow-hidden select-none lane-${laneType}`}
+      className={`flex-1 w-[86vw] sm:w-auto min-w-[275px] sm:min-w-[240px] max-w-[92vw] sm:max-w-[360px] shrink-0 sm:shrink snap-center flex flex-col rounded-[14px] overflow-hidden select-none lane-${laneType}`}
       style={{
         backgroundColor: isDragOver ? theme.dragOverBg : theme.laneBg,
       }}

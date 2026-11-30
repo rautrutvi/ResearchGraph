@@ -117,7 +117,7 @@ export const ComparisonPage: React.FC = () => {
   };
 
   return (
-    <div className={`flex flex-col h-screen w-screen overflow-hidden select-none transition-colors ${
+    <div className={`flex flex-col min-h-[100dvh] w-full max-w-full overflow-x-hidden select-none transition-colors ${
       isDarkMode
         ? 'bg-[#0B0E17] text-[#F8FAFC]'
         : 'bg-[#F1F5F9] text-[#0F172A]'
